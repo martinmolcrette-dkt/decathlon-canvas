@@ -213,6 +213,8 @@
   "chat.usage.limit.sonnet": "週間 · Sonnet",
   "chat.usage.limit.included": "週間 · 含まれる超過分",
   "chat.usage.limit.overage": "追加使用量",
+  "chat.usage.limit.copilotPremium": "プレミアムリクエスト",
+  "chat.usage.limit.remaining": "残り {remaining} / {total}",
   "chat.usage.limit.reset": "{when} にリセット",
   "chat.error.cutOff.title": "返信が途中で切れました。「再試行」をクリックすると、同じメッセージをもう一度送信します。",
   "chat.error.reason.apiError": "{agent} は応答できませんでした。API でエラーが発生しました。",

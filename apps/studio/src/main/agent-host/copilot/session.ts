@@ -243,6 +243,27 @@ export class CopilotSession implements AgentBackend {
     });
     await shareInFlight(this.skillsRefresh, () => this.publishSkills(runtime));
     this.connection('ok');
+    void this.publishQuota();
+  }
+
+  private async publishQuota(): Promise<void> {
+    try {
+      const quota = (await this.client?.rpc.account.getQuota({}))?.quotaSnapshots['premium_interactions'];
+      if (quota === undefined || quota.isUnlimitedEntitlement || quota.entitlementRequests <= 0 || this.lifetime.signal.aborted) return;
+      const reset = quota.resetDate === undefined ? Number.NaN : Date.parse(quota.resetDate) / 1000;
+      this.log.push({
+        type: 'usage.limits',
+        windows: [{
+          kind: 'copilot_premium',
+          usedPercent: Math.min(100, Math.max(0, 100 - quota.remainingPercentage)),
+          remaining: Math.max(0, quota.entitlementRequests - quota.usedRequests),
+          total: quota.entitlementRequests,
+          ...(Number.isFinite(reset) ? { resetsAt: reset } : {}),
+        }],
+      });
+    } catch {
+      // Quota is a courtesy reading: a client without the call, or a refused one, shows no row.
+    }
   }
 
   refreshSkills(): Promise<void> {
@@ -318,6 +339,7 @@ export class CopilotSession implements AgentBackend {
       await turn.interrupting?.catch(() => undefined);
       if (turn.cancel.signal.aborted) stopReason = this.lifetime.signal.aborted ? SESSION_CLOSED : 'interrupted';
       this.settleApprovals();
+      void this.publishQuota();
       this.log.cancelOpenToolCalls('');
       const tally = this.log.turnTally();
       this.turn = undefined;

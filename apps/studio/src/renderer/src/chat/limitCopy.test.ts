@@ -112,3 +112,12 @@ describe('a limit card is counted once, when its error happens with the chat ope
     expect(limitCardReports(second.items, 'claude', 's2', second.live, reported)).toHaveLength(1);
   });
 });
+
+describe('planLimits request counts', () => {
+  it('a plan that counts requests shows how many are left', () => {
+    const [row] = planLimits([{ kind: 'copilot_premium', usedPercent: 40, remaining: 180, total: 300 }]);
+    expect(row?.percentLabel).toContain('180');
+    expect(row?.percentLabel).toContain('300');
+    expect(row?.percent).toBe(40);
+  });
+});

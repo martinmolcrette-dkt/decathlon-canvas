@@ -213,6 +213,8 @@
   "chat.usage.limit.sonnet": "Weekly · Sonnet",
   "chat.usage.limit.included": "Weekly · included overage",
   "chat.usage.limit.overage": "Extra usage",
+  "chat.usage.limit.copilotPremium": "Premium requests",
+  "chat.usage.limit.remaining": "{remaining} of {total} left",
   "chat.usage.limit.reset": "Resets {when}",
   "chat.error.cutOff.title": "The reply was cut off. Retry sends the same message again.",
   "chat.error.reason.apiError": "{agent} could not answer. Its API failed.",

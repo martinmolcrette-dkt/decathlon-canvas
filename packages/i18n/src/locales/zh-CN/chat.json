@@ -213,6 +213,8 @@
   "chat.usage.limit.sonnet": "每周 · Sonnet",
   "chat.usage.limit.included": "每周 · 包含的超额用量",
   "chat.usage.limit.overage": "额外用量",
+  "chat.usage.limit.copilotPremium": "高级请求",
+  "chat.usage.limit.remaining": "剩余 {remaining} / {total}",
   "chat.usage.limit.reset": "{when} 重置",
   "chat.error.cutOff.title": "回复被截断。点按“重试”会重新发送同一条消息。",
   "chat.error.reason.apiError": "{agent} 无法回答，API 请求失败。",

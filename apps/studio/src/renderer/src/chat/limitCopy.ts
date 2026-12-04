@@ -17,6 +17,7 @@ const WINDOW_LABELS: Readonly<Record<string, StringKey>> = {
   seven_day_sonnet: 'chat.usage.limit.sonnet',
   seven_day_overage_included: 'chat.usage.limit.included',
   overage: 'chat.usage.limit.overage',
+  copilot_premium: 'chat.usage.limit.copilotPremium',
 };
 
 function windowLabel(window: RateLimitWindow): string {
@@ -34,7 +35,9 @@ export function planLimits(windows: readonly RateLimitWindow[], now = Date.now()
     id: window.kind,
     label: windowLabel(window),
     resetLabel: window.resetsAt === undefined ? '' : t('chat.usage.limit.reset', { when: formatReset(window.resetsAt * 1000, now, locale) }),
-    percentLabel: window.usedPercent === undefined ? '' : `${Math.round(window.usedPercent)}%`,
+    percentLabel: window.remaining !== undefined && window.total !== undefined
+      ? t('chat.usage.limit.remaining', { remaining: window.remaining, total: window.total })
+      : window.usedPercent === undefined ? '' : `${Math.round(window.usedPercent)}%`,
     ...(window.usedPercent === undefined ? {} : { percent: window.usedPercent }),
     }];
   });

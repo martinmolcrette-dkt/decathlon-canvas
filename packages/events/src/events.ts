@@ -150,6 +150,9 @@ export interface RateLimitWindow {
   resetsAt?: number;
   windowDurationMins?: number;
   status?: RateLimitStatus;
+  /** Whole requests, for a plan that counts them. */
+  remaining?: number;
+  total?: number;
 }
 
 export const USAGE_LIMIT_WINDOWS = ['session', 'weekly', 'credits', 'unknown'] as const;
