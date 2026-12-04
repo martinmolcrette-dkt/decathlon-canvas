@@ -6,7 +6,8 @@
   }
 
   /* Artifacts carries no project header (ONL-2593). */
-  [data-view='artifacts'] > .left-panel-project-name {
+  [data-view='artifacts'] > .left-panel-project-name,
+  [data-view='sdlc'] > .left-panel-project-name {
     display: none;
   }
 
