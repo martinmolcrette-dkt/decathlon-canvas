@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { BlankCreateStage, BlankEntryPoint, WorkspaceCreated } from '@studio/events';
+import type { BlankCreateStage, BlankEntryPoint, BlankTemplate, WorkspaceCreated } from '@studio/events';
 import { studio } from '../bridge.js';
 
 export type { BlankCreateStage, BlankEntryPoint };
@@ -28,15 +28,16 @@ interface BlankCreateAttempt {
   id: number;
   entryPoint: BlankEntryPoint;
   land: BlankLanding;
+  template: BlankTemplate | undefined;
 }
 
 let nextAttemptId = 0;
 let inFlight: BlankCreateAttempt | null = null;
 
-export function startBlankCreate(entryPoint: BlankEntryPoint, land: BlankLanding): void {
+export function startBlankCreate(entryPoint: BlankEntryPoint, land: BlankLanding, template?: BlankTemplate): void {
   const store = useBlankCreateStore.getState();
   if (store.status.kind === 'creating' || store.status.kind === 'canceling') return;
-  const attempt: BlankCreateAttempt = { id: ++nextAttemptId, entryPoint, land };
+  const attempt: BlankCreateAttempt = { id: ++nextAttemptId, entryPoint, land, template };
   inFlight = attempt;
   const openInNewTab = entryPoint === 'projects';
   const { set } = store;
@@ -51,7 +52,7 @@ export function startBlankCreate(entryPoint: BlankEntryPoint, land: BlankLanding
   });
 
   void studio()
-    .workspaceCreateBlank({ entryPoint, ...(openInNewTab ? { openInNewTab: true } : {}) })
+    .workspaceCreateBlank({ entryPoint, ...(template === undefined ? {} : { template }), ...(openInNewTab ? { openInNewTab: true } : {}) })
     .then((result) => {
       if (inFlight?.id !== attempt.id) return;
       if (result.ok) {
@@ -99,7 +100,7 @@ export function retryBlankCreate(): void {
   const store = useBlankCreateStore.getState();
   if (store.status.kind !== 'failed' || store.status.cause === 'git_not_found' || inFlight === null) return;
   store.set({ kind: 'idle' });
-  startBlankCreate(inFlight.entryPoint, inFlight.land);
+  startBlankCreate(inFlight.entryPoint, inFlight.land, inFlight.template);
 }
 
 export function dismissBlankCreate(): void {

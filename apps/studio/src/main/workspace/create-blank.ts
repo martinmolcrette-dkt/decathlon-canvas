@@ -131,7 +131,7 @@ export async function createBlankProject(
   try {
     step = 'scaffold';
     const [{ adapter, manager }, skill] = await Promise.all([(deps.adapter ?? chooseAdapter)(), deps.skill?.() ?? {}]);
-    const inited = await initBlankSource(claim, adapter, manager, skill);
+    const inited = await initBlankSource(claim, adapter, manager, skill, undefined, request.template);
     if (!inited.ok) return await abort(inited.detail, inited.failure);
     if (token.canceled) return await abort();
 

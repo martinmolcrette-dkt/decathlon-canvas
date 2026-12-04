@@ -1,4 +1,5 @@
 import { STARTER_BACKSTOP_JS, STARTER_PORT_GUARD_JS, STARTER_SERVER_FILE } from '../scaffold.js';
+import type { BlankTemplate } from '@studio/events';
 import type { ManagerChoice, StarterAdapter } from '../adapter.js';
 
 // Exact pins the user's project inherits, proven as a set: bump together, with `react.pty.ts` run.
@@ -21,9 +22,15 @@ export const VITAMIN_PLAY_PINS = {
   '@vtmn-play/react': '0.49.0',
 } as const;
 
+// Only the dashboard template imports icons and the brand asset.
+const DASHBOARD_PINS = {
+  '@vtmn-play/assets': '0.15.7',
+  '@vtmn-play/icons': '0.14.10',
+} as const;
+
 export const VITAMIN_PLAY_REGISTRY = 'https://europe-npm.pkg.dev/tnt-managed-wtbe/global-npm/';
 
-function packageJson(manager: ManagerChoice | undefined): string {
+function packageJson(manager: ManagerChoice | undefined, template: BlankTemplate): string {
   const pick = (names: readonly (keyof typeof REACT_PINS)[]): Record<string, string> =>
     Object.fromEntries(names.map((name) => [name, REACT_PINS[name]]));
   const manifest: Record<string, unknown> = {
@@ -33,7 +40,12 @@ function packageJson(manager: ManagerChoice | undefined): string {
     // Only the versioned form: a corepack pnpm/yarn shim refuses a bare name.
     ...(manager?.version !== undefined ? { packageManager: `${manager.name}@${manager.version}` } : {}),
     scripts: { dev: 'vite' },
-    dependencies: { ...pick(['@tanstack/react-router', 'react', 'react-dom']), ...VITAMIN_PLAY_PINS },
+    ...(template === 'dashboard' ? { 'vtmn-play': { experimental: true } } : {}),
+    dependencies: {
+      ...pick(['@tanstack/react-router', 'react', 'react-dom']),
+      ...VITAMIN_PLAY_PINS,
+      ...(template === 'dashboard' ? DASHBOARD_PINS : {}),
+    },
     devDependencies: pick([
       '@tanstack/router-plugin',
       '@types/react',
@@ -180,6 +192,67 @@ export const routeTree = rootRouteImport
 const STYLES_CSS = `:root{color-scheme:light dark;font-family:system-ui}body{margin:0;min-height:100vh;display:grid;place-items:center}p{margin:0;text-align:center;color:#9ca3af}
 `;
 
+
+const DASHBOARD_ROOT_ROUTE_TSX = `import VpLogoDecathlonCoreSymbolBrandAsset from '@vtmn-play/assets/react/VpLogoDecathlonCoreSymbolBrandAsset';
+import VpHomeIcon from '@vtmn-play/icons/react/VpHomeIcon';
+import VpSettingsIcon from '@vtmn-play/icons/react/VpSettingsIcon';
+import { VpSidebar, VpSidebarBody, VpSidebarHeader, VpSidebarNavigation, VpSidebarNavigationGroup, VpSidebarNavigationItem } from '@vtmn-play/react/experimental/VpSidebar';
+import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
+
+export const Route = createRootRoute({ component: Shell });
+
+function Shell() {
+  return (
+    <div className="shell">
+      <aside className="shell-sidebar">
+        <VpSidebar aria-label="Main navigation">
+          <VpSidebarHeader>
+            <div className="brand">
+              <VpLogoDecathlonCoreSymbolBrandAsset width={28} aria-hidden="true" />
+              <span className="vp-subtitle-m">My app</span>
+            </div>
+          </VpSidebarHeader>
+          <VpSidebarBody>
+            <VpSidebarNavigation>
+              <VpSidebarNavigationGroup label="Menu">
+                <VpSidebarNavigationItem asChild selected icon={<VpHomeIcon size={24} />}>
+                  <Link to="/">Overview</Link>
+                </VpSidebarNavigationItem>
+                <VpSidebarNavigationItem asChild icon={<VpSettingsIcon size={24} />}>
+                  <Link to="/">Settings</Link>
+                </VpSidebarNavigationItem>
+              </VpSidebarNavigationGroup>
+            </VpSidebarNavigation>
+          </VpSidebarBody>
+        </VpSidebar>
+      </aside>
+      <div className="shell-content">
+        <header className="shell-header">
+          <h1 className="vp-title-s">Overview</h1>
+        </header>
+        <main className="shell-main">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
+`;
+
+const DASHBOARD_INDEX_ROUTE_TSX = `import { createFileRoute } from '@tanstack/react-router';
+export const Route = createFileRoute('/')({ component: Index });
+function Index() {
+  return <p className="vp-body-m">Use the chat to start designing this page.</p>;
+}
+`;
+
+const DASHBOARD_STYLES_CSS = `:root{color-scheme:light dark}body{margin:0;min-height:100vh;background:var(--vp-semantic-color-background-alternative);color:var(--vp-semantic-color-content-neutral)}
+.shell{display:flex;min-height:100vh}.shell-sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:8px}.shell-content{display:flex;flex:1;min-width:0;flex-direction:column}
+.shell-header{position:sticky;top:0;display:flex;min-height:72px;align-items:center;padding:0 24px;background:var(--vp-semantic-color-background-main);border-bottom:1px solid var(--vp-semantic-color-border-quiet)}
+.shell-header h1{margin:0}.shell-main{flex:1;padding:24px}
+`;
+
 // No backticks below (template literal); Vite's `allowedHosts` default is the foreign-Host guard here.
 const SERVER_MJS = `import { createServer } from 'vite';
 ${STARTER_PORT_GUARD_JS}
@@ -189,9 +262,10 @@ console.log('starter ready http://127.0.0.1:' + PORT);
 ${STARTER_BACKSTOP_JS}
 `;
 
-export function reactFiles(manager?: ManagerChoice): Readonly<Record<string, string>> {
+export function reactFiles(manager?: ManagerChoice, template: BlankTemplate = 'scratch'): Readonly<Record<string, string>> {
+  const dashboard = template === 'dashboard';
   return {
-    'package.json': packageJson(manager),
+    'package.json': packageJson(manager, template),
     '.gitignore': GITIGNORE,
     '.npmrc': NPMRC,
     'AGENTS.md': AGENT_INSTRUCTIONS,
@@ -200,10 +274,10 @@ export function reactFiles(manager?: ManagerChoice): Readonly<Record<string, str
     'vite.config.ts': VITE_CONFIG_TS,
     'index.html': INDEX_HTML,
     'src/main.tsx': MAIN_TSX,
-    'src/routes/__root.tsx': ROOT_ROUTE_TSX,
-    'src/routes/index.tsx': INDEX_ROUTE_TSX,
+    'src/routes/__root.tsx': dashboard ? DASHBOARD_ROOT_ROUTE_TSX : ROOT_ROUTE_TSX,
+    'src/routes/index.tsx': dashboard ? DASHBOARD_INDEX_ROUTE_TSX : INDEX_ROUTE_TSX,
     'src/routeTree.gen.ts': ROUTE_TREE_GEN_TS,
-    'src/styles.css': STYLES_CSS,
+    'src/styles.css': dashboard ? DASHBOARD_STYLES_CSS : STYLES_CSS,
     [STARTER_SERVER_FILE]: SERVER_MJS,
   };
 }

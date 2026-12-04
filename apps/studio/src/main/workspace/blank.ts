@@ -18,7 +18,7 @@ import { DEFAULT_BRANCH_HANDLE, generateWorkspaceName, mintBlankIdentity, SWEPT_
 import { workspacePathFor, workspaceRoot } from './store.js';
 import { canForgetProjectState, forgetProjectState } from './project-state.js';
 import { gitAvailable } from '../env/git-available.js';
-import type { WorkspaceCreated } from '@studio/events';
+import type { BlankTemplate, WorkspaceCreated } from '@studio/events';
 
 const logger = log('workspace');
 
@@ -115,9 +115,10 @@ export async function initBlankSource(
   manager?: ManagerChoice,
   extra: Readonly<Record<string, string>> = {},
   available: () => Promise<boolean> = () => gitAvailable(),
+  template?: BlankTemplate,
 ): Promise<{ ok: true; history?: 'none' } | { ok: false; detail: string; failure: BlankCreationFailure }> {
   const { source } = claim.bucket;
-  const files = { ...extra, ...adapter.files(manager) };
+  const files = { ...extra, ...adapter.files(manager, template) };
   if (!await available()) {
     writeScaffold(source, files);
     mkdirSync(claim.bucket.worktree);

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { accessSync, constants, existsSync, readFileSync, statSync } from 'node:fs';
 import { delimiter, join } from 'node:path';
+import type { BlankTemplate } from '@studio/events';
 import { userEnv } from '../env/shell-env.js';
 import type { PackageManager } from '../install/detect.js';
 import { REACT_ADAPTER, REACT_MARKERS } from './adapters/react.js';
@@ -21,7 +22,7 @@ export interface StarterAdapter {
   readonly id: StarterAdapterId;
   readonly install: boolean;
   /** Must include `server.mjs`. */
-  files(manager?: ManagerChoice): Readonly<Record<string, string>>;
+  files(manager?: ManagerChoice, template?: BlankTemplate): Readonly<Record<string, string>>;
   briefing(port: number): string;
 }
 

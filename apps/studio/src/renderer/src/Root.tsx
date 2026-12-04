@@ -1,5 +1,5 @@
 import { lazy, useCallback, useEffect, useState } from 'react';
-import type { HarnessId, LaunchLocation, ProjectCreateState, TabAssignment, WorkspaceCreated } from '@studio/events';
+import type { BlankTemplate, HarnessId, LaunchLocation, ProjectCreateState, TabAssignment, WorkspaceCreated } from '@studio/events';
 import { VStack } from '@astryxdesign/core/Layout';
 
 import { primeAgentConnection } from './agent/store.js';
@@ -22,6 +22,7 @@ import { registerRootActions } from './diagnostics/registry.js';
 import { OnboardingFlow } from './onboarding/OnboardingFlow.js';
 import { primePanels } from './panels/store.js';
 import { ignoreRefusal } from './refusal.js';
+import { NewDraftDialog } from './projects/NewDraftDialog.js';
 import { ProjectsScreen } from './projects/ProjectsScreen.js';
 import { primeProjects } from './projects/store.js';
 import { primeArtifactListing } from './canvas/artifact/listing.js';
@@ -105,20 +106,26 @@ export function Root(): React.JSX.Element {
     });
   }, []);
 
+  const [isNewDraftOpen, setNewDraftOpen] = useState(false);
   const createBlankFromProjects = useCallback((): void => {
     startBlankCreate('projects', landBlank);
   }, [landBlank]);
+  const chooseNewDraft = useCallback((template: BlankTemplate): void => {
+    setNewDraftOpen(false);
+    startBlankCreate('projects', landBlank, template);
+  }, [landBlank]);
+  const askNewDraft = useCallback((): void => { setNewDraftOpen(true); }, []);
 
   useEffect(() => {
     const take = (): void => {
       void studio().takeDraftRequest().then((isRequested) => {
-        if (isRequested) startBlankCreate('projects', landBlank);
+        if (isRequested) setNewDraftOpen(true);
       }, ignoreRefusal('projects', 'draft request'));
     };
     const unsubscribe = studio().onDraftRequested(take);
     take();
     return unsubscribe;
-  }, [landBlank]);
+  }, []);
 
   // After the editor unmounts, not before: a create from here would paint the left project's name, git band and outgoing restore until it lands.
   useEffect(() => {
@@ -332,7 +339,7 @@ export function Root(): React.JSX.Element {
           onOpenProject={(workspace) => {
             setScreen({ kind: 'editor', restored: workspace });
           }}
-          onCreateBlank={createBlankFromProjects}
+          onCreateBlank={askNewDraft}
         />
       );
     }
@@ -353,6 +360,7 @@ export function Root(): React.JSX.Element {
       <ReadyToPresent screen={screen.kind} />
       {/* The create outlives the screen it was pushed from. */}
       <BlankCreateModal />
+      <NewDraftDialog isOpen={isNewDraftOpen} onChoose={chooseNewDraft} onDismiss={() => { setNewDraftOpen(false); }} />
       {/* One mount for every surface and gate: the Help item is always enabled (ONL-2350). */}
       <ReportDialog />
       {/* Here, not in `App`: this returns the Projects Screen before `App` renders, so a mount there has no door on Projects. */}

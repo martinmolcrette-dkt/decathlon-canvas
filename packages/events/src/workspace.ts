@@ -91,8 +91,11 @@ export type WorkspaceCreateResult =
 
 export type BlankCreateStage = 'setting-up' | 'installing' | 'starting';
 
+export type BlankTemplate = 'scratch' | 'dashboard';
+
 export interface CreateBlankRequest {
   entryPoint: BlankEntryPoint;
+  template?: BlankTemplate;
   openInNewTab?: boolean;
 }
 
