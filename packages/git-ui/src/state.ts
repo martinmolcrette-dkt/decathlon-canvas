@@ -37,7 +37,8 @@ export type GitPillState =
   | ({ id: 'checks-running'; pr: GitPullRequest } & Readout)
   | ({ id: 'ready-to-merge'; pr: GitPullRequest; dropdownDefault: ReadyDefault } & Actionable)
   | ({ id: 'create-pr'; dirty?: boolean } & Actionable)
-  | ({ id: 'push'; dirty?: boolean } & Actionable);
+  | ({ id: 'push'; dirty?: boolean } & Actionable)
+  | ({ id: 'publish' } & Actionable);
 
 export type GitPillStateId = GitPillState['id'];
 
@@ -58,6 +59,7 @@ export const GIT_PILL_STATES = [
   'ready-to-merge',
   'create-pr',
   'push',
+  'publish',
 ] as const satisfies readonly GitPillStateId[];
 
 export type GitPillActionableId =
@@ -68,7 +70,8 @@ export type GitPillActionableId =
   | 'upload-changes'
   | 'ready-to-merge'
   | 'create-pr'
-  | 'push';
+  | 'push'
+  | 'publish';
 
 export const GIT_PILL_ACTIONABLE: readonly GitPillActionableId[] = [
   'connect-github',
@@ -79,6 +82,7 @@ export const GIT_PILL_ACTIONABLE: readonly GitPillActionableId[] = [
   'ready-to-merge',
   'create-pr',
   'push',
+  'publish',
 ];
 
 export function isActionable(id: GitPillStateId): id is GitPillActionableId {

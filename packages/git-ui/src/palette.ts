@@ -39,6 +39,7 @@ export const PILL_FAMILY: Record<GitPillStateId, Family | 'primary' | 'outline'>
   'ready-to-merge': 'ready',
   'create-pr': 'primary',
   push: 'primary',
+  publish: 'primary',
 };
 
 export const CARD_FAMILY: Record<Exclude<GitCardStateId, 'none'>, Family> = {

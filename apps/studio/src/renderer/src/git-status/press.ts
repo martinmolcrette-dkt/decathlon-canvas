@@ -12,6 +12,8 @@ export function promptKeyFor(state: GitPillState): StringKey | undefined {
       return 'gitStatus.prompt.create-pr';
     case 'push':
       return 'gitStatus.prompt.push';
+    case 'publish':
+      return 'gitStatus.prompt.publish';
     case 'upload-changes':
       return 'gitStatus.prompt.upload-changes';
     case 'download-changes':

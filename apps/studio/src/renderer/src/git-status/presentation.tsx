@@ -42,6 +42,7 @@ export const GIT_STATUS_STRINGS: GitStatusStrings = {
     'ready-to-merge': t('gitStatus.label.ready-to-merge'),
     'create-pr': t('gitStatus.label.create-pr'),
     push: t('gitStatus.label.push'),
+    publish: t('gitStatus.label.publish'),
   },
   workingLabel: {
     'connect-github': t('gitStatus.working.connect-github'),
@@ -52,6 +53,7 @@ export const GIT_STATUS_STRINGS: GitStatusStrings = {
     'ready-to-merge': t('gitStatus.working.ready-to-merge'),
     'create-pr': t('gitStatus.working.create-pr'),
     push: t('gitStatus.working.push'),
+    publish: t('gitStatus.working.publish'),
   },
   cardLabel: {
     'no-git': t('gitStatus.card.no-git'),
@@ -113,7 +115,7 @@ export const GIT_PILL_GLYPHS: GitPillGlyphs = {
 };
 
 export function leadingFor(id: GitPillStateId): React.ReactNode {
-  if (id === 'create-pr' || id === 'push') return glyph(GithubIcon);
+  if (id === 'create-pr' || id === 'push' || id === 'publish') return glyph(GithubIcon);
   if (id === 'upload-changes') return glyph(CloudUploadIcon);
   if (id === 'download-changes') return glyph(CloudDownloadIcon);
   if (id === 'merged') return glyph(MergedIcon);

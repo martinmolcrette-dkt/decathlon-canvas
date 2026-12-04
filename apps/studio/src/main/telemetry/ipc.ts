@@ -122,7 +122,7 @@ import { recordAgentSetupOpened, recordAgentSetupStep } from './setup-step.js';
 const PILL_IDS = new Set([
   'no-access', 'connect-github', 'local-only', 'first-paint', 'merged',
   'pr-closed', 'draft-pr', 'resolve-conflicts', 'fix-checks', 'download-changes',
-  'upload-changes', 'checks-running', 'ready-to-merge', 'create-pr', 'push',
+  'upload-changes', 'checks-running', 'ready-to-merge', 'create-pr', 'push', 'publish',
   'open-in-browser', 'merge',
 ]);
 
@@ -152,6 +152,7 @@ function isDuration(value: unknown): value is number {
 const EXPORT_TYPES: Record<string, 'pr' | 'push' | 'merge'> = {
   'create-pr': 'pr',
   push: 'push',
+  publish: 'push',
   merge: 'merge',
   'ready-to-merge': 'merge',
 };

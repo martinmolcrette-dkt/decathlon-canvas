@@ -18,6 +18,7 @@ export const STUB_STRINGS: GitStatusStrings = {
     'ready-to-merge': 'Ready to Merge',
     'create-pr': 'Create PR',
     push: 'Push to Main',
+    publish: 'Publish to GitHub',
   },
   workingLabel: {
     'connect-github': 'Connecting',
@@ -28,6 +29,7 @@ export const STUB_STRINGS: GitStatusStrings = {
     'ready-to-merge': 'Merging',
     'create-pr': 'Creating PR',
     push: 'Pushing',
+    publish: 'Publishing',
   },
   cardLabel: {
     'no-git': 'No Git yet',
@@ -93,4 +95,5 @@ export const PILL_FIXTURES: Record<GitPillStateId, GitPillState> = {
   'ready-to-merge': { id: 'ready-to-merge', pr: PR, dropdownDefault: 'open-in-browser' },
   'create-pr': { id: 'create-pr' },
   push: { id: 'push' },
+  publish: { id: 'publish' },
 };

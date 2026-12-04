@@ -27,6 +27,7 @@ export function pillStateOf(
 function cascade(m: GitMeasurement, defaults: GitPillDefaults): GitPillState {
   if (m.history === 'none') return { id: 'no-git' };
   if (!m.gitInstalled) return { id: 'first-paint' };
+  if (m.head === 'branch' && m.origin === 'none') return m.ghInstalled && m.ghAuthed ? { id: 'publish' } : { id: 'connect-github' };
   if (m.head !== 'branch' || m.origin !== 'github') return { id: 'local-only' };
   if (!m.ghInstalled || !m.ghAuthed) return { id: 'connect-github' };
   if (m.access === 'denied') {
@@ -77,6 +78,7 @@ const CARD_OF: Record<GitPillStateId, GitCardStateId> = {
   'ready-to-merge': 'ready-to-merge',
   'create-pr': 'none',
   push: 'none',
+  publish: 'local-only',
 };
 
 export function cardStateFor(state: GitPillState): GitCardStateId {

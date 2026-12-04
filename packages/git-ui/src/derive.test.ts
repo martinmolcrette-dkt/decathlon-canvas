@@ -147,6 +147,7 @@ describe('cardStateFor', () => {
       'ready-to-merge': 'ready-to-merge',
       'create-pr': 'not-uploaded',
       push: 'not-uploaded',
+      publish: 'local-only',
     } as const;
     for (const id of GIT_PILL_STATES) {
       expect(cardStateFor(derivePillState(row(MEASUREMENT_FIXTURES[id]), id === 'push' ? PUSH : D))).toBe(expected[id]);
