@@ -45,5 +45,6 @@
   "rail.sdlc.skills": "Skills",
   "rail.sdlc.custom.title": "Team customizations missing",
   "rail.sdlc.custom.body": "The agents run without your team's rules. Apply them to this project.",
-  "rail.sdlc.custom.apply": "Apply"
+  "rail.sdlc.custom.apply": "Apply",
+  "rail.sdlc.tabs.label": "Agents or skills"
 }

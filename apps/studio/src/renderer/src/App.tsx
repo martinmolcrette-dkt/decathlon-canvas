@@ -24,7 +24,7 @@ import { useExportPanel } from './canvas/artifact/exportPanelState.js';
 import { ChatRegion } from './chat/ChatRegion.js';
 import { CodePanelSurface } from './code/CodePanelSurface.js';
 import { SdlcPanel } from './sdlc/SdlcPanel.js';
-import { submitChatPrompt } from './chat/submitRegistry.js';
+import { requestComposerText } from './chat/composerRequest.js';
 import { useLeftPanelView } from './rail/useLeftPanelView.js';
 import { t } from '@studio/i18n';
 import { REGION } from './layout.js';
@@ -53,7 +53,7 @@ const ArtifactsSurface = memo(ArtifactSidebar);
 const CodeSurface = memo(CodePanelSurface);
 
 function runSdlcSkill(skill: SdlcSkill): void {
-  void submitChatPrompt({ text: `/${skill.name}`, skills: [{ kind: 'skill', agent: 'copilot', name: skill.name, description: skill.description }] });
+  requestComposerText(`/${skill.name} `);
 }
 
 export function App({

@@ -45,5 +45,6 @@
   "rail.sdlc.skills": "スキル",
   "rail.sdlc.custom.title": "チームのカスタマイズがありません",
   "rail.sdlc.custom.body": "エージェントがチームのルールなしで動作します。このプロジェクトに適用してください。",
-  "rail.sdlc.custom.apply": "適用"
+  "rail.sdlc.custom.apply": "適用",
+  "rail.sdlc.tabs.label": "エージェントとスキルの切り替え"
 }

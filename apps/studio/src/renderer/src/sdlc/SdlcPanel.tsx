@@ -3,6 +3,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { Heading } from '@astryxdesign/core/Heading';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Text } from '@astryxdesign/core/Text';
+import { ToggleButton, ToggleButtonGroup } from '@astryxdesign/core/ToggleButton';
 import type { SdlcSkill, SdlcStatus } from '@studio/events';
 import { t } from '@studio/i18n';
 import { studio } from '../bridge.js';
@@ -11,13 +12,13 @@ import { ignoreRefusal } from '../refusal.js';
 
 const AGENT_PREFIX = 'bmad-agent-';
 
+type Tab = 'agents' | 'skills';
 type Install = 'idle' | 'running' | 'failed';
 
-function SkillList({ title, skills, onRun }: { title: string; skills: readonly SdlcSkill[]; onRun: (skill: SdlcSkill) => void }): React.JSX.Element | null {
+function SkillList({ skills, onRun }: { skills: readonly SdlcSkill[]; onRun: (skill: SdlcSkill) => void }): React.JSX.Element | null {
   if (skills.length === 0) return null;
   return (
     <section style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-      <Text type="supporting" weight="medium" color="secondary">{title}</Text>
       {skills.map((skill) => (
         <button
           key={skill.name}
@@ -37,6 +38,7 @@ function SkillList({ title, skills, onRun }: { title: string; skills: readonly S
 /** The SDLC agents and skills a project holds; a press sends one to the Onlook Agent. */
 export function SdlcPanel({ onRun }: { onRun: (skill: SdlcSkill) => void }): React.JSX.Element {
   const [status, setStatus] = useState<SdlcStatus | undefined>();
+  const [tab, setTab] = useState<Tab>('agents');
   const [install, setInstall] = useState<Install>('idle');
   const read = useCallback((): void => {
     void studio().sdlcStatus().then(setStatus, ignoreRefusal('rail', 'sdlc status'));
@@ -92,8 +94,24 @@ export function SdlcPanel({ onRun }: { onRun: (skill: SdlcSkill) => void }): Rea
               </div>
             </div>
           )}
-          <SkillList title={t('rail.sdlc.agents')} skills={status.skills.filter((skill) => skill.name.startsWith(AGENT_PREFIX))} onRun={onRun} />
-          <SkillList title={t('rail.sdlc.skills')} skills={status.skills.filter((skill) => !skill.name.startsWith(AGENT_PREFIX))} onRun={onRun} />
+          <ToggleButtonGroup
+            label={t('rail.sdlc.tabs.label')}
+            type="single"
+            size="sm"
+            value={tab}
+            onChange={(next) => {
+              if (next === 'agents' || next === 'skills') setTab(next);
+            }}
+            data-testid="sdlc-tabs"
+          >
+            <ToggleButton value="agents" label={t('rail.sdlc.agents')}>
+              <Text type="supporting" weight="medium">{t('rail.sdlc.agents')}</Text>
+            </ToggleButton>
+            <ToggleButton value="skills" label={t('rail.sdlc.skills')}>
+              <Text type="supporting" weight="medium">{t('rail.sdlc.skills')}</Text>
+            </ToggleButton>
+          </ToggleButtonGroup>
+          <SkillList skills={status.skills.filter((skill) => skill.name.startsWith(AGENT_PREFIX) === (tab === 'agents'))} onRun={onRun} />
         </>
       )}
       </div>
