@@ -191,7 +191,7 @@ export class CopilotSession implements AgentBackend {
         ? undefined
         : { permissionDecision: 'deny', permissionDecisionReason: 'This tool is unavailable in the current mode.' } },
       onExitPlanModeRequest: () => ({ approved: false, feedback: 'Present the plan in chat and wait for the user to switch modes.' }),
-      sandboxConfig: { enabled: true, userPolicy: { filesystem: { readwritePaths: [worktree], readonlyPaths: COPILOT_READONLY_PATHS() } } },
+      sandboxConfig: { enabled: true, userPolicy: { filesystem: { readwritePaths: [worktree, join(homedir(), '.config/gh')], readonlyPaths: COPILOT_READONLY_PATHS() } } },
       skipCustomInstructions: false,
       ...(instructions === undefined ? {} : { systemMessage: { mode: 'append', content: instructions } }),
       availableTools: copilotToolsForMode(this.mode, this.studioToolNames),
