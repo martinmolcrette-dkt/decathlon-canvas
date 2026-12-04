@@ -300,6 +300,7 @@ const answers: Omit<StudioBridge, Inert> & Partial<Pick<StudioBridge, Inert>> = 
   reorderWorkspaces: async () => {},
 
   listGitStatus: async () => ({}),
+  registryAuth: async () => 'unknown' as const,
   gitPillDefaults: async () => GIT_PILL_SHIPPED_DEFAULTS,
   setGitPillDefault: async (patch) => ({ ...GIT_PILL_SHIPPED_DEFAULTS, ...patch }),
 

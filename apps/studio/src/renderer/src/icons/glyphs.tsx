@@ -3,6 +3,7 @@ import type { IconType } from '@astryxdesign/core/Icon';
 import type { HarnessId } from '@studio/events';
 import type { CentralIconBaseProps } from '@central-icons-react/round-outlined-radius-1-stroke-1.5/CentralIconBase';
 
+import { IconKey1 } from '@central-icons-react/round-outlined-radius-1-stroke-1.5/IconKey1';
 import { IconArrowRotateClockwise } from '@central-icons-react/round-outlined-radius-1-stroke-1.5/IconArrowRotateClockwise';
 import { IconArrowUpRight } from '@central-icons-react/round-outlined-radius-1-stroke-1.5/IconArrowUpRight';
 import { IconCircleInfo } from '@central-icons-react/round-outlined-radius-1-stroke-1.5/IconCircleInfo';
@@ -288,6 +289,8 @@ export const PlusLargeIcon = glyph(IconPlusLarge, 'PlusLargeIcon');
 export const RecenterIcon = glyph(IconFocusSquare, 'RecenterIcon');
 
 export const HelpIcon = glyph(IconCircleQuestionmark, 'HelpIcon');
+
+export const KeyIcon = glyph(IconKey1, 'KeyIcon');
 
 /** The account menu's last row (ONL-2701). */
 export const SignOutIcon = glyph(IconArrowRightSquare, 'SignOutIcon');

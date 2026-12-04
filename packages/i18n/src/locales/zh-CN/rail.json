@@ -12,5 +12,9 @@
   "rail.help.reportIssue": "报告问题",
   "rail.help.requestFeature": "建议新功能",
   "rail.help.shortcuts": "键盘快捷键",
-  "rail.help.tour": "教程"
+  "rail.help.tour": "教程",
+  "rail.registry.checking": "设计系统注册表：检查中…",
+  "rail.registry.signedIn": "设计系统注册表：已登录",
+  "rail.registry.signedOut": "设计系统注册表：已登出。请先运行 gcloud auth login，再运行 npx google-artifactregistry-auth。",
+  "rail.registry.unknown": "设计系统注册表：状态未知（是否离线？）"
 }

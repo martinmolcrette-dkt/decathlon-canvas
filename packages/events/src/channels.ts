@@ -17,6 +17,7 @@ import type {
   GitStatusChange,
   GitStatusList,
 } from './git-status.js';
+import type { RegistryAuthStatus } from './registry.js';
 
 import type {
   CanvasCameraSave,
@@ -202,6 +203,7 @@ export const CHANNELS = {
     /** Resolves on acceptance; effects arrive as events. Answers a view with no Project too: `session.start` is how a view enters one. */
     agentCommand: { name: 'agent:command', from: TAB, scope: 'project-or-none', request: one<ClientCommand>(), response: of<AgentCommandAcceptance>(), tab: 'agentCommand' },
     listGitStatus: { name: 'git-status:list', from: TAB, request: none, response: of<GitStatusList>(), tab: 'listGitStatus' },
+    registryAuth: { name: 'registry:auth', from: TAB, request: none, response: of<RegistryAuthStatus>(), tab: 'registryAuth' },
     gitPillDefaults: { name: 'git-status:defaults', from: TAB, request: none, response: of<GitPillDefaults>(), tab: 'gitPillDefaults' },
     setGitPillDefault: { name: 'git-status:set-default', from: TAB, request: one<GitPillDefaultsPatch>(), response: of<GitPillDefaults>(), tab: 'setGitPillDefault' },
     /** This and `agent:probe` answer a view with no Project too: the connection verdict is the machine's. */

@@ -12,5 +12,9 @@
   "rail.help.reportIssue": "Report an issue",
   "rail.help.requestFeature": "Request a feature",
   "rail.help.shortcuts": "Keyboard shortcuts",
-  "rail.help.tour": "Tutorial"
+  "rail.help.tour": "Tutorial",
+  "rail.registry.checking": "Design system registry: checking…",
+  "rail.registry.signedIn": "Design system registry: signed in",
+  "rail.registry.signedOut": "Design system registry: signed out. Run gcloud auth login, then npx google-artifactregistry-auth.",
+  "rail.registry.unknown": "Design system registry: status unknown (offline?)"
 }
