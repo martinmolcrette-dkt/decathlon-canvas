@@ -3,7 +3,7 @@ import type { PanelsState } from '@studio/events';
 import { REGION } from '../layout.js';
 
 /** Which view the left panel is showing. Not `mode`: `CanvasMode` is the Design/Preview axis, with its own switch and keys (ONL-2563). */
-export type LeftPanelView = 'designs' | 'artifacts' | 'code';
+export type LeftPanelView = 'designs' | 'artifacts' | 'code' | 'sdlc';
 
 /** The Code view falls back to Designs while its experiment is off. */
 export function shownLeftPanelView(stored: LeftPanelView, isCodeEnabled: boolean): LeftPanelView {

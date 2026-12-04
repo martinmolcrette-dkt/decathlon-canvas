@@ -3,7 +3,7 @@ import { Stack, VStack } from '@astryxdesign/core/Layout';
 import { ToggleButton, ToggleButtonGroup } from '@astryxdesign/core/ToggleButton';
 
 import { t } from '@studio/i18n';
-import { GlyphCode, GlyphFiles, GlyphArtifact } from '../icons/glyphs.js';
+import { GlyphCode, GlyphFiles, GlyphArtifact, GlyphSdlc } from '../icons/glyphs.js';
 import { DecathlonOrbitMark } from '../icons/DecathlonOrbitMark.js';
 import { REGION } from '../layout.js';
 import { HAIRLINE, SURFACE } from '../panels/rowGeometry.js';
@@ -21,6 +21,7 @@ const VIEW_GLYPH: Record<LeftPanelView, typeof GlyphFiles> = {
   designs: GlyphFiles,
   artifacts: GlyphArtifact,
   code: GlyphCode,
+  sdlc: GlyphSdlc,
 };
 
 /** Separates the mark from the views it is not one of; `24` is the mock's own number, half the rail's width. */
@@ -116,7 +117,7 @@ export function RailView({ view, onView, head, foot, codeEnabled = false }: Rail
         value={view}
         onChange={(next) => {
           // The group reports a press on the ACTIVE toggle as null; the panel always shows one of the two, so that press is a no-op.
-          if (next === 'designs' || next === 'artifacts' || next === 'code') onView(next);
+          if (next === 'designs' || next === 'artifacts' || next === 'code' || next === 'sdlc') onView(next);
         }}
         data-testid="rail-views"
       >

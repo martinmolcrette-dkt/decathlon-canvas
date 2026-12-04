@@ -18,6 +18,7 @@ import type {
   GitStatusList,
 } from './git-status.js';
 import type { RegistryAuthDetails, RegistryAuthStatus, RegistryAuthStep, RegistryStepResult } from './registry.js';
+import type { SdlcInstallResult, SdlcStatus } from './sdlc.js';
 
 import type {
   CanvasCameraSave,
@@ -205,6 +206,8 @@ export const CHANNELS = {
     listGitStatus: { name: 'git-status:list', from: TAB, request: none, response: of<GitStatusList>(), tab: 'listGitStatus' },
     registryAuthDetails: { name: 'registry:auth-details', from: TAB, request: none, response: of<RegistryAuthDetails>(), tab: 'registryAuthDetails' },
     registryRunStep: { name: 'registry:run-step', from: TAB, request: one<RegistryAuthStep>(), response: of<RegistryStepResult>(), tab: 'registryRunStep' },
+    sdlcStatus: { name: 'sdlc:status', from: TAB, scope: 'project', request: none, response: of<SdlcStatus>(), tab: 'sdlcStatus' },
+    sdlcInstall: { name: 'sdlc:install', from: TAB, scope: 'project', request: none, response: of<SdlcInstallResult>(), tab: 'sdlcInstall' },
     registryAuth: { name: 'registry:auth', from: TAB, request: none, response: of<RegistryAuthStatus>(), tab: 'registryAuth' },
     gitPillDefaults: { name: 'git-status:defaults', from: TAB, request: none, response: of<GitPillDefaults>(), tab: 'gitPillDefaults' },
     setGitPillDefault: { name: 'git-status:set-default', from: TAB, request: one<GitPillDefaultsPatch>(), response: of<GitPillDefaults>(), tab: 'setGitPillDefault' },

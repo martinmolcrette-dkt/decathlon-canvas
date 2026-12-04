@@ -12,6 +12,7 @@ import {
   PANEL_LIMITS,
   type PanelsState,
   type ProjectCreateState,
+  type SdlcSkill,
   type WorkspaceCreated,
 } from '@studio/events';
 import { ConnectFlowProvider } from './canvas/ConnectFlow.js';
@@ -22,6 +23,8 @@ import { ExportPanel } from './canvas/artifact/ExportPanel.js';
 import { useExportPanel } from './canvas/artifact/exportPanelState.js';
 import { ChatRegion } from './chat/ChatRegion.js';
 import { CodePanelSurface } from './code/CodePanelSurface.js';
+import { SdlcPanel } from './sdlc/SdlcPanel.js';
+import { submitChatPrompt } from './chat/submitRegistry.js';
 import { useLeftPanelView } from './rail/useLeftPanelView.js';
 import { t } from '@studio/i18n';
 import { REGION } from './layout.js';
@@ -48,6 +51,10 @@ const ChatSurface = memo(ChatRegion);
 const SidebarSurface = memo(Sidebar);
 const ArtifactsSurface = memo(ArtifactSidebar);
 const CodeSurface = memo(CodePanelSurface);
+
+function runSdlcSkill(skill: SdlcSkill): void {
+  void submitChatPrompt({ text: `/${skill.name}`, skills: [{ kind: 'skill', agent: 'copilot', name: skill.name, description: skill.description }] });
+}
 
 export function App({
   restoredWorkspace,
@@ -209,7 +216,7 @@ export function App({
 
         <HStack
           as="aside"
-          aria-label={isCode ? t('code.panel.label') : leftPanelView === 'artifacts' ? t('rail.artifacts') : t('sidebar.label')}
+          aria-label={isCode ? t('code.panel.label') : leftPanelView === 'artifacts' ? t('rail.artifacts') : leftPanelView === 'sdlc' ? t('rail.sdlc.panel.label') : t('sidebar.label')}
           width={REGION.rail + left.size}
           className="left-panel-width"
           data-testid="sidebar"
@@ -219,7 +226,7 @@ export function App({
           <RegionErrorBoundary region="sidebar" key={leftPanelView}
             fallbackStyle={{ flex: '1 1 auto', minWidth: 0, ...SURFACE, borderRight: HAIRLINE }}>
             <LeftPanelContent view={leftPanelView} width={left.size - 1}>
-              {isCode ? <CodeSurface /> : leftPanelView === 'artifacts' ? <ArtifactsSurface /> : <SidebarSurface />}
+              {isCode ? <CodeSurface /> : leftPanelView === 'artifacts' ? <ArtifactsSurface /> : leftPanelView === 'sdlc' ? <SdlcPanel onRun={runSdlcSkill} /> : <SidebarSurface />}
             </LeftPanelContent>
           </RegionErrorBoundary>
           {!leftHidden && <ResizeHandle

@@ -3,6 +3,7 @@ import type { IconType } from '@astryxdesign/core/Icon';
 import type { HarnessId } from '@studio/events';
 import type { CentralIconBaseProps } from '@central-icons-react/round-outlined-radius-1-stroke-1.5/CentralIconBase';
 
+import { IconChecklist } from '@central-icons-react/round-outlined-radius-1-stroke-1.5/IconChecklist';
 import { IconKey1 } from '@central-icons-react/round-outlined-radius-1-stroke-1.5/IconKey1';
 import { IconArrowRotateClockwise } from '@central-icons-react/round-outlined-radius-1-stroke-1.5/IconArrowRotateClockwise';
 import { IconArrowUpRight } from '@central-icons-react/round-outlined-radius-1-stroke-1.5/IconArrowUpRight';
@@ -301,6 +302,7 @@ export const SignOutIcon = glyph(IconArrowRightSquare, 'SignOutIcon');
 export const GlyphFiles = IconFiles;
 export const FileGlyph = glyph(IconFiles, 'FileGlyph');
 export const GlyphCode = IconCode;
+export const GlyphSdlc = IconChecklist;
 /** The machine checklist's developer-tools row. `IconCodeBrackets`, not `GlyphCode`: `IconCode` frames the `</>` in the rounded square the helper row's terminal already uses (ONL-3111). */
 export const CodeBracketsGlyph = IconCodeBrackets;
 

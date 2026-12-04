@@ -32,5 +32,15 @@
   "rail.registry.dialog.running": "Running…",
   "rail.registry.dialog.refresh": "Refresh",
   "rail.registry.dialog.done": "Done.",
-  "rail.registry.dialog.failed": "Failed."
+  "rail.registry.dialog.failed": "Failed.",
+  "rail.sdlc": "SDLC",
+  "rail.sdlc.panel.label": "SDLC agents and skills",
+  "rail.sdlc.loading": "Reading the project…",
+  "rail.sdlc.empty.title": "Set up the SDLC",
+  "rail.sdlc.empty.body": "Installs the agents and skills in this project, so the Onlook Agent can follow each phase from analysis to delivery.",
+  "rail.sdlc.install": "Install",
+  "rail.sdlc.installing": "Installing…",
+  "rail.sdlc.failed": "The install failed.",
+  "rail.sdlc.agents": "Agents",
+  "rail.sdlc.skills": "Skills"
 }

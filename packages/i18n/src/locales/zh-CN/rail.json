@@ -32,5 +32,15 @@
   "rail.registry.dialog.running": "运行中…",
   "rail.registry.dialog.refresh": "刷新",
   "rail.registry.dialog.done": "已完成。",
-  "rail.registry.dialog.failed": "失败。"
+  "rail.registry.dialog.failed": "失败。",
+  "rail.sdlc": "SDLC",
+  "rail.sdlc.panel.label": "SDLC 智能体与技能",
+  "rail.sdlc.loading": "正在读取项目…",
+  "rail.sdlc.empty.title": "设置 SDLC",
+  "rail.sdlc.empty.body": "在此项目中安装智能体与技能，Onlook Agent 即可按从分析到交付的各个阶段推进。",
+  "rail.sdlc.install": "安装",
+  "rail.sdlc.installing": "正在安装…",
+  "rail.sdlc.failed": "安装失败。",
+  "rail.sdlc.agents": "智能体",
+  "rail.sdlc.skills": "技能"
 }

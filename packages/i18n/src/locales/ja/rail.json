@@ -32,5 +32,15 @@
   "rail.registry.dialog.running": "実行中…",
   "rail.registry.dialog.refresh": "更新",
   "rail.registry.dialog.done": "完了しました。",
-  "rail.registry.dialog.failed": "失敗しました。"
+  "rail.registry.dialog.failed": "失敗しました。",
+  "rail.sdlc": "SDLC",
+  "rail.sdlc.panel.label": "SDLC のエージェントとスキル",
+  "rail.sdlc.loading": "プロジェクトを読み込み中…",
+  "rail.sdlc.empty.title": "SDLC をセットアップ",
+  "rail.sdlc.empty.body": "このプロジェクトにエージェントとスキルをインストールすると、Onlook Agent が分析から納品までの各フェーズに沿って進められます。",
+  "rail.sdlc.install": "インストール",
+  "rail.sdlc.installing": "インストール中…",
+  "rail.sdlc.failed": "インストールに失敗しました。",
+  "rail.sdlc.agents": "エージェント",
+  "rail.sdlc.skills": "スキル"
 }
