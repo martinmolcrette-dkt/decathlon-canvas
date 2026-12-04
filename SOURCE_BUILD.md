@@ -1,6 +1,6 @@
-# Build Onlook Source on a Mac
+# Build Decathlon Canvas on a Mac
 
-Onlook Source runs locally without an Onlook account, email address, cloud keys or `.env` file. To chat, connect your own Claude Code or Codex account during setup. Those providers have their own account and subscription requirements.
+Decathlon Canvas runs locally without an Onlook account, email address, cloud keys or `.env` file. To chat, connect your own Claude Code or Codex account during setup. Those providers have their own account and subscription requirements.
 
 ## Prerequisites
 
@@ -41,7 +41,7 @@ On first launch, Projects opens directly. Create or open a Project, then choose 
 bun run build:dmg
 ```
 
-This builds both Mac architectures and creates `Onlook Source` apps, DMGs and ZIPs under `release/`. It needs no Onlook signing credentials. Without a Developer ID, the result is for your own Mac, not a trusted download for other people. To build app bundles without installers, use `bun run build:dmg --dir`.
+This builds both Mac architectures and creates `Decathlon Canvas` apps, DMGs and ZIPs under `release/`. It needs no Onlook signing credentials. Without a Developer ID, the result is for your own Mac, not a trusted download for other people. To build app bundles without installers, use `bun run build:dmg --dir`.
 
 Allow about 2.3 GB for `release/` in addition to the checkout and installed dependencies. Packaging also needs temporary space, and output size varies by version. You can delete `release/` when you no longer need the packaged apps and installers.
 
@@ -51,16 +51,16 @@ Open the app matching your Mac:
 
 ```sh
 # Apple silicon
-open 'release/mac-arm64/Onlook Source.app'
+open 'release/mac-arm64/Decathlon Canvas.app'
 # Intel
-open 'release/mac/Onlook Source.app'
+open 'release/mac/Decathlon Canvas.app'
 ```
 
 If macOS blocks an unsigned app you built, follow macOS’s Privacy & Security guidance. Don’t disable Gatekeeper globally.
 
 ## Separate from official Onlook
 
-Onlook Source uses bundle ID `com.onlook.studio.source` and stores its data in `~/Library/Application Support/Onlook Studio Source`. It doesn’t read official Onlook’s data or install its updates. To update your source build, pull the repository, install dependencies again, and rebuild.
+Decathlon Canvas uses bundle ID `com.onlook.studio.source` and stores its data in `~/Library/Application Support/Onlook Studio Source`. It doesn’t read official Onlook’s data or install its updates. To update your source build, pull the repository, install dependencies again, and rebuild.
 
 Official builds use a separate cloud build configuration, which adds sign-in, cloud services and updates. Signing or packaging a source build doesn't make it an official build.
 
