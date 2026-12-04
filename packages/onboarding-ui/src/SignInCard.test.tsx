@@ -89,15 +89,15 @@ describe('SignInCard', () => {
   test('every word comes from the bag', () => {
     const zz = zzStrings(STUB_STRINGS);
     for (const id of CLAUDE_SETUP_STATES) {
-      expect(render(detailFromTheBag(CLAUDE_SETUP_FIXTURES[id]), 'dialog', zz)).not.toMatch(/Sign in|Claude|Onlook|Terminal|Paste it/);
+      expect(render(detailFromTheBag(CLAUDE_SETUP_FIXTURES[id]), 'dialog', zz)).not.toMatch(/Sign in|Claude|Decathlon Canvas|Terminal|Paste it/);
     }
     for (const variant of Object.values(CLAUDE_SETUP_VARIANTS)) {
       for (const host of ['dialog', 'chat'] as const) {
-        expect(render(detailFromTheBag(variant), host, zz)).not.toMatch(/Signed in|Claude|Onlook|Terminal|Paste it/);
+        expect(render(detailFromTheBag(variant), host, zz)).not.toMatch(/Signed in|Claude|Decathlon Canvas|Terminal|Paste it/);
       }
     }
     for (const id of CHATGPT_SETUP_STATES) {
-      expect(render(detailFromTheBag(CHATGPT_SETUP_FIXTURES[id]), 'dialog', zz)).not.toMatch(/Sign in|Set up the|Onlook|Terminal/);
+      expect(render(detailFromTheBag(CHATGPT_SETUP_FIXTURES[id]), 'dialog', zz)).not.toMatch(/Sign in|Set up the|Decathlon Canvas|Terminal/);
     }
   });
 });

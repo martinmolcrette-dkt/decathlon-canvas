@@ -1,3 +1,4 @@
+import { agentName } from '../agents/name.js';
 import { DropdownMenu, DropdownMenuItem } from '@astryxdesign/core/DropdownMenu';
 import { MENU_SURFACE } from '../menu/surface.js';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
@@ -49,6 +50,7 @@ import { planLimits } from './limitCopy.js';
 import { chatStrings } from './chatStrings.js';
 import { createChatSession, INITIAL_CHAT_SESSION } from './chatSession.js';
 import { ComposerValue } from './ComposerValue.js';
+import { CopilotModeMenu } from './CopilotModeMenu.js';
 import { chatPanelProps, modelMenuFooter, PANEL_ICONS, setupNarration } from './panelProps.js';
 import { composerStatusFor } from './composerStatus.js';
 import { connectionForChat } from './connectionForChat.js';
@@ -470,7 +472,7 @@ export function ChatRegion(): React.JSX.Element {
   useEffect(() => model.watchNotice(noticeDueAt), [model, noticeDueAt]);
   // Once due, a once-a-second tick keeps the silence notice's count true; a healthy turn never reaches it (ONL-2903).
   const silenceTick = chat.silenceTick;
-  const noticeAgent = (session.state.harnessId ?? session.connection.harness) === 'codex' ? t('agent.name.codex') : t('agent.name.claude');
+  const noticeAgent = agentName(session.state.harnessId ?? session.connection.harness);
   const { isStreaming: noticeStreaming, retrying, retryingSince, silentSince, sessionId: noticeSessionId, harnessId: noticeHarnessId, turnStartedAt: noticeTurnStartedAt } = session.state;
   // `noticeClock` and the tick are re-render triggers, not arguments: the comparison reads the wall clock.
   const notice = useMemo(
@@ -491,8 +493,9 @@ export function ChatRegion(): React.JSX.Element {
   const setupCodex = useAgentSetupStore((state) => state.codex);
   const connection = connectionForChat(session.connection, setupCodex);
   const [setupOpen, setSetupOpen] = useState<HarnessId | null>(null);
-  const otherHarness = harnessId === 'codex' ? 'claude' : 'codex';
+  const otherHarness = harnessId === 'codex' || harnessId === 'copilot' ? 'claude' : 'codex';
   const otherReady = otherHarness === 'codex' ? isCodexConnected(setupCodex) : isClaudeConnected(setupClaude);
+  const codexReady = isCodexConnected(setupCodex);
   const pendingRefill = chat.pendingRefill;
   const switchPhase = chat.switch;
   const isAgentSwitchBusy = session.state.isStreaming || isSendInFlight || isSwitching || recall.isRestoring;
@@ -524,11 +527,11 @@ export function ChatRegion(): React.JSX.Element {
   const newChatRefusal =
     refusal === 'busy' ? t('chat.header.newBusy') : refusal === 'empty' ? t('chat.header.newEmpty') : undefined;
 
-  const agent = harnessId === 'codex' ? t('agent.name.codex') : t('agent.name.claude');
+  const agent = agentName(harnessId);
   const limitClock = chat.limitClock;
   useEffect(() => model.watchLimits(session.state.limits ?? []), [model, session.state.limits, limitClock]);
   useEffect(() => {
-    model.reportLimits(transcriptStructure, harnessId === 'codex' ? 'codex' : 'claude', session.announcedSessionId, session.liveErrors);
+    model.reportLimits(transcriptStructure, harnessId ?? 'claude', session.announcedSessionId, session.liveErrors);
   }, [model, transcriptStructure, session.announcedSessionId, session.liveErrors, harnessId]);
 
   // Nothing to change yet while the canvas is empty on every page (ONL-2744).
@@ -684,7 +687,12 @@ export function ChatRegion(): React.JSX.Element {
         harness: harnessId,
         controls,
         permission: hasConnectors ? permissionControl : undefined,
-        agentAction: { harness: otherHarness, ready: otherReady, isDisabled: isAgentSwitchBusy || isAgentSwitching, onClick: () => onSwitchAgent(otherHarness, otherReady, undefined, true) },
+        agentActions: [
+          { harness: otherHarness, ready: otherReady, isDisabled: isAgentSwitchBusy || isAgentSwitching, onClick: () => onSwitchAgent(otherHarness, otherReady, undefined, true) },
+          harnessId === 'copilot'
+            ? { harness: 'codex', ready: codexReady, isDisabled: isAgentSwitchBusy || isAgentSwitching, onClick: () => onSwitchAgent('codex', codexReady, undefined, true) }
+            : { harness: 'copilot', ready: true, isDisabled: isAgentSwitchBusy || isAgentSwitching, onClick: () => onSwitchAgent('copilot', true, undefined, true) },
+        ],
       }),
       actions: (
         <HStack gap={0.5} vAlign="center" style={COMPOSER_ACTIONS_ANCHOR}>
@@ -815,6 +823,7 @@ export function ChatRegion(): React.JSX.Element {
       controls,
       otherHarness,
       otherReady,
+      codexReady,
       isAgentSwitchBusy,
       isAgentSwitching,
       onSwitchAgent,
@@ -889,17 +898,18 @@ export function ChatRegion(): React.JSX.Element {
     return registerChatSubmit({ submit: submitChat });
   }, [isSwitching, submitChat]);
 
-  const unsupportedPdf = attachmentAgent === 'codex' ? attachments.state.drafts.find((draft) => draft.ref.mediaType === 'application/pdf')?.name : undefined;
+  const unsupportedPdf = attachmentAgent !== 'claude' ? attachments.state.drafts.find((draft) => draft.ref.mediaType === 'application/pdf')?.name : undefined;
   const composerStatus = useMemo<ComposerStatus | undefined>(
     () =>
       // Last: what the recall could not bring back is older than anything that happened since.
       composerStatusFor({
         unsupportedPdfName: unsupportedPdf,
+        attachmentAgent,
         sendRejected,
         attachFailure: attachments.state.failure,
         gatherRefusal,
       }) ?? (recall.missing.length > 0 ? { type: 'warning', message: t('chat.recall.missing', { attachments: recall.missing.join(', ') }) } : undefined),
-    [attachments.state.failure, sendRejected, gatherRefusal, unsupportedPdf, recall.missing],
+    [attachments.state.failure, sendRejected, gatherRefusal, unsupportedPdf, attachmentAgent, recall.missing],
   );
   const isTipsPillDismissed = useSettingsStore((state) => !state.isPrimed || state.tipsPillDismissed);
   const connectorsNoticePrimed = useSettingsStore((state) => state.isPrimed);
@@ -956,6 +966,10 @@ export function ChatRegion(): React.JSX.Element {
 
   const [activeConnectionRemedy, setActiveConnectionRemedy] = useState<ConnectionRemedy>('setUpCodex');
   const runConnectionRemedy = useCallback((remedy: ConnectionRemedy): void => {
+    if (remedy === 'setUpCopilot') {
+      setSetupOpen('copilot');
+      return;
+    }
     setSetupOpen('codex');
     setActiveConnectionRemedy(remedy);
     const setup = useAgentSetupStore.getState();
@@ -1245,6 +1259,10 @@ export function ChatRegion(): React.JSX.Element {
           composerHandleRef: composerHandle,
           composerSlots: shownComposerSlots,
           permission: { control: permissionControl, isInModelMenu: hasConnectors },
+          copilotModeControl: harnessId === 'copilot' && session.state.copilotMode !== undefined && announcedSessionId !== undefined
+            ? <CopilotModeMenu key={announcedSessionId} mode={session.state.copilotMode} sessionId={announcedSessionId}
+                isDisabled={session.state.isStreaming || isSendInFlight || session.connection.status !== 'ok'} />
+            : undefined,
           isPlaceholderShimmering: isStartingFresh,
           usage: { items: session.state.items, limits: planLimits(session.state.limits ?? []) },
           composerValue,

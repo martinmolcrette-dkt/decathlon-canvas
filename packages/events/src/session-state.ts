@@ -200,6 +200,7 @@ export function createSessionProjection(): SessionProjection {
         if (e.effort !== undefined) state.effort = e.effort ?? undefined;
         if (e.permissionMode !== undefined) state.permissionMode = e.permissionMode;
         if (e.permissionModes !== undefined) state.permissionModes = e.permissionModes;
+        if (e.copilotMode !== undefined) state.copilotMode = e.copilotMode ?? undefined;
         break;
 
       case 'session.ended':

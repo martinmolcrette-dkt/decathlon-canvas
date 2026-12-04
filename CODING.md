@@ -2,7 +2,7 @@
 
 ## Stack
 
-Electron. A TypeScript monorepo on Turborepo; Bun installs and runs scripts, and the app runs on Electron's Node. React 19, compiled by the React Compiler, and React Flow; Astryx and StyleX, no Tailwind. Typed IPC in `packages/events`. The Claude Agent SDK and Codex's app-server behind one `AgentBackend`. PostHog for analytics. Electron, the Agent SDK, Astryx and StyleX are pinned to exact versions, and a bump is a deliberate, tested change. Replacing any part of the stack is discussed in an issue before a PR.
+Electron. A TypeScript monorepo on Turborepo; Bun installs and runs scripts, and the app runs on Electron's Node. React 19, compiled by the React Compiler, and React Flow; Astryx and StyleX, no Tailwind. Typed IPC in `packages/events`. The Claude Agent SDK, Codex's app-server and the Copilot SDK behind one `AgentBackend`. PostHog for analytics. Electron, the Agent SDK, Astryx and StyleX are pinned to exact versions, and a bump is a deliberate, tested change. Replacing any part of the stack is discussed in an issue before a PR.
 
 ## Guardrails
 

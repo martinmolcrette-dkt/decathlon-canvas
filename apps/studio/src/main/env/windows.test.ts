@@ -55,7 +55,7 @@ test('Windows CLI jobs keep untrusted arguments out of PowerShell source and att
 });
 
 test('unreadable or fabricated process identities never become owned processes', () => {
-  const own = { pid: 123, cwd: 'C:\\Projects\\Onlook', creationTime: '134052000000000001', command: 'node', ports: [3000] };
+  const own = { pid: 123, cwd: 'C:\\Projects\\Decathlon Canvas', creationTime: '134052000000000001', command: 'node', ports: [3000] };
   expect(parseWindowsProcesses(JSON.stringify([own, { ...own, cwd: null }, { ...own, cwd: 'relative' }, { ...own, pid: -1 }, { ...own, ports: ['3000'] }]))).toEqual([own]);
   expect(() => parseWindowsProcesses('{}')).toThrow();
   expect(codexPlatformTag('win32', 'x64')).toBe('win32-x64');

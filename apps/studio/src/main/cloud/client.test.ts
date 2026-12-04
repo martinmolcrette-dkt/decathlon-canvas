@@ -3,7 +3,7 @@ import { createOnlookClient as createLocalOnlookClient } from './local.js';
 import { statePublisher } from './client.js';
 import { requireStudioTabSender } from '../tabs/sender.js';
 
-describe('Onlook client boundary', () => {
+describe('Decathlon Canvas client boundary', () => {
   test('local stays inert without credentials, listeners or a backend', async () => {
     const client = createLocalOnlookClient();
     let updates = 0;

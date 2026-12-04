@@ -1,4 +1,4 @@
-import type { HarnessId } from '@studio/events';
+import type { GuidedHarness } from '@studio/onboarding-ui/state';
 import { HARNESSES } from '@studio/onboarding-ui/state';
 import { isConnected, type SetupFacts } from '../agents/mapping.js';
 
@@ -7,10 +7,10 @@ export function canContinue(facts: Pick<SetupFacts, 'claude' | 'codex' | 'touche
   return HARNESSES.some((harness) => facts.touched[harness] && isConnected(facts, harness));
 }
 
-export function skipsDetectedSetup(facts: Pick<SetupFacts, 'claude' | 'codex' | 'touched'>, harness: HarnessId): boolean {
+export function skipsDetectedSetup(facts: Pick<SetupFacts, 'claude' | 'codex' | 'touched'>, harness: GuidedHarness): boolean {
   return !facts.touched[harness] && isConnected(facts, harness);
 }
 
-export function harnessToRecord(store: { lastConnected: HarnessId | null }): HarnessId {
+export function harnessToRecord(store: { lastConnected: GuidedHarness | null }): GuidedHarness {
   return store.lastConnected ?? 'claude';
 }

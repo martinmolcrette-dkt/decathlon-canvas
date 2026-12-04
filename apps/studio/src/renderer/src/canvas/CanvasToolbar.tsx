@@ -74,7 +74,7 @@ const RUN_PADDING_START = 9;
 const SURFACE = {
   isolation: 'isolate',
   border: '0.5px solid var(--color-border)',
-  borderRadius: 'var(--radius-container)',
+  borderRadius: 'var(--radius-full)',
   boxShadow: 'var(--shadow-med)',
   padding: 'var(--spacing-1)',
 } as const;

@@ -1,4 +1,4 @@
-import type { HarnessId } from '@studio/events';
+import type { GuidedHarness } from './state.js';
 import type {
   ChatGptSetupStateId,
   ClaudeSetupStateId,
@@ -13,9 +13,9 @@ export interface PerHarnessCopy {
 
 /** `{percent}`, `{email}` and `{plan}` are templates. */
 export interface OnboardingUiStrings {
-  harnessName: Record<HarnessId, string>;
-  setUp: Record<HarnessId, string>;
-  subscription: Record<HarnessId, string>;
+  harnessName: Record<GuidedHarness, string>;
+  setUp: Record<GuidedHarness, string>;
+  subscription: Record<GuidedHarness, string>;
   manage: string;
   preferred: string;
   makePreferred: string;
@@ -25,11 +25,11 @@ export interface OnboardingUiStrings {
   dialogTitle: PerHarnessCopy;
   dialogTitleNoEmail: string;
   dialogBody: PerHarnessCopy;
-  dialogHeader: Record<HarnessId, string>;
+  dialogHeader: Record<GuidedHarness, string>;
   action: Record<SetupAction, string>;
   comingSoon: string;
   comingSoonName: Record<ComingSoonId, string>;
-  chatLine: Record<HarnessId, string>;
+  chatLine: Record<GuidedHarness, string>;
   chatSignedIn: string;
   chatSignedInNoEmail: string;
   /** The sign-in notice over the composer (ONL-2973). */
@@ -42,9 +42,9 @@ export interface OnboardingUiStrings {
   mark: { attention: string; connected: string };
   /** The other agent's card on a failed sheet, keyed by the agent it offers (ONL-2903). */
   otherAgent: {
-    label: Record<HarnessId, string>;
-    needs: Record<HarnessId, string>;
-    ready: Record<HarnessId, string>;
+    label: Record<GuidedHarness, string>;
+    needs: Record<GuidedHarness, string>;
+    ready: Record<GuidedHarness, string>;
     setUp: string;
     use: string;
   };

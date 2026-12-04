@@ -46,13 +46,25 @@ export const HARNESSES = {
     grantsFollowProviderThread: true,
     skillsCarryPath: true,
   },
+  copilot: {
+    id: 'copilot',
+    stored: 'copilot',
+    telemetry: 'copilot',
+    executable: 'copilot',
+    processClass: 'copilot',
+    pdfAttachments: false,
+    reportsPromptChars: true,
+    countsRetryAttempts: false,
+    grantsFollowProviderThread: false,
+    skillsCarryPath: true,
+  },
 } as const satisfies Record<HarnessId, HarnessFacts>;
 
 export type Harness = (typeof HARNESSES)[HarnessId];
 
-const ALL = [HARNESSES.claude, HARNESSES.codex] as const;
+const ALL = Object.values(HARNESSES);
 
-export const STORED_HARNESSES = [HARNESSES.claude.stored, HARNESSES.codex.stored] as const;
+export const STORED_HARNESSES = ALL.map((harness) => harness.stored);
 
 /** A name no Harness answers to reads as Claude, as an absent choice does (ONL-2120). */
 export function harnessFor(id: HarnessId): Harness {

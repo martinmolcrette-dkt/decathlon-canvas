@@ -1,3 +1,4 @@
+import { t } from '@studio/i18n';
 import { useCallback, useMemo, useState } from 'react';
 import { VStack } from '@astryxdesign/core/VStack';
 import type { DefaultPatch, EffortLevel, HarnessId } from '@studio/events';
@@ -15,6 +16,7 @@ import { useSettingsStore } from './store.js';
 import { ExperimentalPane, SettingsNavigation, type SettingsPaneId } from './ExperimentalPane.js';
 
 export function redetectForSetup(harness: HarnessId): void {
+  if (harness === 'copilot') return;
   const { claude, tapClaude, tapCodex } = useAgentSetupStore.getState();
   if (harness === 'claude' && (claude.status === 'signing-in' || claude.status === 'awaiting-code')) return;
   void (harness === 'claude' ? tapClaude('settings') : tapCodex());
@@ -52,9 +54,10 @@ export function SettingsSurface(): React.JSX.Element {
   const claudeDetail = useAgentSetupStore((s) => s.claude.detail);
   const claudePlan = useAgentSetupStore((s) => s.claude.plan ?? s.claudeSettled?.plan);
   const codexStatus = useAgentSetupStore((s) => s.codex.status);
+  const [copilotReady, setCopilotReady] = useState(false);
   const readiness = useMemo(
-    () => readinessByHarness(claudeStatus, codexStatus, claudeDetail),
-    [claudeStatus, codexStatus, claudeDetail],
+    () => ({ ...readinessByHarness(claudeStatus, codexStatus, claudeDetail), copilot: copilotReady ? 'ready' as const : 'needs-attention' as const }),
+    [claudeStatus, codexStatus, claudeDetail, copilotReady],
   );
   const selected = useMemo(() => selectedDefaults(defaults, harness), [defaults, harness]);
   const [open, setOpen] = useState<HarnessId | null>(null);
@@ -78,9 +81,13 @@ export function SettingsSurface(): React.JSX.Element {
   }, []);
   const close = useCallback((): void => setOpen(null), []);
 
+  const modelOptions = selected.options;
+  const autoOnly = harness === 'copilot' && modelOptions.length === 1 && modelOptions[0]?.value === 'auto';
+  const unavailableDefault = harness === 'copilot' && modelOptions.length > 0 && !modelOptions.some((entry) => entry.value === selected.model);
   const models = {
-    value: selected.model,
-    options: selected.options,
+    value: unavailableDefault ? null : selected.model,
+    options: modelOptions,
+    ...(autoOnly ? { description: t('agent.copilot.autoOnly') } : {}),
     onChange: (value: string | null): void => pickDefaultModel(setDefault, harness, selected, value),
   };
   const effort = {
@@ -112,6 +119,7 @@ export function SettingsSurface(): React.JSX.Element {
           harness={open}
           entryPoint="settings"
           onClose={close}
+          onCopilotChecked={(status) => setCopilotReady(status === 'ok')}
           onSwitchHarness={() => onSetUp(open === 'claude' ? 'codex' : 'claude')}
         />
       )}

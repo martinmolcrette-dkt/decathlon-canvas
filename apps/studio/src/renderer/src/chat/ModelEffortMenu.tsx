@@ -1,3 +1,4 @@
+import { agentName } from '../agents/name.js';
 import { useRef } from 'react';
 import type { HarnessId } from '@studio/events';
 import { Button, type ButtonProps } from '@astryxdesign/core/Button';
@@ -27,20 +28,22 @@ export function ModelEffortMenu({
   size,
   testId,
   modelRows,
+  modelNotice,
   isDisabled,
   buttonStyle,
   permission,
-  agentAction,
+  agentActions = [],
 }: {
   icon: IconType;
   label: string;
   size: number;
   testId: string;
   modelRows: ComposerModelRow[];
+  modelNotice?: string;
   isDisabled: boolean;
   buttonStyle?: ButtonProps['style'];
   permission?: ComposerPermissionControl;
-  agentAction?: ComposerAgentAction;
+  agentActions?: ComposerAgentAction[];
 }): React.JSX.Element {
   const buttonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -60,7 +63,7 @@ export function ModelEffortMenu({
         label={label}
         size="sm"
         variant="ghost"
-        isDisabled={isDisabled && (permission === undefined || permission.rows.length === 0) && agentAction === undefined}
+        isDisabled={isDisabled && (permission === undefined || permission.rows.length === 0) && agentActions.length === 0}
         style={buttonStyle}
         // `inherit` rides the button's ink, so the glyph brightens with the label on hover.
         icon={<Icon icon={icon} color="inherit" style={{ width: size, height: size, flexShrink: 0 }} />}
@@ -83,6 +86,7 @@ export function ModelEffortMenu({
           style={MENU_PANEL}
         >
           {modelRows.length > 0 && <MenuHeading label={t('chat.composer.menu.heading')} />}
+          {modelNotice === undefined ? null : <MenuHeading label={modelNotice} />}
           {modelRows.map((row) => {
             const menuRow = (
               <MenuRow
@@ -126,10 +130,11 @@ export function ModelEffortMenu({
               </Submenu>
             );
           })}
-          {agentAction === undefined ? null : (
+          {agentActions.length === 0 ? null : (
             <div role="group" style={modelRows.length > 0 ? { borderBlockStart: 'var(--border-width) solid var(--color-border)', marginBlockStart: 'var(--spacing-1)', paddingBlockStart: 'var(--spacing-1)' } : undefined}>
-              <MenuRow
-                label={t(agentAction.ready ? 'chat.error.useOther' : 'chat.error.setUpOther', { other: t(agentAction.harness === 'codex' ? 'agent.name.codex' : 'agent.name.claude') })}
+              {agentActions.map((agentAction) => <MenuRow
+                key={agentAction.harness}
+                label={t(agentAction.ready ? 'chat.error.useOther' : 'chat.error.setUpOther', { other: agentName(agentAction.harness) })}
                 {...(agentAction.ready ? { description: t('chat.composer.agent.consequence') } : {})}
                 icon={modelMarkIcon(agentAction.harness)}
                 style={{ ...MENU_ITEM_STYLE, cursor: agentAction.isDisabled ? 'default' : 'pointer' }}
@@ -142,7 +147,7 @@ export function ModelEffortMenu({
                   closeAll();
                   agentAction.onClick();
                 }}
-              />
+              />)}
             </div>
           )}
           {permission?.label === undefined ? null : <PermissionRow control={permission} />}

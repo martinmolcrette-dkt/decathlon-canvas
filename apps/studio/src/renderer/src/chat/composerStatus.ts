@@ -1,6 +1,7 @@
 import type { ComposerStatus } from '@studio/chat-ui';
-import { MAX_ELEMENT_SELECTIONS } from '@studio/events';
+import { MAX_ELEMENT_SELECTIONS, type HarnessId } from '@studio/events';
 import type { GatherRefusal } from '../canvas/selection.js';
+import { agentName } from '../agents/name.js';
 import { t } from '@studio/i18n';
 import type { AttachFailure } from '../attachments.js';
 
@@ -21,29 +22,33 @@ const ATTACH_COPY = {
   'unsupported-format': 'chat.attach.failed.unsupported-format',
   'too-large': 'chat.attach.failed.too-large',
   unreadable: 'chat.attach.failed.unreadable',
-  'pdf-unsupported': 'chat.attach.failed.pdfUnsupported',
   'text-too-large': 'chat.attach.failed.textTooLarge',
 } as const;
 
-export function attachFailureStatus(failure: AttachFailure): ComposerStatus {
-  return { type: 'error', message: [...(failure.previous ?? []), failure].map((item) => t(ATTACH_COPY[item.reason], { name: item.name })).join(' · ') };
+export function attachFailureStatus(failure: AttachFailure, agent = agentName('codex')): ComposerStatus {
+  const messages = [...(failure.previous ?? []), failure].map(({ reason, name }) =>
+    reason === 'pdf-unsupported' ? t('chat.attach.failed.pdfUnsupported', { agent, name }) : t(ATTACH_COPY[reason], { name }),
+  );
+  return { type: 'error', message: messages.join(' · ') };
 }
 
 /**
  * One band, one notice: a failure the user has to act on outranks a cap they just bumped (ONL-2482).
- * An attached PDF on ChatGPT leads, because removing the file is the only thing that clears it (ONL-2607).
+ * An unsupported PDF leads, because removing the file is the only thing that clears it (ONL-2607).
  */
 export function composerStatusFor(state: {
   unsupportedPdfName: string | undefined;
+  attachmentAgent?: HarnessId;
   sendRejected: boolean;
   attachFailure: AttachFailure | undefined;
   gatherRefusal: GatherRefusal | null;
 }): ComposerStatus | undefined {
+  const agent = agentName(state.attachmentAgent ?? 'codex');
   if (state.unsupportedPdfName !== undefined) {
-    return { type: 'error', message: t('chat.attach.pdfDraft', { name: state.unsupportedPdfName }) };
+    return { type: 'error', message: t('chat.attach.pdfDraft', { agent, name: state.unsupportedPdfName }) };
   }
   if (state.sendRejected) return { type: 'error', message: t('chat.error.sendFailed') };
   const failure = state.attachFailure;
-  if (failure) return attachFailureStatus(failure);
+  if (failure) return attachFailureStatus(failure, agent);
   return state.gatherRefusal === null ? undefined : gatherRefusalStatus(state.gatherRefusal);
 }

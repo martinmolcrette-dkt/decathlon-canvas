@@ -1,5 +1,5 @@
 appId: com.onlook.studio.source
-productName: Onlook Source
+productName: Decathlon Canvas
 copyright: Copyright © 2026 Onlook
 
 protocols: []
@@ -15,6 +15,7 @@ directories:
 files:
   - out/**
   - '!out/third-party-notices/**'
+  - '!node_modules/@github/copilot-sdk-*/**'
   - package.json
   - from: ../..
     to: .
@@ -41,6 +42,8 @@ files:
 # src/main/agent-host/cli-path.ts rewrites it. Both halves are required.
 asarUnpack:
   - node_modules/node-pty/**
+  - node_modules/koffi/**
+  - node_modules/@koromix/**
   - node_modules/@anthropic-ai/claude-agent-sdk*/**
 
 afterExtract: ./build/stage-electron-notice.mjs

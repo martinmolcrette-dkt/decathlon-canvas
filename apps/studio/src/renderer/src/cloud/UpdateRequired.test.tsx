@@ -12,7 +12,7 @@ import { seatCanvasTransport, type CanvasTransport } from '../canvas/wire.js';
 let root: Root | undefined;
 let container: HTMLDivElement | undefined;
 const SUPPORTED: OnlookState = { revision: 1, session: 'signed-in', connection: 'connected', me: null, profile: null };
-const BLOCKED: OnlookState = { ...SUPPORTED, revision: 2, connection: 'idle', updateRequired: { clientBuild: 99, minimumSupportedBuild: 100, message: 'Update Onlook to continue.' } };
+const BLOCKED: OnlookState = { ...SUPPORTED, revision: 2, connection: 'idle', updateRequired: { clientBuild: 99, minimumSupportedBuild: 100, message: 'Update Decathlon Canvas to continue.' } };
 
 afterEach(async () => {
   await act(async () => root?.unmount());

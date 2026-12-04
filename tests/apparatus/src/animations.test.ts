@@ -3,7 +3,7 @@ import { freezeAnimations, type CdpSocket } from './animations.js';
 import { outcome, settle } from './async.js';
 import type { CdpTarget } from './cdp.js';
 
-const TARGET: CdpTarget = { id: 't', type: 'page', title: 'Onlook', url: 'file:///index.html?tab=t1', webSocketDebuggerUrl: 'ws://fake' };
+const TARGET: CdpTarget = { id: 't', type: 'page', title: 'Decathlon Canvas', url: 'file:///index.html?tab=t1', webSocketDebuggerUrl: 'ws://fake' };
 
 function fakePage() {
   const sent: { method: string; params: Record<string, unknown> }[] = [];

@@ -43,7 +43,7 @@ it.each([
         expect(output.includes(key!)).toBe(telemetry);
         expect(output.includes('/batch/')).toBe(telemetry);
       } else {
-        expect(output).toContain('Sign in to Onlook');
+        expect(output).toContain('Sign in to Decathlon Canvas');
         if (!telemetry) expect(output).not.toContain(key!);
         expect(sdkModules.length > 0).toBe(telemetry);
         expect(output.includes('__PosthogExtensions__')).toBe(telemetry);

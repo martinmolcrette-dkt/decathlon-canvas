@@ -36,3 +36,5 @@
 - From `chat.connectors.menu.heading`: The heading of the connectors menu in the chat panel. `{agent}` holds the agent's product name as the model menu shows it, "Claude" or "ChatGPT", in Latin script; the list below it is that agent's own connectors.
 - From `chat.connectors.menu.otherMore`: Follows the first three tool names in the "Other tools" row's hint and counts the rest. `{count}` is a number.
 - From `chat.connectors.state.awaitingSignIn`: A connector row's status while its sign-in waits in the browser. It shares a narrow row with the tool's name, which keeps its room: a status too long for its share wraps to a second line and makes the row taller. A few characters, in the style of the states beside it, not an instruction.
+
+- In `chat.attach.failed.pdfUnsupported` and `chat.attach.pdfDraft`, `{agent}` is the current agent’s product name.

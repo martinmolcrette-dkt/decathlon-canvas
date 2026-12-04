@@ -39,9 +39,9 @@ describe('packaged Electron security', () => {
   });
 
   it('security selects the packaged app, not the development Electron binary', () => {
-    const context = { appOutDir: '/output', packager: { appInfo: { productFilename: 'Onlook' }, executableName: 'onlook' } };
-    expect(packagedElectronPath({ ...context, electronPlatformName: 'darwin' })).toBe('/output/Onlook.app');
-    expect(packagedElectronPath({ ...context, electronPlatformName: 'win32' })).toBe('/output/Onlook.exe');
+    const context = { appOutDir: '/output', packager: { appInfo: { productFilename: 'Decathlon Canvas' }, executableName: 'onlook' } };
+    expect(packagedElectronPath({ ...context, electronPlatformName: 'darwin' })).toBe('/output/Decathlon Canvas.app');
+    expect(packagedElectronPath({ ...context, electronPlatformName: 'win32' })).toBe('/output/Decathlon Canvas.exe');
     expect(readFileSync(join(import.meta.dirname, '../apps/studio/electron-builder.yml'), 'utf8')).toContain('afterPack: ./build/harden-electron.mjs');
   });
 });

@@ -24,9 +24,8 @@ async function openEditor(flags?: string): Promise<ElectronApplication> {
   const app = await launchStudio(target, {
     STUDIO_WORKSPACE_ROOT: makeWorkspaceRoot(),
     ...FIRST_RUN_ENV,
-    /* The flow shows on a fresh state root anyway, and a forced run writes no completion, so the band would keep
-       its onboarding slots for the whole launch and the editor shell below would never be reached (ONL-3182). */
-    STUDIO_FIRST_RUN: '',
+    /* A guided launch saves completion so the editor gets its ordinary window controls. */
+    STUDIO_FIRST_RUN: 'guided',
     STUDIO_AGENT_VERIFY: 'ok',
     ...(flags === undefined ? {} : { STUDIO_FLAGS: flags }),
   });

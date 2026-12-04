@@ -77,7 +77,7 @@ describe('resource sample failures', () => {
     });
   }
 
-  it('starts no process where Onlook reads no process list, and measures Electron’s own instead', async () => {
+  it('starts no process where Decathlon Canvas reads no process list, and measures Electron’s own instead', async () => {
     const realPlatform = Object.getOwnPropertyDescriptor(process, 'platform')!;
     const watch = watchChildProcesses();
     Object.defineProperty(process, 'platform', { ...realPlatform, value: 'win32' });

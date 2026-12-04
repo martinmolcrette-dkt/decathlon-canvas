@@ -6,7 +6,7 @@ import { studioToolDefinitions } from '../agent-host/studio-tools.js';
 import { isOfferedTool, OFFERED_CANVAS_TOOLS, outsideAnnotations, type ToolAnnotations } from './offered.js';
 
 describe('the tools an outside agent is offered', () => {
-  it('every canvas tool is one Onlook offers its own agent', () => {
+  it('every canvas tool is one Decathlon Canvas offers its own agent', () => {
     process.env['STUDIO_FLAGS'] = 'sections';
     try {
       const own = new Set(studioToolDefinitions(inertToolSinks()).map((tool) => tool.name));
@@ -20,7 +20,7 @@ describe('the tools an outside agent is offered', () => {
     for (const name of Object.values(PROJECT_SETUP_TOOL_NAMES)) expect(isOfferedTool(name)).toBe(false);
   });
 
-  it('only the tools that reach a page outside Onlook say so, and the rest say they do not', () => {
+  it('only the tools that reach a page outside Decathlon Canvas say so, and the rest say they do not', () => {
     expect(outsideAnnotations('evaluate_in_frame', { readOnlyHint: false }).openWorldHint).toBe(true);
     expect(outsideAnnotations('list_frames', { readOnlyHint: true })).toMatchObject({ readOnlyHint: true, openWorldHint: false });
   });

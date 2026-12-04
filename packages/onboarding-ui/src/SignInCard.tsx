@@ -4,7 +4,7 @@ import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import { Text } from '@astryxdesign/core/Text';
 import { NoticeButtons, ShimmerText } from '@studio/chat-ui';
-import { CODE_MAX_LENGTH, type ClaudeBrowser, type HarnessId } from '@studio/events';
+import { CODE_MAX_LENGTH, type ClaudeBrowser } from '@studio/events';
 import { ClaudeSignInButton, signInLabel } from './ClaudeSignInButton.js';
 import {
   avatarFor,
@@ -18,7 +18,9 @@ import {
 import { fill, pickCopy, type OnboardingUiStrings } from './strings.js';
 
 /** The 18px glyphs the 40px avatar bubble draws; `harness` is the brand mark. */
-export type CardGlyphs = Record<HarnessId, ReactNode> & Record<Exclude<AvatarGlyph, 'harness'>, ReactNode>;
+import type { GuidedHarness } from './state.js';
+
+export type CardGlyphs = Record<GuidedHarness, ReactNode> & Record<Exclude<AvatarGlyph, 'harness'>, ReactNode>;
 
 export interface SignInCardProps {
   state: SetupState;

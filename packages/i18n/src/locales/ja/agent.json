@@ -1,5 +1,25 @@
 {
   "agent.card.comingSoon": "対応予定",
   "agent.name.claude": "Claude",
-  "agent.name.codex": "ChatGPT"
+  "agent.name.codex": "ChatGPT",
+  "agent.name.copilot": "GitHub Copilot",
+  "agent.copilot.setup": "GitHub Copilot のセットアップ",
+  "agent.copilot.instructions": "GitHub Copilot CLI をインストールまたは更新してから、ターミナルで copilot login を実行してください。",
+  "agent.copilot.installGuide": "インストールガイドを開く",
+  "agent.copilot.check": "接続を確認",
+  "agent.copilot.error": "GitHub Copilot に接続できませんでした。",
+  "agent.copilot.sessionEnded": "この Copilot セッションは利用できなくなりました。ここから新しいセッションが始まります。",
+  "agent.copilot.autoModel": "自動",
+  "agent.copilot.autoOnly": "この Copilot 接続では自動モードのみ利用できます。",
+  "agent.copilot.mode.ask": "質問",
+  "agent.copilot.mode.askDescription": "質問に答え、プロジェクトを確認します。",
+  "agent.copilot.mode.interactive": "エージェント",
+  "agent.copilot.mode.interactiveDescription": "リクエストごとに Copilot と作業します。",
+  "agent.copilot.mode.plan": "プラン",
+  "agent.copilot.mode.planDescription": "変更を加える前にプランを作成します。",
+  "agent.copilot.mode.autopilot": "自動実行",
+  "agent.copilot.mode.autopilotDescription": "目標に向けて作業を続け、必要なときは承認を求めます。",
+  "agent.copilot.mode.refused": "Copilot のモードを切り替えられませんでした。",
+  "agent.copilot.mode.menu": "GitHub Copilot のモード",
+  "agent.copilot.mode.heading": "モード"
 }

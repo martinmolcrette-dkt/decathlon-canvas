@@ -1,6 +1,7 @@
+import type { GuidedHarness } from '@studio/onboarding-ui/state';
 import { useCallback, useEffect, useState } from 'react';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
-import type { HarnessId, SetupEntryPoint } from '@studio/events';
+import type { SetupEntryPoint } from '@studio/events';
 import { HarnessTile } from '@studio/onboarding-ui';
 import { markFor } from '@studio/onboarding-ui/state';
 import { OnboardingAccount, OnboardingDisplayHeading, OnboardingFooter, OnboardingHeading } from '../onboarding/OnboardingParts.js';
@@ -24,11 +25,11 @@ interface ConnectFooterProps {
 export interface ConnectStepViewProps extends ConnectFooterProps {
   facts: ConnectFacts;
   isContinueEnabled: boolean;
-  onTap: (harness: HarnessId) => void;
-  onContinue: (preferred?: HarnessId) => void;
+  onTap: (harness: GuidedHarness) => void;
+  onContinue: (preferred?: GuidedHarness) => void;
   aside?: React.ReactNode;
-  preferred?: HarnessId;
-  onMakePreferred?: (harness: HarnessId) => void;
+  preferred?: GuidedHarness;
+  onMakePreferred?: (harness: GuidedHarness) => void;
 }
 
 export function ConnectStepView({ facts, isContinueEnabled: enabled, onTap, onContinue, hasBack = false, onBack, onSkip, aside, preferred, onMakePreferred }: ConnectStepViewProps): React.JSX.Element {
@@ -37,7 +38,7 @@ export function ConnectStepView({ facts, isContinueEnabled: enabled, onTap, onCo
   const claudeTile = claudeTileState(facts);
   const codexTile = codexTileState(facts);
   const hasChoice = [claudeTile, codexTile].filter((tile) => markFor(tile) === 'connected').length > 1;
-  const preference = (harness: HarnessId): { isPreferred?: boolean; onMakePreferred?: () => void } =>
+  const preference = (harness: GuidedHarness): { isPreferred?: boolean; onMakePreferred?: () => void } =>
     !split || !hasChoice ? {} : { isPreferred: preferred === harness, ...(onMakePreferred ? { onMakePreferred: () => onMakePreferred(harness) } : {}) };
   return (
     <OnboardingShell data-testid="onboarding-agents" aside={aside} headerEnd={split ? <OnboardingAccount /> : undefined}>
@@ -68,7 +69,7 @@ export function ConnectStepView({ facts, isContinueEnabled: enabled, onTap, onCo
 
 export interface ConnectStepProps extends ConnectFooterProps {
   entryPoint: SetupEntryPoint;
-  onContinue: (preferred?: HarnessId) => void;
+  onContinue: (preferred?: GuidedHarness) => void;
   aside?: React.ReactNode;
 }
 
@@ -78,13 +79,13 @@ export function ConnectStep({ entryPoint, onContinue, hasBack, onBack, onSkip, a
   const codex = useAgentSetupStore((s) => s.codex);
   const codexSignInAttempted = useAgentSetupStore((s) => s.codexSignInAttempted);
   const touched = useAgentSetupStore((s) => s.touched);
-  const [open, setOpen] = useState<HarnessId | null>(null);
-  const [first, setFirst] = useState<HarnessId | undefined>(undefined);
+  const [open, setOpen] = useState<GuidedHarness | null>(null);
+  const [first, setFirst] = useState<GuidedHarness | undefined>(undefined);
   const savedPreferred = useSettingsStore((s) => s.isPrimed ? s.harness : undefined);
   const setPreferred = useSettingsStore((s) => s.setHarness);
 
   const tap = useCallback(
-    (harness: HarnessId): void => {
+    (harness: GuidedHarness): void => {
       if (skipsDetectedSetup(useAgentSetupStore.getState(), harness)) sendTelemetry({ event: 'agent_setup_skipped', properties: { provider: harness, entry_point: entryPoint } });
       setOpen(harness);
       const { tapClaude, tapCodex } = useAgentSetupStore.getState();
@@ -100,7 +101,7 @@ export function ConnectStep({ entryPoint, onContinue, hasBack, onBack, onSkip, a
   useEffect(() => {
     if (first === undefined && firstConnected !== undefined) setFirst(firstConnected);
   }, [first, firstConnected]);
-  const preferred = savedPreferred !== undefined && connected.includes(savedPreferred) ? savedPreferred : first !== undefined && connected.includes(first) ? first : firstConnected;
+  const preferred = savedPreferred !== undefined && savedPreferred !== 'copilot' && connected.includes(savedPreferred) ? savedPreferred : first !== undefined && connected.includes(first) ? first : firstConnected;
   return (
     <>
       <ConnectStepView

@@ -68,7 +68,7 @@ export function readinessByHarness(
   claude: ClaudeSetupStatus,
   codex: CodexSetupStatus,
   claudeDetail?: ClaudeSetupDetail,
-): Record<HarnessId, Readiness> {
+): Record<Exclude<HarnessId, 'copilot'>, Readiness> & { copilot?: Readiness } {
   return { claude: claudeReadiness(claude, claudeDetail), codex: codexReadiness(codex) };
 }
 

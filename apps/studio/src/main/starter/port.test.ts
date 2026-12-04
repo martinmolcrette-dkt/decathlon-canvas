@@ -31,7 +31,7 @@ describe('a starter port', () => {
     }
   });
 
-  test('is taken while Onlook holds it for another server, and free once released', async () => {
+  test('is taken while Decathlon Canvas holds it for another server, and free once released', async () => {
     const { server, port } = await listen('127.0.0.1');
     await new Promise((resolve) => server.close(resolve));
     const owner = {};

@@ -25,17 +25,36 @@ function restore(name: string, value: string | undefined): void {
   else process.env[name] = value;
 }
 
-function useOwnStateRoot(name: string): string {
+function useOwnStateRoot(name: string, guided = false): string {
   const root = makeStateRoot({ name });
   process.env['STUDIO_STATE_ROOT'] = root;
-  delete process.env['STUDIO_FIRST_RUN'];
+  if (guided) process.env['STUDIO_FIRST_RUN'] = 'guided';
+  else delete process.env['STUDIO_FIRST_RUN'];
   resetOnboardingCache();
   resetSettingsCache();
   return root;
 }
 
+describe('ordinary startup', () => {
+  it('opens the product on a clean profile without writing an onboarding record', () => {
+    const root = useOwnStateRoot('onboarding-skipped');
+    expect(readOnboardingState()).toEqual({ hasOnboarded: true });
+    expect(existsSync(join(root, 'onboarding.json'))).toBe(false);
+  });
+
+  it('opens the product after an interrupted walkthrough without adopting its draft agent', () => {
+    const root = useOwnStateRoot('onboarding-skips-incomplete', true);
+    saveOnboardingProgress({ resumeAt: 'import', harness: 'codex' });
+    delete process.env['STUDIO_FIRST_RUN'];
+    prepareOnboardingRecovery(true);
+    expect(readOnboardingState()).toEqual({ hasOnboarded: true });
+    expect(chosenHarness()).toBeUndefined();
+    expect(existsSync(join(root, 'onboarding.json'))).toBe(true);
+  });
+});
+
 it('resumes the first project after a crash without repeating surveys or losing the chosen agent', () => {
-  useOwnStateRoot('onboarding-restart');
+  useOwnStateRoot('onboarding-restart', true);
   saveOnboardingProgress({ resumeAt: 'found' });
   resetOnboardingCache();
   prepareOnboardingRecovery(true);
@@ -52,7 +71,7 @@ it('resumes the first project after a crash without repeating surveys or losing 
 });
 
 it('a normal quit starts incomplete onboarding without a saved step or agent choice', () => {
-  useOwnStateRoot('onboarding-clean-restart');
+  useOwnStateRoot('onboarding-clean-restart', true);
   saveOnboardingProgress({ resumeAt: 'import', harness: 'codex' });
   resetOnboardingCache();
   prepareOnboardingRecovery(false);
@@ -65,7 +84,7 @@ it('a normal quit starts incomplete onboarding without a saved step or agent cho
 });
 
 it('does not resurrect a discarded clean-launch checkpoint after a later crash', () => {
-  const root = useOwnStateRoot('onboarding-discarded-progress');
+  const root = useOwnStateRoot('onboarding-discarded-progress', true);
   saveOnboardingProgress({ resumeAt: 'import', harness: 'codex' });
   prepareOnboardingRecovery(false);
   expect(existsSync(join(root, 'onboarding.json'))).toBe(false);
@@ -76,7 +95,7 @@ it('does not resurrect a discarded clean-launch checkpoint after a later crash',
 });
 
 it('leaves incomplete checkpoints intact when this launch does not own the running marker', () => {
-  const root = useOwnStateRoot('onboarding-non-owning-launch');
+  const root = useOwnStateRoot('onboarding-non-owning-launch', true);
   saveOnboardingProgress({ resumeAt: 'import', harness: 'codex' });
   const path = join(root, 'onboarding.json');
   const bytes = readFileSync(path, 'utf8');
@@ -97,7 +116,7 @@ it('leaves incomplete checkpoints intact when this launch does not own the runni
 });
 
 it('recovers from a local crash without an analytics identity and clears the same launch on normal quit', () => {
-  useOwnStateRoot('onboarding-local-launch');
+  useOwnStateRoot('onboarding-local-launch', true);
   const first = trackRunningLaunch('1.0.0');
   expect(first?.previous).toBeUndefined();
   prepareOnboardingRecovery(first?.previous !== undefined);
@@ -115,7 +134,7 @@ it('recovers from a local crash without an analytics identity and clears the sam
 });
 
 it('rejects malformed and late onboarding checkpoints and respects forced runs', () => {
-  const root = useOwnStateRoot('onboarding-progress-validation');
+  const root = useOwnStateRoot('onboarding-progress-validation', true);
   saveOnboardingProgress({ resumeAt: 'private text', harness: 'private text' } as never);
   expect(existsSync(join(root, 'onboarding.json'))).toBe(false);
   process.env['STUDIO_FIRST_RUN'] = '1';
@@ -128,7 +147,7 @@ it('rejects malformed and late onboarding checkpoints and respects forced runs',
 });
 
 it('preserves a future onboarding record on first completion, read, and reset', () => {
-  const root = useOwnStateRoot('onboarding-future');
+  const root = useOwnStateRoot('onboarding-future', true);
   const path = join(root, 'onboarding.json');
   const bytes = '{"version":99,"data":{"completedAt":"future","harness":"codex"}}\n';
   writeFileSync(path, bytes);
@@ -168,7 +187,7 @@ describe('STUDIO_FIRST_RUN — the forced answer', () => {
   });
 
   it('reports onboarded without reading disk, which says the opposite', () => {
-    const root = useOwnStateRoot('onboarding-forced-skip');
+    const root = useOwnStateRoot('onboarding-forced-skip', true);
     const statePath = join(root, 'onboarding.json');
 
     expect(existsSync(statePath)).toBe(false);
@@ -225,7 +244,7 @@ describe('the recorded harness choice', () => {
   });
 
   it('drops the choice with the completion when onboarding is cleared', () => {
-    const root = useOwnStateRoot('onboarding-harness-cleared');
+    const root = useOwnStateRoot('onboarding-harness-cleared', true);
     completeOnboarding({ harness: 'codex' });
     expect(existsSync(join(root, 'onboarding.json'))).toBe(true);
 

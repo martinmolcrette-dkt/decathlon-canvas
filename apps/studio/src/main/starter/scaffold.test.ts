@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { outcome } from '@studio/fixtures';
 import { isFrameworkDefaultPort, pickStarterPort, STARTER_PORT_RANGE } from './port.js';
-import { REACT_PINS, reactFiles } from './adapters/react.js';
+import { REACT_PINS, reactFiles, VITAMIN_PLAY_PINS, VITAMIN_PLAY_REGISTRY } from './adapters/react.js';
 import { STATIC_FILES } from './adapters/static.js';
 import { STARTER_BACKSTOP_JS, STARTER_SERVER_FILE, writeScaffold } from './scaffold.js';
 
@@ -28,10 +28,16 @@ describe('the react adapter', () => {
     };
     for (const [name, version] of Object.entries({ ...manifest.dependencies, ...manifest.devDependencies })) {
       expect(version).toMatch(/^\d+\.\d+\.\d+$/);
-      expect(version).toBe(REACT_PINS[name as keyof typeof REACT_PINS]);
+      expect(version).toBe(({ ...REACT_PINS, ...VITAMIN_PLAY_PINS } as Record<string, string>)[name]);
     }
+    for (const name of Object.keys(VITAMIN_PLAY_PINS)) expect(manifest.dependencies[name]).toBeDefined();
     expect(manifest.packageManager).toBe('bun@1.3.14');
     expect(files['.gitignore']).toContain('node_modules');
+  });
+
+  test('@vtmn-play resolves from the private registry, never public npm', () => {
+    expect(files['.npmrc']).toContain(`@vtmn-play:registry=${VITAMIN_PLAY_REGISTRY}`);
+    expect(files['src/main.tsx']).toContain("import '@vtmn-play/design-tokens/foundations';");
   });
 
   test('packageManager is written only in versioned form', () => {

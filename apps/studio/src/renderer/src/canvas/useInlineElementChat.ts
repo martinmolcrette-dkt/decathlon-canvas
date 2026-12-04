@@ -114,12 +114,13 @@ export function inlineChatBand(
 export function inlineChatStatus(
   record: InlineChatRecord,
   attachFailure: AttachFailure | undefined,
+  agent?: string,
 ): ComposerStatus | undefined {
   const band = inlineChatBand(record, attachFailure);
   if (band === null) return undefined;
   switch (band.kind) {
     case 'attach-failed':
-      return attachFailureStatus(band.failure);
+      return attachFailureStatus(band.failure, agent);
     case 'refusal':
       return gatherRefusalStatus(band.reason);
     case 'send-failed':

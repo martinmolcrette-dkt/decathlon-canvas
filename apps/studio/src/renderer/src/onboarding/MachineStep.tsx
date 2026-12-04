@@ -112,7 +112,7 @@ function CheckDetail({ state, agents, onCopy, onHelp, onOpenAgent }: {
         onCopy={() => onCopy(prompt)}
         actions={agents.map((harness) => ({
           id: harness,
-          label: t(AGENT_LABELS[harness]),
+          label: t(harness === 'copilot' ? 'agent.name.copilot' : AGENT_LABELS[harness]),
           copiesFirst: true,
           onPress: () => { onOpenAgent(harness); },
         }))}

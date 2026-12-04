@@ -14,6 +14,15 @@ export const REACT_PINS = {
   vite: '8.2.2',
 } as const;
 
+// Exact pins from Decathlon's private registry; installing them needs the user signed in to it.
+export const VITAMIN_PLAY_PINS = {
+  '@vtmn-play/design-tokens': '0.31.0',
+  '@vtmn-play/fonts': '0.1.2',
+  '@vtmn-play/react': '0.49.0',
+} as const;
+
+export const VITAMIN_PLAY_REGISTRY = 'https://europe-npm.pkg.dev/tnt-managed-wtbe/global-npm/';
+
 function packageJson(manager: ManagerChoice | undefined): string {
   const pick = (names: readonly (keyof typeof REACT_PINS)[]): Record<string, string> =>
     Object.fromEntries(names.map((name) => [name, REACT_PINS[name]]));
@@ -24,7 +33,7 @@ function packageJson(manager: ManagerChoice | undefined): string {
     // Only the versioned form: a corepack pnpm/yarn shim refuses a bare name.
     ...(manager?.version !== undefined ? { packageManager: `${manager.name}@${manager.version}` } : {}),
     scripts: { dev: 'vite' },
-    dependencies: pick(['@tanstack/react-router', 'react', 'react-dom']),
+    dependencies: { ...pick(['@tanstack/react-router', 'react', 'react-dom']), ...VITAMIN_PLAY_PINS },
     devDependencies: pick([
       '@tanstack/router-plugin',
       '@types/react',
@@ -38,6 +47,18 @@ function packageJson(manager: ManagerChoice | undefined): string {
 }
 
 const GITIGNORE = 'node_modules\ndist\n';
+
+const NPMRC = `registry=https://registry.npmjs.org/
+@vtmn-play:registry=${VITAMIN_PLAY_REGISTRY}
+`;
+
+const AGENT_INSTRUCTIONS = `# Design system
+
+This project is built with Vitamin Play, Decathlon's design system. \`@vtmn-play/react\`, its design tokens and the Decathlon font are installed and imported in \`src/main.tsx\`.
+
+- Build every screen with \`Vp*\` components and \`--vp-semantic-*\` tokens; do not write raw HTML controls, hard-coded colors or other UI libraries.
+- Use the \`design-system\` skill, when the project has it, to look up components, props, tokens and usage guidelines before writing UI.
+`;
 
 const TSCONFIG_JSON = `{
   "compilerOptions": {
@@ -75,6 +96,8 @@ const INDEX_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"/>
 const MAIN_TSX = `import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { createRoot } from 'react-dom/client';
 import { routeTree } from './routeTree.gen';
+import '@vtmn-play/design-tokens/foundations';
+import '@vtmn-play/fonts/decathlon';
 import './styles.css';
 const router = createRouter({ routeTree });
 declare module '@tanstack/react-router' { interface Register { router: typeof router } }
@@ -170,6 +193,9 @@ export function reactFiles(manager?: ManagerChoice): Readonly<Record<string, str
   return {
     'package.json': packageJson(manager),
     '.gitignore': GITIGNORE,
+    '.npmrc': NPMRC,
+    'AGENTS.md': AGENT_INSTRUCTIONS,
+    'CLAUDE.md': AGENT_INSTRUCTIONS,
     'tsconfig.json': TSCONFIG_JSON,
     'vite.config.ts': VITE_CONFIG_TS,
     'index.html': INDEX_HTML,

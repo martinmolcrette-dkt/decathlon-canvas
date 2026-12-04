@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import type { DebugState, DebugTabState } from '@studio/events';
 import { gateComplaint, gateTabId, pickTarget, type CdpTarget } from './cdp.js';
 
-const target = (type: string, url: string, id = url): CdpTarget => ({ id, type, title: 'Onlook', url });
+const target = (type: string, url: string, id = url): CdpTarget => ({ id, type, title: 'Decathlon Canvas', url });
 
 const CHROME = target('page', 'file:///out/renderer/chrome.html');
 const TAB = target('page', 'file:///out/renderer/index.html?tab=t1#debug');

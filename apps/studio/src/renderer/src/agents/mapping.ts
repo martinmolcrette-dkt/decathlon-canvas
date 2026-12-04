@@ -1,3 +1,4 @@
+import type { GuidedHarness } from '@studio/onboarding-ui/state';
 import {
   CLAUDE_API_KEY_PLAN,
   CLAUDE_BEDROCK_PLAN,
@@ -11,7 +12,6 @@ import {
   type ClaudeVerificationDetail,
   type CodexSetupState,
   type CodexSetupStatus,
-  type HarnessId,
 } from '@studio/events';
 import { fill } from '@studio/chat-ui';
 import {
@@ -352,10 +352,10 @@ export interface SetupFacts {
   claudeSettled?: ClaudeSetupState | undefined;
   codex: CodexSetupState;
   codexSignInAttempted?: boolean;
-  touched: Record<HarnessId, boolean>;
+  touched: Record<GuidedHarness, boolean>;
 }
 
-export function isConnected(facts: Pick<SetupFacts, 'claude' | 'codex'>, harness: HarnessId): boolean {
+export function isConnected(facts: Pick<SetupFacts, 'claude' | 'codex'>, harness: GuidedHarness): boolean {
   return harness === 'claude' ? isClaudeConnected(facts.claude) : isCodexConnected(facts.codex);
 }
 

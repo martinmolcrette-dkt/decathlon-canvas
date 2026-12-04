@@ -79,6 +79,11 @@ export function chatStrings(agent: string, harnessId: HarnessId | undefined, isS
     connectionMissingBody: t('chat.connection.missing.body'),
     connectionErrorTitle: t('chat.connection.error.title'),
     connectionDetailsLabel: t('chat.connection.details'),
+    connectionCopilot: {
+      title: t('agent.copilot.error'),
+      body: t('agent.copilot.instructions'),
+      action: t('agent.copilot.setup'),
+    },
     connectionCodexMissingTitle: t('chat.connection.codex.missing.title'),
     connectionCodexMissingBody: t('chat.connection.codex.missing.body'),
     connectionCodexMissingAction: t('chat.connection.codex.missing.action'),
@@ -88,7 +93,7 @@ export function chatStrings(agent: string, harnessId: HarnessId | undefined, isS
     connectionCodexErrorTitle: t('chat.connection.codex.error.title'),
     errorTitle: t('chat.error.title'),
     errorCutOffTitle: t('chat.error.cutOff.title'),
-    failure: failureStrings(agent, harnessId === 'codex' ? t('agent.name.claude') : t('agent.name.codex')),
+    failure: failureStrings(agent, harnessId === 'codex' || harnessId === 'copilot' ? t('agent.name.claude') : t('agent.name.codex')),
     errorReason: {
       // `{status}` survives this pass unsubstituted; `fill()` takes it in the row (ONL-2495).
       api_error: t('chat.error.reason.apiError', { agent }),

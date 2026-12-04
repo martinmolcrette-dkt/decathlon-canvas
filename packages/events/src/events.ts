@@ -256,6 +256,7 @@ export type StudioEvent =
       permissionMode?: PermissionMode;
       /** Decided in main, beside the backend that enforces them; empty means the control has nothing to offer. */
       permissionModes?: PermissionMode[];
+      copilotMode?: CopilotMode | null;
     })
   | (EventBase & {
       type: 'session.ended';
@@ -419,6 +420,13 @@ export interface PermissionOption {
 export type DestructiveClass = 'force_push' | 'branch_delete' | 'hard_reset';
 
 /** Only modes a backend enforces, so the composer can offer what it shows (ONL-2190). */
+export const COPILOT_MODES = ['ask', 'interactive', 'plan', 'autopilot'] as const;
+export type CopilotMode = (typeof COPILOT_MODES)[number];
+
+export function isCopilotMode(value: unknown): value is CopilotMode {
+  return COPILOT_MODES.some((mode) => mode === value);
+}
+
 export type PermissionMode =
   | 'default'
   | 'acceptEdits'
@@ -543,6 +551,7 @@ export type ClientCommand =
   /** `null` clears the override. */
   | { type: 'session.setEffort'; effort: EffortLevel | null }
   | { type: 'session.setPermissionMode'; mode: PermissionMode }
+  | { type: 'session.setCopilotMode'; mode: CopilotMode; sessionId: string }
   | {
       type: 'prompt';
       text: string;
@@ -771,6 +780,7 @@ export interface SessionState {
   permissionMode?: PermissionMode;
   /** What the composer may offer; empty until a backend publishes its set (ONL-2190). */
   permissionModes: PermissionMode[];
+  copilotMode?: CopilotMode;
   effort?: EffortLevel;
   models: ModelChoice[];
   skills?: import('./attachments.js').AgentSkill[];

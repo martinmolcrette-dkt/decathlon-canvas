@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useToast } from '@astryxdesign/core/Toast';
 import { t } from '@studio/i18n';
-import type { HarnessId, SetupEntryPoint } from '@studio/events';
+import type { AgentConnectionStatus, HarnessId, SetupEntryPoint } from '@studio/events';
+import { CopilotSetupDialog } from './CopilotSetupDialog.js';
 import { SetupDialog, type OnboardingUiStrings } from '@studio/onboarding-ui';
-import type { SetupAction, SetupState } from '@studio/onboarding-ui/state';
+import type { GuidedHarness, SetupAction, SetupState } from '@studio/onboarding-ui/state';
 import { onboardingUiStrings } from '../onboarding/uiStrings.js';
 import { dialogPurposeFor, disabledActionsFor, mappedSetupFor, SetupDialogController, type SetupDialogFacts, type SetupDialogDeps } from './dialog.js';
 import { CARD_GLYPHS } from './glyphs.js';
@@ -53,7 +54,7 @@ export function makeSetupController({ harness, entryPoint, onClose, terminalFail
 }
 
 export interface SetupDialogViewProps {
-  harness: HarnessId;
+  harness: GuidedHarness;
   facts: SetupDialogFacts;
   strings: SetupStrings;
   onAction: (action: SetupAction, state: SetupState, browserId?: string) => void;
@@ -89,16 +90,24 @@ export function SetupDialogView({ harness, facts, strings, onAction, onCodeChang
   );
 }
 
-export interface SetupDialogHostProps {
+interface SetupDialogHostProps {
   harness: HarnessId;
   entryPoint: SetupEntryPoint;
+  onCopilotChecked?: (status: AgentConnectionStatus) => void;
   onClose: () => void;
   /** Absent where no other harness's setup can be opened; the sheet offering it is never drawn there (ONL-2496). */
   onSwitchHarness?: () => void;
 }
 
 /** Mount keyed by harness: the controller is built once per mount. */
-export function SetupDialogHost({ harness, entryPoint, onClose, onSwitchHarness }: SetupDialogHostProps): React.JSX.Element {
+function SetupDialogForHarness(props: SetupDialogHostProps): React.JSX.Element {
+  if (props.harness === 'copilot') return <CopilotSetupDialog onClose={props.onClose} entryPoint={props.entryPoint} onChecked={props.onCopilotChecked} />;
+  return <SetupDialogHost {...props} harness={props.harness} />;
+}
+
+export { SetupDialogForHarness as SetupDialogHost };
+
+function SetupDialogHost({ harness, entryPoint, onClose, onSwitchHarness }: Omit<SetupDialogHostProps, 'harness'> & { harness: GuidedHarness }): React.JSX.Element {
   const [terminalError, setTerminalError] = useState(false);
   const claude = useAgentSetupStore((s) => s.claude);
   const claudeSettled = useAgentSetupStore((s) => s.claudeSettled);

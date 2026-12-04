@@ -212,6 +212,7 @@ export const OpenCodeMarkIcon = glyph(IconOpencode, 'OpenCodeMarkIcon');
 
 /** The mark for the runtime this session runs. Each arm returns a module-level glyph, so slot props do not see a new component per render. Absence reads as Claude, matching `SessionState.harnessId`. */
 export function modelMarkIcon(harnessId: HarnessId | undefined): IconType {
+  if (harnessId === 'copilot') return GithubIcon;
   return harnessId === 'codex' ? OpenAiMarkIcon : ClaudeMarkIcon;
 }
 

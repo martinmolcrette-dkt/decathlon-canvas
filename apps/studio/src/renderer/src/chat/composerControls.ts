@@ -1,3 +1,4 @@
+import { agentName } from '../agents/name.js';
 import {
   DEFAULT_EFFORT,
   DEFAULT_MODEL,
@@ -74,7 +75,7 @@ export function composerControls(input: {
   const modelName = selectedModel
     ? modelDisplayName(selectedModel).replace(/^Claude\s+/i, '')
     : model === undefined
-      ? t('agent.name.codex')
+      ? agentName(input.harness)
       : modelLabel(model);
 
   const effortName = effort === undefined ? '' : effortLabel(effort);
@@ -166,7 +167,8 @@ export function permissionModeLabel(mode: PermissionMode | undefined): string | 
 
 export interface ComposerPermissionRow {
   label: string;
-  value: PermissionMode;
+  description?: string;
+  value: string;
   isSelected: boolean;
   onClick: () => void;
 }

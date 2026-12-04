@@ -6,12 +6,12 @@ import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Text } from '@astryxdesign/core/Text';
 import { Tooltip } from '@astryxdesign/core/Tooltip';
 import { GlyphSlot, ShimmerText } from '@studio/chat-ui';
-import type { HarnessId } from '@studio/events';
+import type { GuidedHarness } from './state.js';
 import { isBusy, markFor, type ComingSoonId, type HarnessTileState, type TileMark } from './state.js';
 import { fill, pickCopy, type OnboardingUiStrings } from './strings.js';
 
 /** The 24px brand marks, as rendered elements — the package cannot see the app's icon registry. */
-export type TileGlyphs = Record<HarnessId | ComingSoonId, ReactNode> & {
+export type TileGlyphs = Record<GuidedHarness | ComingSoonId, ReactNode> & {
   spinner?: ReactNode;
   star?: ReactNode;
   starFilled?: ReactNode;

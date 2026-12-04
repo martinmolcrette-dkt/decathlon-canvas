@@ -12,9 +12,9 @@ import {
 const MAIN = 100;
 
 const PS = `
-  100     1  200000   1:02.50 /Applications/Onlook.app/Contents/MacOS/Onlook
-  101   100   90000   0:10.00 /Applications/Onlook.app/Contents/Frameworks/Onlook Helper (Renderer).app/Contents/MacOS/Onlook Helper (Renderer)
-  102   100   40960   0:03.00 /Applications/Onlook.app/Contents/Frameworks/Onlook Helper.app/Contents/MacOS/Onlook Helper
+  100     1  200000   1:02.50 /Applications/Decathlon Canvas.app/Contents/MacOS/Decathlon Canvas
+  101   100   90000   0:10.00 /Applications/Decathlon Canvas.app/Contents/Frameworks/Decathlon Canvas Helper (Renderer).app/Contents/MacOS/Decathlon Canvas Helper (Renderer)
+  102   100   40960   0:03.00 /Applications/Decathlon Canvas.app/Contents/Frameworks/Decathlon Canvas Helper.app/Contents/MacOS/Decathlon Canvas Helper
   110   100   51200   0:30.00 /Users/someone/app/node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude
   111   110   10240   0:01.00 /usr/local/bin/node
   120   100   20480   0:02.00 /Users/someone/.codex/bin/codex
@@ -31,7 +31,7 @@ describe('reading ps', () => {
     const rows = parsePs(PS);
     expect(rows).toHaveLength(12);
     expect(rows.find((row) => row.pid === 110)).toEqual({ pid: 110, ppid: 100, residentKb: 51200, cpuSeconds: 30, exe: 'claude' });
-    expect(rows[1]?.exe).toBe('Onlook Helper (Renderer)');
+    expect(rows[1]?.exe).toBe('Decathlon Canvas Helper (Renderer)');
   });
 
   it('skips a line it cannot read rather than throwing, since the reading does not catch', () => {

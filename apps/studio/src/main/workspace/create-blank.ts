@@ -19,6 +19,7 @@ import { chooseAdapter, type AdapterChoice } from '../starter/adapter.js';
 import { openCanvasForProject } from '../canvas/index.js';
 import { serverHost, type AwaitRunningOutcome, type StarterControl } from '../server/index.js';
 import { starterHost } from '../starter/index.js';
+import { vitaminPlaySkill } from '../starter/vitamin-play-skill.js';
 import type { BlankCreationStep, TelemetryEventName, TelemetryProperties, WorkspaceTelemetryProperties } from '../telemetry/events.js';
 import { capture, workspaceTelemetryProperties } from '../telemetry/index.js';
 import { blankWithoutHistory, claimBlankBucket, clearBlankMarker, constructBlankPlan, initBlankSource, rollbackBlank } from './blank.js';
@@ -54,6 +55,7 @@ export interface BlankCreateDeps {
   };
   emitStage(stage: BlankCreateStage): void;
   adapter?: () => Promise<AdapterChoice>;
+  skill?: () => Promise<Readonly<Record<string, string>>>;
   install?: (plan: InstallPlan, cwd: string, signal: AbortSignal) => Promise<RunResult>;
   capture<N extends TelemetryEventName>(event: N, properties: TelemetryProperties<N>): void;
   announce(workspace: WorkspaceCreated): void;
@@ -128,8 +130,8 @@ export async function createBlankProject(
 
   try {
     step = 'scaffold';
-    const { adapter, manager } = await (deps.adapter ?? chooseAdapter)();
-    const inited = await initBlankSource(claim, adapter, manager);
+    const [{ adapter, manager }, skill] = await Promise.all([(deps.adapter ?? chooseAdapter)(), deps.skill?.() ?? {}]);
+    const inited = await initBlankSource(claim, adapter, manager, skill);
     if (!inited.ok) return await abort(inited.detail, inited.failure);
     if (token.canceled) return await abort();
 
@@ -240,6 +242,7 @@ function appDeps(sender: Sink, openInNewTab: boolean, tabs: BlankDraftTabs): Bla
     ...creationDiagnosis(),
     server,
     canvas: { open: openCanvasForProject },
+    skill: vitaminPlaySkill,
     emitStage: (stage) => {
       sendToRenderer(sender, IPC_EMIT.blankCreateStage, stage);
     },

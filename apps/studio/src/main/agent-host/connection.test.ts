@@ -29,9 +29,9 @@ describe('classifyError', () => {
 
   it('buckets a binary that exists but will not launch', () => {
     expect(classifyError(LAUNCH_FAILED)).toBe('cli_missing');
-    expect(classifyError('spawn /Applications/Onlook.app/claude EACCES')).toBe('cli_missing');
-    expect(classifyError('spawn /Applications/Onlook.app/claude ENOEXEC')).toBe('cli_missing');
-    expect(classifyError('spawn /Applications/Onlook.app/app.asar/claude ENOTDIR')).toBe('cli_missing');
+    expect(classifyError('spawn /Applications/Decathlon Canvas.app/claude EACCES')).toBe('cli_missing');
+    expect(classifyError('spawn /Applications/Decathlon Canvas.app/claude ENOEXEC')).toBe('cli_missing');
+    expect(classifyError('spawn /Applications/Decathlon Canvas.app/app.asar/claude ENOTDIR')).toBe('cli_missing');
   });
 
   it('buckets auth-shaped failures', () => {

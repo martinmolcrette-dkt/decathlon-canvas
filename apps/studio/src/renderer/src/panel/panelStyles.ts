@@ -6,7 +6,7 @@ export const PANEL_RULES = `
   --panel-line-strong: rgba(255,255,255,.12); --panel-ink: #fff; --panel-ink-2: #acacac; --panel-ink-3: #929292;
   --panel-hover: #ffffff0e; --panel-selected: #ffffff14; --panel-ease: cubic-bezier(.22, 1, .36, 1);
   display: grid; grid-template-columns: 220px 1fr; width: 100%; height: min(680px, 86vh);
-  font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-size: 13px; line-height: normal;
+  font-family: "Decathlon VF", "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-size: 13px; line-height: normal;
   color: var(--panel-ink); -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
 .panel-shell input { user-select: text; -webkit-user-select: text; }
 .panel-shell:focus { outline: none; }

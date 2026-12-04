@@ -46,7 +46,7 @@ describe('shipped dependency security', () => {
     for (const [name, version] of Object.entries({
       '@modelcontextprotocol/sdk': '1.32.1', 'fast-uri': '3.1.9', 'js-yaml': '4.3.2',
       'proxy-addr': '2.0.8', hono: '4.13.13', 'ip-address': '10.7.4', qs: '6.16.1',
-      'body-parser': '2.4.0', zod: '4.6.6',
+      'body-parser': '2.4.0', zod: '4.6.7',
     })) expect([...versions.get(name) ?? []], name).toEqual([version]);
     for (const name of ['@xmldom/xmldom', 'brace-expansion', 'braces', 'http-cache-semantics', 'nanoid', 'source-map-js', 'sprintf-js', 'undici', 'vite']) {
       expect(versions.has(name)).toBe(false);

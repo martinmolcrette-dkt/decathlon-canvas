@@ -200,11 +200,11 @@ describe('ghReader.access on a fork', () => {
   });
   it('the owner is what GitHub spells, absent when the view does not name the repo', async () => {
     const { reader } = scriptedGh({
-      repo: ok(JSON.stringify({ viewerPermission: 'WRITE', nameWithOwner: 'Onlook-Dev/fixture', isFork: true, parent: PARENT })),
+      repo: ok(JSON.stringify({ viewerPermission: 'WRITE', nameWithOwner: 'Decathlon Canvas-Dev/fixture', isFork: true, parent: PARENT })),
       views: { 'up/stream': ok(JSON.stringify({ viewerPermission: 'WRITE' })) },
     });
     const answer = await reader.access('onlook-dev/fixture');
-    expect(answer.ok && answer.value.owner).toBe('Onlook-Dev');
+    expect(answer.ok && answer.value.owner).toBe('Decathlon Canvas-Dev');
     const nameless = scriptedGh({ repo: ok(JSON.stringify({ viewerPermission: 'WRITE', isFork: true, parent: PARENT })), views: { 'up/stream': ok(JSON.stringify({ viewerPermission: 'WRITE' })) } });
     const unnamed = await nameless.reader.access('onlook-dev/fixture');
     expect(unnamed.ok && 'owner' in unnamed.value).toBe(false);

@@ -43,7 +43,7 @@ export interface HarnessDefaults {
   models: ModelChoice[];
 }
 
-export type SettingsDefaults = Record<HarnessId, HarnessDefaults>;
+export type SettingsDefaults = Record<Exclude<HarnessId, 'copilot'>, HarnessDefaults> & { copilot?: HarnessDefaults };
 
 /** Absent leaves the field alone; `null` clears it. */
 export interface DefaultPatch {

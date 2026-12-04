@@ -115,7 +115,7 @@ describe('the setup checklist once its turn has ended, from its own results', ()
   });
 
   it('ticks every step when the agent put its own server on the canvas', () => {
-    const placed = call('server_running', `Onlook noted the report and is checking port 3000. ${SERVER_RUNNING_PLACED} in a new frame "Home" (id f1) at http://localhost:3000.`);
+    const placed = call('server_running', `Decathlon Canvas noted the report and is checking port 3000. ${SERVER_RUNNING_PLACED} in a new frame "Home" (id f1) at http://localhost:3000.`);
     const view = deriveSetupSteps([read(false), placed], false);
     expect(statuses(view)).toEqual(['done', 'done', 'done', 'done']);
   });
@@ -126,7 +126,7 @@ describe('the setup checklist once its turn has ended, from its own results', ()
   });
 
   it('does not tick on a server_running report that placed nothing', () => {
-    const notPlaced = call('server_running', 'Onlook noted the report and is checking port 3000. Onlook did not put the app on the canvas: no canvas.');
+    const notPlaced = call('server_running', 'Decathlon Canvas noted the report and is checking port 3000. Decathlon Canvas did not put the app on the canvas: no canvas.');
     expect(deriveSetupSteps([notPlaced], false).outcome).toBe('incomplete');
   });
 });

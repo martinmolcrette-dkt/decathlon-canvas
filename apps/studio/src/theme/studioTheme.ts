@@ -24,14 +24,14 @@ export const studioTheme = defineTheme({
   typography: {
     scale: {base: 13, ratio: 1.125},
     body: {
-      family: 'Inter Variable',
+      family: 'Decathlon VF',
       fallbacks:
-        '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+        '"Inter Variable", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
     },
     heading: {
-      family: 'Inter Variable',
+      family: 'Decathlon VF',
       fallbacks:
-        '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+        '"Inter Variable", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
       weight: 'medium',
     },
     /**
@@ -340,6 +340,7 @@ export const studioTheme = defineTheme({
       /** Buttons animate nothing (REGISTER.md §28). `transition: none` drops no state rule; each still applies, instantly. */
       base: {
         transition: 'none',
+        borderRadius: 'var(--radius-full)',
         cornerShape: 'superellipse(1.5)',
       },
       /*
@@ -437,6 +438,7 @@ export const studioTheme = defineTheme({
     'toggle-button': {
       base: {
         '--color-overlay-pressed': 'var(--color-background-gray)',
+        borderRadius: 'var(--radius-full)',
         cornerShape: 'superellipse(1.5)',
       },
       /**

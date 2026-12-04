@@ -18,7 +18,7 @@ import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'bun:test';
 import { resolvePlatformBinary } from './cli-path.js';
 
-describe.skipIf(process.platform === 'win32')('replacing Onlook restores its pinned Claude executable (ONL-2671)', () => {
+describe.skipIf(process.platform === 'win32')('replacing Decathlon Canvas restores its pinned Claude executable (ONL-2671)', () => {
   for (const damage of ['missing', 'unexecutable'] as const) {
     it(`recovers a ${damage} bundled executable after reopening, without using a PATH CLI`, () => {
       const root = realpathSync(mkdtempSync(join(tmpdir(), 'studio-cli-recovery-')));
@@ -96,9 +96,9 @@ describe.skipIf(process.platform === 'win32')('replacing Onlook restores its pin
           }
         }
 
-        const installedApp = join(root, 'Onlook.app');
-        const replacementApp = join(root, 'download/Onlook.app');
-        const retiredApp = join(root, 'retired-Onlook.app');
+        const installedApp = join(root, 'Decathlon Canvas.app');
+        const replacementApp = join(root, 'download/Decathlon Canvas.app');
+        const retiredApp = join(root, 'retired-Decathlon Canvas.app');
         createBundle(installedApp, damage !== 'missing');
         createBundle(replacementApp, true);
         const archive = join(installedApp, 'Contents/Resources/app.asar');

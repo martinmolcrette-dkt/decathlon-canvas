@@ -15,7 +15,7 @@ import {
   SettingsIcon,
   PlaygroundGlyph,
 } from '../icons/glyphs.js';
-import { OnlookWordmark } from '../icons/OnlookWordmark.js';
+import { DecathlonCanvasLogo } from '../icons/DecathlonCanvasLogo.js';
 import { MENU_SURFACE } from '../menu/surface.js';
 import { useToastFootClaim } from '../notifications/foot.js';
 import { openSettings } from '../settings/settingsDialogStore.js';
@@ -327,7 +327,7 @@ export function ProjectsSidebar({
       data-testid="projects-sidebar"
     >
       <HStack vAlign="center" justify="between">
-        <OnlookWordmark role="img" aria-label={t('app.name')} height={11} style={{ marginInlineStart: 'var(--spacing-2)', marginInlineEnd: 'var(--spacing-1)' }} />
+        <DecathlonCanvasLogo role="img" aria-label={t('app.name')} height={24} style={{ marginInlineStart: 'var(--spacing-2)', marginInlineEnd: 'var(--spacing-1)' }} />
         <Tooltip content={t('projects.badge.beta.tooltip')} placement="below">
         <HStack
           as="button"

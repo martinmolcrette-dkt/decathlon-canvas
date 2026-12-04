@@ -90,7 +90,7 @@ test('main and renderer catalogs of the default config name the source edition a
     expect(catalog.t('menu.about')).toBe(`About ${name}`);
     expect(catalog.t('menu.hide')).toBe(`Hide ${name}`);
     expect(catalog.t('menu.quit')).toBe(`Quit ${name}`);
-    expect(code.code).not.toContain('Sign in to Onlook');
+    expect(code.code).not.toContain('Sign in to Decathlon Canvas');
   }
 });
 

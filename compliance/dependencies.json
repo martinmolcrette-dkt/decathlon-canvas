@@ -928,6 +928,136 @@
     ]
   },
   {
+    "name": "@github/copilot-sdk-darwin-arm64",
+    "version": "1.0.34",
+    "license": "MIT",
+    "flag": "permissive",
+    "textStatus": "missing-owner-review",
+    "source": "https://registry.npmjs.org/@github/copilot-sdk-darwin-arm64/1.0.34",
+    "texts": [],
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "surfaces": [
+      "main",
+      "preload",
+      "renderer",
+      "other-production-build"
+    ]
+  },
+  {
+    "name": "@github/copilot-sdk-darwin-x64",
+    "version": "1.0.34",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@github/copilot-sdk-darwin-x64/1.0.34",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-bRnCZBbSnkLpKfHEO3harCa1UXwUIDG/tCuwCLhAIUrC9A6vK4Dr7uMPGqPXN+47A3Zpzk/5JmadczY1S0UQdQ==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@github/copilot-sdk-linux-arm64",
+    "version": "1.0.34",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@github/copilot-sdk-linux-arm64/1.0.34",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-T1UWVZLQ/6yQIoXvLEepNqLi+15+BxBkkyQW4BbN1n+WJ6SMcUJFVBOVIXXbDFhG7e+xLL2ITzRBS/oRZH06Xw==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@github/copilot-sdk-linux-x64",
+    "version": "1.0.34",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@github/copilot-sdk-linux-x64/1.0.34",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-/3BS48gnx1mEfXXkCO/reFZudVdEb3+BOG+h7SdC/zg25wHg5FvDR0zesNYFfv47W9zOGo6SInVnKf9O1MhJ7g==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@github/copilot-sdk-linuxmusl-arm64",
+    "version": "1.0.34",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@github/copilot-sdk-linuxmusl-arm64/1.0.34",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-l5U3Z2/vzPXaKLbmiP0b2iX5Y29lfL+ZhCfHQyaZu/jW2otlF8TjhHedFiSDC2u1fQVfiIRM+L5vpcboLP0/yA==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@github/copilot-sdk-linuxmusl-x64",
+    "version": "1.0.34",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@github/copilot-sdk-linuxmusl-x64/1.0.34",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-Ahe0w7JkW40cWtVd1BD2O4AsWzVB2yQw9dcgTuE5hHv1esLNHzun2BKr+kU+ueSFr/tRbJR8EF6UbtGcaYSbmA==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@github/copilot-sdk-win32-arm64",
+    "version": "1.0.34",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@github/copilot-sdk-win32-arm64/1.0.34",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-UEpFWlJyaBhTr12JOrFKF6Pp2ydQoLzWSs+t26OJhNDKOcoJ0O/85iIFHJx+/PN/b6FsF/gcsTPdhVeM5aq6Fg==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@github/copilot-sdk-win32-x64",
+    "version": "1.0.34",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@github/copilot-sdk-win32-x64/1.0.34",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-d8H8C/UBgx06JILbn+AaxpjNlygi2M48T4rHBufiDYHZIeqdGkNk4Idh9dDAYM/Vze1QXS75I7kgzoBa+p49qw==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@github/copilot-sdk",
+    "version": "1.0.34",
+    "license": "MIT",
+    "flag": "permissive",
+    "textStatus": "missing-owner-review",
+    "source": "https://registry.npmjs.org/@github/copilot-sdk/1.0.34",
+    "texts": [],
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "surfaces": [
+      "main",
+      "preload",
+      "renderer",
+      "other-production-build"
+    ]
+  },
+  {
     "name": "@hono/node-server",
     "version": "2.1.5",
     "license": "MIT",
@@ -1003,6 +1133,288 @@
     "surfaces": [
       "main",
       "other-production-build"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-android-arm64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-android-arm64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-wxsPuEMDrqOR5RUdABYFNDTabhh/xwDetCUDI+/CN93QF1T7Yeq218kvDWmYT/g1wV2kU1aYdRO4D7cH9PDskw==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-android-x64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-android-x64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-fHZE6ejYLmAEe2eou2uoG61HUtolY45RhQEsTKAKNI5eKSW7Z2Jh8eP5EE+3CVQSbzbaMeHXRTcgEQGk5uEF5Q==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-darwin-arm64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "textStatus": "missing-owner-review",
+    "source": "https://registry.npmjs.org/@koromix/koffi-darwin-arm64/3.3.6",
+    "texts": [],
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "surfaces": [
+      "main",
+      "preload",
+      "renderer",
+      "other-production-build"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-darwin-x64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-darwin-x64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-eOyit0eyfkmdXCNlOkG8cNtpQUx+dikr1QsozJdwm7/zH1u7KP5dRtmsaGUMLSUY7cVYSRTUStkwHBrHjBtuzw==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-freebsd-arm64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-freebsd-arm64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-7teGsq2BukkLZ60xxq4KyPxeJct51nV1G/MfNj8IoMTqlpd35w4aiIIoFWVwLL3j3DdT95Ye/FpVY4C7ZEuMHg==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-freebsd-ia32",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-freebsd-ia32/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-WA7qEAMxTWS2WSFDceETVJTFrZgRwNvfG+FJpCC2XkJXftHwOhv8/X6d5HUEXh361sd7HwCHoT1wypL0nvI7Mw==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-freebsd-x64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-freebsd-x64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-OQ/eBhGefbtxcPs5VDkK9mwxoIeSwrIriOT1/JHHA/tbNAXdC0GiAYsBw82T4L4r2u0TuJ0CbgN3HrulzdPPig==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-linux-arm",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-linux-arm/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-0uo15z9L7GsAEGvPCVKcXzCtRJCyghCYDrWO2L3vXk4G5lgk+OBvWS7RmlDZ99X/A0oDiL3vLCplGaBCEZZ8Eg==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-linux-arm64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-linux-arm64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-8LuJcdH74wTg7JcZjnRnb3z+qWPKcEDSv8HRPkWTVD56TFm0CXZXgl/WJ4maDbWem6ZoXxc87a8nQEA+wABzNA==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-linux-ia32",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-linux-ia32/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-aTOjTMdy2Q6JqNA9KkT2OaCs77d0TzEG5KipfinzDyiV9DkYyUCvFykIY5GDHCUKXyJi+xy1IfuUxeL64wzzBQ==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-linux-loong64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-linux-loong64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-m33Zjrhj2Atpkcr0We61V2Zjm8wFb79QOtaOfzttmNFQMtryYpWZ4CBxx4gLKvcrR7NcK3GV/D9Qi2M0ppWK7A==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-linux-ppc64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-linux-ppc64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-L1+1cjH5GtNtv7TYWy469jsDberOOwCfE96h0AWFKrVHycDn8hTKH5fEA/er42R04lZiNWbiC0+sMb50enYRGw==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-linux-riscv64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-linux-riscv64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-VnzoNRg3MfTdGXLDtUrBj4wJnZD3buX6LajGrvYm5Mf1U132bzQwxP1ryZhs8Q0Cl1pTsN2fIovjNwpwE7Hs3A==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-linux-x64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-linux-x64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-RTRbVTZ1rf1GFowSsbuU2acYoRq66ZwJGh+rTgau1Cat3muv2884p0FRH6UKfwlgWkpjIHJ7N8N0liM7Oe2eAQ==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-openbsd-arm64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-openbsd-arm64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-eXHyRZw/BACrBIuntkqlNTa8p8i9KobtREJjhxldsVoEPRQTREnhBq5IbqbvXesY89MwFGn4lHmzG1x5ueV63A==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-openbsd-ia32",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-openbsd-ia32/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-xbJYOFY0IAIx3nyNdYad5g2f8cNAOY8OBcjPDYRlc7gkqQiPNER9ZA9g+M2LuVf48i65ZCn11XaWDSQymDJJBg==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-openbsd-x64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-openbsd-x64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-bNL4uIxUBhA93naaL3dWwXdLgQGAss6krDbwljO1uS3iJ+8K7KSo8EGbJfRYUf1L+ctaHTJuDwgZ1XTSEC9FQQ==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-win32-arm64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-win32-arm64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-WDVsrvWAaHbA7xiCMXX3PBmfDf4+VnfY67ryRAW86QNW8109W9WPS3YVGGD2YoPswDmSZsMBVzzZCEFUrLdJuA==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-win32-ia32",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-win32-ia32/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-6hwsUGC7FCICiLdmEQwTK0+MOLmuraqWuVsUCBkdSCL6k62LQLScuTn2dzONFvN/H5EXq0zzX4ddgtq2abL/xQ==",
+    "surfaces": [
+      "platform-sdk"
+    ]
+  },
+  {
+    "name": "@koromix/koffi-win32-x64",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "source": "https://registry.npmjs.org/@koromix/koffi-win32-x64/3.3.6",
+    "texts": [],
+    "textStatus": "missing-owner-review",
+    "evidence": "d04273d16034faf6e7016968ce2b6bd0fdfdc4e5199edb9b8d6b5c6edd935b97",
+    "integrity": "sha512-g9KC6VKQLe88Tjgeubk3yhu0CjtqSeRq4XjWFWxUq4rsP0/wfLUBoeISvG60HoPmhYQp+U7hVd8Ms+amOMHDvA==",
+    "surfaces": [
+      "platform-sdk"
     ]
   },
   {
@@ -1762,6 +2174,25 @@
     "integrity": "sha512-qd2BzUBehkov86WFhg0JkEFEYyCLG9uPCe6qWTY/kRlss9OvJrOF2UbIWT7p+8IzZHkEu0DNGHc4HSv+JdDLsw==",
     "surfaces": [
       "react-starter-pin"
+    ]
+  },
+  {
+    "name": "@vtmn-play/fonts",
+    "version": "0.1.2",
+    "license": "Apache-2.0",
+    "flag": "permissive",
+    "textStatus": "preserved",
+    "source": "https://registry.npmjs.org/@vtmn-play/fonts/0.1.2",
+    "texts": [
+      {
+        "file": "LICENSE.md",
+        "text": "# License\n\n> You will find in this page all the licenses regarding `@vtmn-play/fonts` that we distribute. Please, read these documents carefully before using them and don't forget to mention these licenses inside your legal notice of your application. For more details, please check with your legal contact or the mailing list <itlegal@decathlon.net>.\n\n## Decathlon\n\nHere are the documents from [Grilli Type](https://www.grillitype.com/):\n\n- [Grilli Type End User License Agreement](https://storage.googleapis.com/design-system-public/documents/decathlon-font/GT-EULA.pdf)\n- [Grilli Type EULA - License Add-on for Decathlon](https://storage.googleapis.com/design-system-public/documents/decathlon-font/GT-EULA-Add-on-for-Decathlon.pdf)\n\n## Decathlon Brand\n\nHere are the documents from [Grilli Type](https://www.grillitype.com/):\n\n- [Grilli Type End User License Agreement](https://storage.googleapis.com/design-system-public/documents/decathlon-font/GT-EULA.pdf)\n- [Grilli Type EULA - License Add-on for Decathlon](https://storage.googleapis.com/design-system-public/documents/decathlon-font/GT-EULA-Add-on-for-Decathlon.pdf)\n"
+      }
+    ],
+    "evidence": "ed98659bde892fc2ef724e18dc4cd4416a326c5f38280f60733c24ff266d6b92",
+    "surfaces": [
+      "renderer",
+      "other-production-build"
     ]
   },
   {
@@ -3527,6 +3958,27 @@
     ]
   },
   {
+    "name": "koffi",
+    "version": "3.3.6",
+    "license": "MIT",
+    "flag": "permissive",
+    "textStatus": "preserved",
+    "source": "https://registry.npmjs.org/koffi/3.3.6",
+    "texts": [
+      {
+        "file": "LICENSE.txt",
+        "text": "MIT License\n\nCopyright (C) 2026  Niels Martignène <niels.martignene@protonmail.com>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the “Software”), to deal in\nthe Software without restriction, including without limitation the rights to use,\ncopy, modify, merge, publish, distribute, sublicense, and/or sell copies of the\nSoftware, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES\nOF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT\nHOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nWHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR\nOTHER DEALINGS IN THE SOFTWARE.\n"
+      }
+    ],
+    "evidence": "c411fe417e1d9ce5ce042bd61655df1cb5c6c6b6a0866a6bfbab250cba50ae32",
+    "surfaces": [
+      "main",
+      "preload",
+      "renderer",
+      "other-production-build"
+    ]
+  },
+  {
     "name": "lazy-val",
     "version": "1.0.5",
     "license": "MIT",
@@ -3599,6 +4051,27 @@
     ],
     "evidence": "e368f9c02f07959a02389ed20b08c4adc2511b6be74747debc7b2998a5c11610",
     "surfaces": [
+      "renderer",
+      "other-production-build"
+    ]
+  },
+  {
+    "name": "lossless-json",
+    "version": "4.3.3",
+    "license": "MIT",
+    "flag": "permissive",
+    "textStatus": "preserved",
+    "source": "https://registry.npmjs.org/lossless-json/4.3.3",
+    "texts": [
+      {
+        "file": "LICENSE.md",
+        "text": "The MIT License (MIT)\n\nCopyright (c) 2016-2026 Jos de Jong\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"
+      }
+    ],
+    "evidence": "b05d5efc2cab8090a62cd1a4af4ecc777e76b4d1053cf2004fc93e188508a68b",
+    "surfaces": [
+      "main",
+      "preload",
       "renderer",
       "other-production-build"
     ]
@@ -4978,6 +5451,31 @@
     ]
   },
   {
+    "name": "vscode-jsonrpc",
+    "version": "10.0.0",
+    "license": "MIT",
+    "flag": "permissive",
+    "textStatus": "preserved",
+    "source": "https://registry.npmjs.org/vscode-jsonrpc/10.0.0",
+    "texts": [
+      {
+        "file": "License.txt",
+        "text": "Copyright (c) Microsoft Corporation\n\nAll rights reserved.\n\nMIT License\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED *AS IS*, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n"
+      },
+      {
+        "file": "thirdpartynotices.txt",
+        "text": "NOTICES AND INFORMATION\nDo Not Translate or Localize\n\nThis software incorporates material from third parties.\nMicrosoft makes certain open source code available at https://3rdpartysource.microsoft.com,\nor you may send a check or money order for US $5.00, including the product name,\nthe open source component name, platform, and version number, to:\n\nSource Code Compliance Team\nMicrosoft Corporation\nOne Microsoft Way\nRedmond, WA 98052\nUSA\n\nNotwithstanding any other terms, you may reverse engineer this software to the extent\nrequired to debug changes to any libraries licensed under the GNU Lesser General Public License."
+      }
+    ],
+    "evidence": "95a553d710c3c39ad9e832b0dda61b07c3f71c26518258002585cf6dd01850f7",
+    "surfaces": [
+      "main",
+      "preload",
+      "renderer",
+      "other-production-build"
+    ]
+  },
+  {
     "name": "w3c-keyname",
     "version": "2.2.8",
     "license": "MIT",
@@ -5098,11 +5596,11 @@
   },
   {
     "name": "zod",
-    "version": "4.6.6",
+    "version": "4.6.7",
     "license": "MIT",
     "flag": "permissive",
     "textStatus": "preserved",
-    "source": "https://registry.npmjs.org/zod/4.6.6",
+    "source": "https://registry.npmjs.org/zod/4.6.7",
     "texts": [
       {
         "file": "LICENSE",

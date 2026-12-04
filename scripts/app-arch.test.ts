@@ -26,7 +26,7 @@ function windowsApp() {
   const root = mkdtempSync(join(tmpdir(), 'studio-win-arch-'));
   roots.push(root);
   const modules = 'resources/app.asar.unpacked/node_modules';
-  const files = ['Onlook.exe', `${modules}/@anthropic-ai/claude-agent-sdk-win32-x64/claude.exe`, `${modules}/node-pty/prebuilds/win32-x64/conpty.node`, `${modules}/node-pty/prebuilds/win32-x64/conpty_console_list.node`];
+  const files = ['Decathlon Canvas.exe', `${modules}/@anthropic-ai/claude-agent-sdk-win32-x64/claude.exe`, `${modules}/node-pty/prebuilds/win32-x64/conpty.node`, `${modules}/node-pty/prebuilds/win32-x64/conpty_console_list.node`];
   for (const file of files) { mkdirSync(dirname(join(root, file)), { recursive: true }); writeFileSync(join(root, file), pe('x64')); }
   return { root, modules, files };
 }
@@ -48,7 +48,7 @@ test('packaged validation rejects missing Claude and wrong-priority PTY modules'
   const root = mkdtempSync(join(tmpdir(), 'studio-arch-'));
   roots.push(root);
   const modules = 'Contents/Resources/app.asar.unpacked/node_modules';
-  const files = ['Contents/MacOS/Onlook', `${modules}/@anthropic-ai/claude-agent-sdk-darwin-x64/claude`, `${modules}/node-pty/prebuilds/darwin-x64/pty.node`, `${modules}/node-pty/prebuilds/darwin-x64/spawn-helper`];
+  const files = ['Contents/MacOS/Decathlon Canvas', `${modules}/@anthropic-ai/claude-agent-sdk-darwin-x64/claude`, `${modules}/node-pty/prebuilds/darwin-x64/pty.node`, `${modules}/node-pty/prebuilds/darwin-x64/spawn-helper`];
   for (const file of files) { mkdirSync(dirname(join(root, file)), { recursive: true }); writeFileSync(join(root, file), macho('x64')); }
   expect(packagedArchProblems(root, 'x64')).toEqual([]);
   rmSync(join(root, files[1]!));
@@ -77,7 +77,7 @@ test('PE inspection distinguishes x64 and ARM64 and rejects invalid offsets', ()
 
 test('packaged Windows validation accepts the complete x64 native payload', () => {
   const { root } = windowsApp();
-  expect(packagedWindowsProblems(root, 'Onlook')).toEqual([]);
+  expect(packagedWindowsProblems(root, 'Decathlon Canvas')).toEqual([]);
 });
 
 test('packaged Windows validation rejects missing app, Claude and console-list binaries', () => {
@@ -85,14 +85,14 @@ test('packaged Windows validation rejects missing app, Claude and console-list b
     const { root, files } = windowsApp();
     const path = join(root, files[index]!);
     rmSync(path);
-    expect(packagedWindowsProblems(root, 'Onlook')).toContain(`Missing Windows executable: ${path}`);
+    expect(packagedWindowsProblems(root, 'Decathlon Canvas')).toContain(`Missing Windows executable: ${path}`);
   }
 });
 
 test('packaged Windows validation rejects a missing terminal module', () => {
   const { root, files } = windowsApp();
   rmSync(join(root, files[2]!));
-  expect(packagedWindowsProblems(root, 'Onlook')).toContain('No Windows terminal module found');
+  expect(packagedWindowsProblems(root, 'Decathlon Canvas')).toContain('No Windows terminal module found');
 });
 
 test('packaged Windows validation rejects ARM64 or malformed binaries at every required path', () => {
@@ -101,7 +101,7 @@ test('packaged Windows validation rejects ARM64 or malformed binaries at every r
       const { root, files } = windowsApp();
       const path = join(root, files[index]!);
       writeFileSync(path, header);
-      expect(packagedWindowsProblems(root, 'Onlook')).toContain(`Not an x64 PE executable: ${path}`);
+      expect(packagedWindowsProblems(root, 'Decathlon Canvas')).toContain(`Not an x64 PE executable: ${path}`);
     }
   }
 });
@@ -112,7 +112,7 @@ test('packaged Windows validation rejects wrong-priority build modules despite v
     const build = join(root, modules, 'node-pty/build', directory);
     mkdirSync(build, { recursive: true });
     for (const name of ['conpty.node', 'conpty_console_list.node']) writeFileSync(join(build, name), pe('arm64'));
-    const problems = packagedWindowsProblems(root, 'Onlook');
+    const problems = packagedWindowsProblems(root, 'Decathlon Canvas');
     for (const name of ['conpty.node', 'conpty_console_list.node']) expect(problems).toContain(`Not an x64 PE executable: ${join(build, name)}`);
   }
 });
@@ -120,5 +120,5 @@ test('packaged Windows validation rejects wrong-priority build modules despite v
 test('packaged Windows validation rejects a foreign Claude platform package', () => {
   const { root, modules } = windowsApp();
   mkdirSync(join(root, modules, '@anthropic-ai/claude-agent-sdk-win32-arm64'), { recursive: true });
-  expect(packagedWindowsProblems(root, 'Onlook')).toContain('Foreign Claude package: claude-agent-sdk-win32-arm64');
+  expect(packagedWindowsProblems(root, 'Decathlon Canvas')).toContain('Foreign Claude package: claude-agent-sdk-win32-arm64');
 });

@@ -1098,7 +1098,7 @@ describe('the Claude child environment', () => {
     });
   });
 
-  it("keeps the Claude setup a login shell points at, and names Onlook's own when nothing else does", () => {
+  it("keeps the Claude setup a login shell points at, and names Decathlon Canvas's own when nothing else does", () => {
     // Replacing a directory the person pointed Claude at themselves would sign them out of it (ONL-3438).
     const captured = { PATH: '/usr/bin', CLAUDE_CONFIG_DIR: '/Users/someone/.claude' };
     expect(pinClaudeConfigDir(captured, {})).toEqual(captured);

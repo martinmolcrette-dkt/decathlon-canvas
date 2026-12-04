@@ -14,7 +14,7 @@ import { writeScaffold } from '../starter/scaffold.js';
 import { type BlankCreationFailure, gitFailure, systemErrorCode } from './creation-failure.js';
 import { deleteBranch, git, gitFailureDetail, initializeRepository, removeWorktree } from './git.js';
 import type { ReadyWorkspacePlan } from './index.js';
-import { generateWorkspaceName, mintBlankIdentity, SWEPT_DIR_PREFIXES, titleCaseWorkspaceName } from './naming.js';
+import { DEFAULT_BRANCH_HANDLE, generateWorkspaceName, mintBlankIdentity, SWEPT_DIR_PREFIXES, titleCaseWorkspaceName } from './naming.js';
 import { workspacePathFor, workspaceRoot } from './store.js';
 import { canForgetProjectState, forgetProjectState } from './project-state.js';
 import { gitAvailable } from '../env/git-available.js';
@@ -25,7 +25,6 @@ const logger = log('workspace');
 export const BLANK_SOURCE_DIR = 'source';
 export const BLANK_MARKER_FILE = 'creating';
 const BLANK_INIT_COMMIT_MESSAGE = 'Blank project scaffold';
-const BLANK_HANDLE = 'onlook';
 
 export interface BlankBucket {
   identityDir: string;
@@ -66,7 +65,7 @@ export type BlankClaimResult =
 export function claimBlankBucket(options: { repoIdentity?: string } = {}): BlankClaimResult {
   const repoIdentity = options.repoIdentity ?? mintBlankIdentity();
   const workspaceName = generateWorkspaceName();
-  const branchName = `${BLANK_HANDLE}/${workspaceName}`;
+  const branchName = `${DEFAULT_BRANCH_HANDLE}/${workspaceName}`;
   const claimed = claimBucket({ repoIdentity, workspaceName, branchName });
   if (!claimed.ok) return claimed;
   return {
@@ -114,16 +113,18 @@ export async function initBlankSource(
   claim: BlankClaim,
   adapter: StarterAdapter,
   manager?: ManagerChoice,
+  extra: Readonly<Record<string, string>> = {},
   available: () => Promise<boolean> = () => gitAvailable(),
 ): Promise<{ ok: true; history?: 'none' } | { ok: false; detail: string; failure: BlankCreationFailure }> {
   const { source } = claim.bucket;
+  const files = { ...extra, ...adapter.files(manager) };
   if (!await available()) {
-    writeScaffold(source, adapter.files(manager));
+    writeScaffold(source, files);
     mkdirSync(claim.bucket.worktree);
-    writeScaffold(claim.bucket.worktree, adapter.files(manager));
+    writeScaffold(claim.bucket.worktree, files);
     return { ok: true, history: 'none' };
   }
-  writeScaffold(source, adapter.files(manager));
+  writeScaffold(source, files);
   const initialized = await initializeRepository(source);
   if (!initialized.ok) return { ok: false, detail: gitFailureDetail('init', initialized), failure: gitFailure('git_init', initialized) };
   const steps = [

@@ -156,7 +156,7 @@ describe('scrubStack', () => {
     'Error: boom',
     '    at cut (/Users/wren/repo/apps/studio/out/main/index.js:10:5)',
     '    at /Users/wren/repo/node_modules/electron/dist/x.js:3:4',
-    '    at Object.<anonymous> (file:///Applications/Onlook.app/Contents/Resources/app.asar/out/main/index.js:7:9)',
+    '    at Object.<anonymous> (file:///Applications/Decathlon Canvas.app/Contents/Resources/app.asar/out/main/index.js:7:9)',
     '    at C:\\Users\\wren\\repo\\out\\renderer\\index.js:2:2',
     'not a frame at all',
   ].join('\n');

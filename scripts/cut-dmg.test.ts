@@ -31,11 +31,11 @@ function fixture(failures: CommandResult[]) {
 
 test('a cut is notarized after two -1005 staple failures without resubmitting to Apple', async () => {
   const fake = fixture([disconnected, disconnected]);
-  expect(await notarizeAndStaple('Onlook.app', 'upload.zip', ['--password', 'secret'], fake.commands)).toBe('notarized');
+  expect(await notarizeAndStaple('Decathlon Canvas.app', 'upload.zip', ['--password', 'secret'], fake.commands)).toBe('notarized');
   expect(fake.waits).toEqual([15_000, 30_000]);
   expect(fake.calls.filter((call) => call[1] === 'notarytool')).toHaveLength(1);
   expect(fake.calls.filter((call) => call[2] === 'staple')).toHaveLength(3);
-  expect(fake.calls.at(-1)).toEqual(['xcrun', 'stapler', 'validate', 'Onlook.app']);
+  expect(fake.calls.at(-1)).toEqual(['xcrun', 'stapler', 'validate', 'Decathlon Canvas.app']);
   expect(fake.logs.join('\n')).not.toContain('secret');
 });
 
@@ -46,7 +46,7 @@ test('a cut aborts after the last transient staple attempt, including under --re
   await expect(packageMac(async (notarize) => {
     builds.push(notarize);
     try {
-      await notarizeAndStaple('Onlook.app', 'upload.zip', [], fake.commands);
+      await notarizeAndStaple('Decathlon Canvas.app', 'upload.zip', [], fake.commands);
       return 0;
     } catch (error) {
       errors.push(error);
@@ -64,31 +64,31 @@ test('a cut aborts after the last transient staple attempt, including under --re
 
 test('a non-transient staple error aborts without retry', async () => {
   const fake = fixture([{ ...success, status: 65, stderr: 'The signature is invalid' }]);
-  await expect(notarizeAndStaple('Onlook.app', 'upload.zip', [], fake.commands)).rejects.toThrow();
+  await expect(notarizeAndStaple('Decathlon Canvas.app', 'upload.zip', [], fake.commands)).rejects.toThrow();
   expect(fake.waits).toEqual([]);
   expect(fake.calls.filter((call) => call[2] === 'staple')).toHaveLength(1);
 });
 
 test('an Error 68 ticket lookup retries without an NSURLErrorDomain code', async () => {
   const fake = fixture([{ ...disconnected, stderr: '' }]);
-  await stapleAndValidate('Onlook.app', fake.commands);
+  await stapleAndValidate('Decathlon Canvas.app', fake.commands);
   expect(fake.waits).toEqual([15_000]);
 });
 
 test('Error 68 alone and a ticket that was never issued fail immediately', async () => {
   for (const stderr of ['The staple and validate action failed! Error 68.', 'Record not found at api.apple-cloudkit.com/records/lookup']) {
     const fake = fixture([{ ...success, status: 68, stderr }]);
-    await expect(stapleAndValidate('Onlook.app', fake.commands)).rejects.toThrow('non-transient');
+    await expect(stapleAndValidate('Decathlon Canvas.app', fake.commands)).rejects.toThrow('non-transient');
     expect(fake.waits).toEqual([]);
   }
 });
 
 test('a timeout retries stapling but a command that cannot start does not', async () => {
   const timeout = fixture([{ ...success, status: null, timedOut: true }]);
-  await stapleAndValidate('Onlook.app', timeout.commands);
+  await stapleAndValidate('Decathlon Canvas.app', timeout.commands);
   expect(timeout.waits).toEqual([15_000]);
   const missing = fixture([{ ...success, status: null }]);
-  await expect(stapleAndValidate('Onlook.app', missing.commands)).rejects.toThrow('non-transient');
+  await expect(stapleAndValidate('Decathlon Canvas.app', missing.commands)).rejects.toThrow('non-transient');
   expect(missing.waits).toEqual([]);
 });
 
@@ -101,7 +101,7 @@ test('validation retries only validation and never resubmits an accepted app', a
     if (args[1] === 'validate' && validations++ === 0) return disconnected;
     return result;
   };
-  await notarizeAndStaple('Onlook.app', 'upload.zip', [], fake.commands);
+  await notarizeAndStaple('Decathlon Canvas.app', 'upload.zip', [], fake.commands);
   expect(fake.calls.filter((call) => call[2] === 'staple')).toHaveLength(1);
   expect(fake.calls.filter((call) => call[2] === 'validate')).toHaveLength(2);
   expect(fake.calls.filter((call) => call[1] === 'notarytool')).toHaveLength(1);
@@ -116,7 +116,7 @@ test('an invalid notarization or failed submission never attempts stapling', asy
       const result = run(command, args);
       return args[0] === 'notarytool' ? submission : result;
     };
-    await expect(notarizeAndStaple('Onlook.app', 'upload.zip', [], fake.commands)).rejects.toThrow();
+    await expect(notarizeAndStaple('Decathlon Canvas.app', 'upload.zip', [], fake.commands)).rejects.toThrow();
     expect(fake.calls.filter((call) => call[1] === 'stapler')).toHaveLength(0);
     expect(fake.waits).toEqual([]);
   }
@@ -129,13 +129,13 @@ test('a successful staple cannot hide a permanently invalid ticket', async () =>
     const result = run(command, args);
     return args[1] === 'validate' ? { ...success, status: 65, stderr: 'Could not validate ticket' } : result;
   };
-  await expect(notarizeAndStaple('Onlook.app', 'upload.zip', [], fake.commands)).rejects.toThrow('Stapler validate failed');
+  await expect(notarizeAndStaple('Decathlon Canvas.app', 'upload.zip', [], fake.commands)).rejects.toThrow('Stapler validate failed');
   expect(fake.waits).toEqual([]);
 });
 
 test('retry logs include each attempt and a safe reason, never raw command output or credentials', async () => {
   const fake = fixture([{ ...disconnected, stderr: `${disconnected.stderr} password=private-secret` }]);
-  await notarizeAndStaple('Onlook.app', 'upload.zip', ['--password', 'private-secret'], fake.commands);
+  await notarizeAndStaple('Decathlon Canvas.app', 'upload.zip', ['--password', 'private-secret'], fake.commands);
   expect(fake.logs).toContain('Stapler staple attempt 1/5');
   expect(fake.logs).toContain('Stapler staple failed at attempt 1/5: network connection lost (-1005)');
   expect(fake.logs).toContain('Retrying staple in 15 seconds');
@@ -178,7 +178,7 @@ test('certificate trust errors take precedence over Error 68, disconnects and ti
     'certificate is not trusted',
   ]) {
     const fake = fixture([{ ...disconnected, timedOut: true, stderr: `${diagnostic}\n${disconnected.stderr}` }]);
-    await expect(stapleAndValidate('Onlook.app', fake.commands)).rejects.toThrow('non-transient');
+    await expect(stapleAndValidate('Decathlon Canvas.app', fake.commands)).rejects.toThrow('non-transient');
     expect(fake.waits).toEqual([]);
     expect(fake.calls.filter((call) => call[2] === 'staple')).toHaveLength(1);
   }
@@ -186,14 +186,14 @@ test('certificate trust errors take precedence over Error 68, disconnects and ti
 
 test('final validation recovers without resubmitting or restapling an already validated app', async () => {
   const fake = fixture([]);
-  await notarizeAndStaple('Onlook.app', 'upload.zip', [], fake.commands);
+  await notarizeAndStaple('Decathlon Canvas.app', 'upload.zip', [], fake.commands);
   const run = fake.commands.run;
   let failures = 2;
   fake.commands.run = (command, args) => {
     const result = run(command, args);
     return args[1] === 'validate' && failures-- > 0 ? disconnected : result;
   };
-  await validateStapledTicket('Onlook.app', fake.commands);
+  await validateStapledTicket('Decathlon Canvas.app', fake.commands);
   expect(fake.waits).toEqual([15_000, 30_000]);
   expect(fake.calls.filter((call) => call[2] === 'staple')).toHaveLength(1);
   expect(fake.calls.filter((call) => call[1] === 'notarytool')).toHaveLength(1);
@@ -205,7 +205,7 @@ test('final validation recovers without resubmitting or restapling an already va
 test('final validation exhaustion cannot certify an app as notarized', async () => {
   const fake = fixture([]);
   fake.commands.run = () => disconnected;
-  await expect(validateStapledTicket('Onlook.app', fake.commands)).rejects.toThrow('Stapler validate failed at attempt 5/5');
+  await expect(validateStapledTicket('Decathlon Canvas.app', fake.commands)).rejects.toThrow('Stapler validate failed at attempt 5/5');
   expect(fake.waits).toEqual([15_000, 30_000, 60_000, 120_000]);
 });
 
@@ -214,7 +214,7 @@ test('an unreadable notarization response cannot expose command output in errors
   fake.commands.run = (_command, args) => args[0] === 'notarytool'
     ? { ...success, stdout: 'private-secret' }
     : success;
-  await expect(notarizeAndStaple('Onlook.app', 'upload.zip', [], fake.commands)).rejects.toThrow('unreadable notarization result');
+  await expect(notarizeAndStaple('Decathlon Canvas.app', 'upload.zip', [], fake.commands)).rejects.toThrow('unreadable notarization result');
   expect(fake.logs.join('\n')).not.toContain('private-secret');
 });
 
@@ -236,7 +236,7 @@ case "$1:$2" in
 esac
 `, { mode: 0o755 });
   const hook = new URL('../apps/studio/build/notarize-app.mjs', import.meta.url).href;
-  const context = { electronPlatformName: 'darwin', appOutDir: '/fake signed output', packager: { appInfo: { productFilename: 'Onlook' } } };
+  const context = { electronPlatformName: 'darwin', appOutDir: '/fake signed output', packager: { appInfo: { productFilename: 'Decathlon Canvas' } } };
   const source = `import afterSign from ${JSON.stringify(hook)}; afterSign(${JSON.stringify(context)});`;
   const env = {
     ...process.env,

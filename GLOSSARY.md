@@ -44,8 +44,8 @@ Onlook's core nouns. Each means one thing in issues, docs, code and the Onlook A
 - On screen: also "conversation".
 - A session is the Onlook Agent's live run behind a Project Chat. Any other kind of session is always named with its qualifier: terminal session, Chromium session, app launch.
 
-**Harness.** Which product runs the Onlook Agent: Claude, through the Agent SDK, or Codex, through Codex's app-server.
-- Code: `HarnessId`. `AgentBackend` is a running Harness. `'appserver'` in `SessionHarness` is Codex's store key, not a third Harness.
+**Harness.** Which product runs the Onlook Agent: Claude through the Agent SDK, Codex through its app-server, or GitHub Copilot through the Copilot CLI.
+- Code: `HarnessId`. `AgentBackend` is a running Harness. `'appserver'` in `SessionHarness` is Codex's store key, the storage spelling of Codex.
 - On screen and in the Onlook Agent's words: Codex is "ChatGPT".
 - Not to be confused with: a provider, which is the model service behind a Harness; or the test fixtures in `tests/apparatus`.
 

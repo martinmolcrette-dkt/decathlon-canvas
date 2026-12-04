@@ -56,7 +56,7 @@ test('an install that already has a Claude setup keeps using it, unchanged and u
   expect(existsSync(join(onlook, 'claude'))).toBe(false);
 });
 
-test('an install with no Claude setup gets one inside Onlook and nothing in the home directory', () => {
+test('an install with no Claude setup gets one inside Decathlon Canvas and nothing in the home directory', () => {
   expect(installClaudeConfigPlace()).toBe('onlook');
   expect(claudeConfigLocation()).toEqual({ place: 'onlook', dir: join(onlook, 'claude') });
   expect(pinClaudeConfigDir({ PATH: '/usr/bin' })).toEqual({ PATH: '/usr/bin', CLAUDE_CONFIG_DIR: join(onlook, 'claude') });
@@ -87,7 +87,7 @@ test('a recorded choice that cannot be read is retaken from the directories that
   mkdirSync(join(onlook, 'claude'), { recursive: true });
   writeFileSync(join(onlook, 'claude-config-location.json'), 'not json');
 
-  // Onlook's own directory outranks the home setup: it is where an earlier launch signed in.
+  // Decathlon Canvas's own directory outranks the home setup: it is where an earlier launch signed in.
   expect(installClaudeConfigPlace()).toBe('onlook');
 });
 
@@ -98,17 +98,17 @@ test('a Claude setup the login shell points at is kept, not replaced', () => {
   expect(claudeConfigLocation({ PATH: '/usr/bin', CLAUDE_CONFIG_DIR: own })).toEqual({ place: 'override', dir: own });
   expect(pinClaudeConfigDir({ PATH: '/usr/bin', CLAUDE_CONFIG_DIR: own })).toEqual({ PATH: '/usr/bin', CLAUDE_CONFIG_DIR: own });
 
-  // Onlook's own pin is not a setup the person chose, so it never hides one that is.
+  // Decathlon Canvas's own pin is not a setup the person chose, so it never hides one that is.
   pinClaudeConfigDirForHost();
   expect(process.env['CLAUDE_CONFIG_DIR']).toBe(join(onlook, 'claude'));
   expect(pinClaudeConfigDir({ PATH: '/usr/bin', CLAUDE_CONFIG_DIR: own })).toEqual({ PATH: '/usr/bin', CLAUDE_CONFIG_DIR: own });
 });
 
-test('the directory Onlook pinned is never read back as one the person chose', () => {
+test('the directory Decathlon Canvas pinned is never read back as one the person chose', () => {
   pinClaudeConfigDirForHost();
   expect(process.env['CLAUDE_CONFIG_DIR']).toBe(join(onlook, 'claude'));
 
-  // The login-shell capture inherits Onlook's own pin, so both readers see it where a chosen directory would be.
+  // The login-shell capture inherits Decathlon Canvas's own pin, so both readers see it where a chosen directory would be.
   expect(claudeConfigLocation()).toEqual({ place: 'onlook', dir: join(onlook, 'claude') });
   expect(claudeConfigLocation({ PATH: '/usr/bin', CLAUDE_CONFIG_DIR: join(onlook, 'claude') })).toEqual({
     place: 'onlook',
@@ -116,7 +116,7 @@ test('the directory Onlook pinned is never read back as one the person chose', (
   });
 });
 
-test('a record from a newer Onlook is honoured rather than retaken or overwritten', () => {
+test('a record from a newer Decathlon Canvas is honoured rather than retaken or overwritten', () => {
   writeHomeClaudeSetup(home);
   mkdirSync(onlook, { recursive: true });
   const record = join(onlook, 'claude-config-location.json');

@@ -10,7 +10,8 @@ import { VStack } from '@astryxdesign/core/VStack';
 import { HARNESS_IDS, findModelChoice, modelLabel, type EffortLevel, type HarnessId, type ModelChoice, type SettingsState } from '@studio/events';
 import { effortLabel } from '../chat/composerControls.js';
 import { t } from '@studio/i18n';
-import { ClaudeMarkIcon, OpenAiMarkIcon, modelMarkIcon } from '../icons/glyphs.js';
+import { agentName } from '../agents/name.js';
+import { modelMarkIcon } from '../icons/glyphs.js';
 import { offersSetUp, type Readiness } from './readiness.js';
 
 export const SETTINGS_TESTIDS = {
@@ -204,15 +205,6 @@ function isHarnessId(value: string): value is HarnessId {
   return (HARNESS_IDS as readonly string[]).includes(value);
 }
 
-function agentName(harness: HarnessId): string {
-  switch (harness) {
-    case 'claude':
-      return t('agent.name.claude');
-    case 'codex':
-      return t('agent.name.codex');
-  }
-}
-
 function readinessLabel(readiness: Readiness): string {
   switch (readiness) {
     case 'ready':
@@ -233,17 +225,17 @@ function readinessLabel(readiness: Readiness): string {
 export interface DefaultAgentRowProps {
   billingLabel?: string;
   value: HarnessId;
-  readiness: Record<HarnessId, Readiness>;
+  readiness: Record<Exclude<HarnessId, 'copilot'>, Readiness> & { copilot?: Readiness };
   onChange: (agent: HarnessId) => void;
   onSetUp: (agent: HarnessId) => void;
 }
 
 export function DefaultAgentRow({ value, readiness, onChange, onSetUp, billingLabel }: DefaultAgentRowProps): React.JSX.Element {
-  const current = readiness[value];
+  const current = readiness[value] ?? 'needs-attention';
   const options = HARNESS_IDS.map((harness) => ({
     value: harness,
     label: agentName(harness),
-    icon: harness === 'codex' ? OpenAiMarkIcon : ClaudeMarkIcon,
+    icon: modelMarkIcon(harness),
   }));
   const control = (
     /* Stacked, not inline: inline narrows the label column enough to wrap the
@@ -309,8 +301,8 @@ export function DefaultAgentRow({ value, readiness, onChange, onSetUp, billingLa
 export interface DefaultModelRowProps {
   /** `null` is Default: the run picks its own model. */
   value: string | null;
-  /** The catalog main remembered for this agent; empty until a project has opened once. */
   options: readonly ModelChoice[];
+  description?: string;
   onChange: (value: string | null) => void;
 }
 
@@ -345,13 +337,13 @@ export function effortSelectorFor(value: EffortLevel | null, levels: readonly Ef
   };
 }
 
-export function DefaultModelRow({ value, options, onChange }: DefaultModelRowProps): React.JSX.Element {
+export function DefaultModelRow({ value, options, description, onChange }: DefaultModelRowProps): React.JSX.Element {
   const empty = options.length === 0;
   const { selected, choices } = modelSelectorFor(value, options);
   return (
     <SettingsRow
       label={t('settings.defaultModel.label')}
-      description={empty ? t('settings.defaultModel.empty') : undefined}
+      description={description ?? (empty ? t('settings.defaultModel.empty') : undefined)}
       control={
         <Selector
           label={t('settings.defaultModel.label')}

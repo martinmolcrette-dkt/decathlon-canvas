@@ -27,7 +27,7 @@ test('a port’s listener is looked up once, again only when that process has go
 
 const SPAWN_MEMBERS = ['spawn', 'spawnSync', 'exec', 'execSync', 'execFile', 'execFileSync', 'fork'] as const;
 
-test('a reading starts no child process where Onlook reads no process list', async () => {
+test('a reading starts no child process where Decathlon Canvas reads no process list', async () => {
   const realPlatform = Object.getOwnPropertyDescriptor(process, 'platform')!;
   const realMetrics = Object.getOwnPropertyDescriptor(electron.app, 'getAppMetrics');
   const started: string[] = [];

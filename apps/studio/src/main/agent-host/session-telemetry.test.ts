@@ -338,7 +338,7 @@ describe('agent-session telemetry', () => {
     await new Promise<void>((resolve) => setImmediate(resolve));
   });
 
-  it('keeps Onlook-started edits out of activation while user turns remain eligible', () => {
+  it('keeps Decathlon Canvas-started edits out of activation while user turns remain eligible', () => {
     for (const origin of ['studio', 'user'] as const) {
       const log = new EventLog({ sessionId: SESSION_ID, cwd: '/tmp/studio-ws', emit: () => {} });
       log.beginTurn();

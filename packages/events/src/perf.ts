@@ -125,13 +125,14 @@ export const PROCESS_CLASSES = [
   'dev_server',
   'claude_cli',
   'codex',
+  'copilot',
   'terminal',
   'other',
 ] as const;
 export type ProcessClass = (typeof PROCESS_CLASSES)[number];
 
 /** Only a process list names these, so each field is `null`, never `0`, where none is read (ONL-2582). */
-export const DESCENDANT_PROCESS_CLASSES = ['claude_cli', 'codex', 'terminal'] as const satisfies readonly ProcessClass[];
+export const DESCENDANT_PROCESS_CLASSES = ['claude_cli', 'codex', 'copilot', 'terminal'] as const satisfies readonly ProcessClass[];
 export type DescendantProcessClass = (typeof DESCENDANT_PROCESS_CLASSES)[number];
 
 type ClassFields = `${ProcessClass}_${'count' | 'mb' | 'cpu_pct'}`;

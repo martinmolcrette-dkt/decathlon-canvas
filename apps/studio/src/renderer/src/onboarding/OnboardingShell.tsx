@@ -2,7 +2,7 @@ import { createContext, use, type ReactNode } from 'react';
 import { HStack, VStack } from '@astryxdesign/core/Layout';
 
 import { t } from '@studio/i18n';
-import { OnlookWordmark } from '../icons/OnlookWordmark.js';
+import { DecathlonCanvasLogo } from '../icons/DecathlonCanvasLogo.js';
 
 const COLUMN_WIDTH = 680;
 // Matches the survey's compact breakpoint in FoundUsStep.
@@ -30,7 +30,7 @@ export function OnboardingSplit({ aside, children }: { aside: ReactNode; childre
 function WordmarkSlot({ end }: { end?: ReactNode }): React.JSX.Element {
   return (
     <HStack width="100%" align="center" justify="between" data-testid="onboarding-wordmark">
-      <OnlookWordmark role="img" aria-label={t('app.name')} />
+      <DecathlonCanvasLogo role="img" aria-label={t('app.name')} />
       {end}
     </HStack>
   );

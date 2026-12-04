@@ -10,7 +10,7 @@ describe('minting and reading back', () => {
   });
 
   it('round-trips an identity whose case matters', () => {
-    const cased = { repoIdentity: 'github.com/Onlook-Dev/Onlook', frameId: 'fr_A' };
+    const cased = { repoIdentity: 'github.com/Decathlon Canvas-Dev/Decathlon Canvas', frameId: 'fr_A' };
     expect(parseFrameLink(mintFrameLink(cased))).toEqual(cased);
   });
 

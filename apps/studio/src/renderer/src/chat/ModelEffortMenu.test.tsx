@@ -29,7 +29,7 @@ it.each([true, false])('offers the other agent with an empty catalog, ready=%s',
   const root = createRoot(container);
   const onClick = mock(() => {});
   try {
-    await act(async () => root.render(<ModelEffortMenu icon={ForwardIcon} label="Model" size={18} testId="model" modelRows={[]} isDisabled agentAction={{ harness: 'codex', ready, isDisabled: false, onClick }} />));
+    await act(async () => root.render(<ModelEffortMenu icon={ForwardIcon} label="Model" size={18} testId="model" modelRows={[]} isDisabled agentActions={[{ harness: 'codex', ready, isDisabled: false, onClick }]} />));
     const trigger = container.querySelector<HTMLButtonElement>('button');
     expect(trigger?.disabled).toBe(false);
     await act(async () => trigger?.click());
@@ -53,7 +53,7 @@ it.each([false, true])('honors focused keyboard activation, disabled=%s', async 
   const root = createRoot(container);
   const onClick = mock(() => {});
   try {
-    await act(async () => root.render(<ModelEffortMenu icon={ForwardIcon} label="Model" size={18} testId="model" modelRows={[]} isDisabled agentAction={{ harness: 'claude', ready: false, isDisabled, onClick }} />));
+    await act(async () => root.render(<ModelEffortMenu icon={ForwardIcon} label="Model" size={18} testId="model" modelRows={[]} isDisabled agentActions={[{ harness: 'claude', ready: false, isDisabled, onClick }]} />));
     const trigger = container.querySelector<HTMLButtonElement>('button');
     expect(trigger?.disabled).toBe(false);
     for (const key of ['Enter', ' ']) {

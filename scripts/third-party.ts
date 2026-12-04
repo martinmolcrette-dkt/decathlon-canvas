@@ -109,6 +109,37 @@ for (const [name, version] of Object.entries(sdk.optionalDependencies) as [strin
     integrity: metadata.dist.integrity, surfaces: ['platform-sdk'],
   });
 }
+for (const parent of ['@github/copilot-sdk', 'koffi']) {
+  const appManifest = join(repositoryRoot, 'apps/studio/package.json');
+  const from = parent === 'koffi' ? packagePath('@github/copilot-sdk', appManifest) : appManifest;
+  const manifest = JSON.parse(readFileSync(packagePath(parent, from), 'utf8'));
+  const packages = Object.entries(manifest.optionalDependencies ?? {}) as [string, string][];
+  await Promise.all(packages.map(async ([name, version]) => {
+    const key = `${name}@${version}`;
+    if (records.has(key)) return;
+    const source = `https://registry.npmjs.org/${name}/${version}`;
+    const archive = `https://unpkg.com/${name}@${version}`;
+    const [metadataResponse, filesResponse] = await Promise.all([fetch(source), fetch(`${archive}/?meta`)]);
+    if (!metadataResponse.ok || !filesResponse.ok) throw new Error(`Cannot inspect platform dependency: ${key}`);
+    const metadata = await metadataResponse.json();
+    if (metadata.name !== name || metadata.version !== version) throw new Error(`Wrong platform dependency metadata: ${key}`);
+    const files = (await filesResponse.json()).files.map((file: { path: string }) => `package${file.path}`);
+    const { prefix, notices } = archiveNoticeFiles(files);
+    const texts = await Promise.all(notices.map(async (path) => {
+      const file = path.slice(prefix.length);
+      const response = await fetch(`${archive}/${file}`);
+      if (!response.ok) throw new Error(`Cannot fetch platform dependency notice: ${key}/${file}`);
+      return { file, text: await response.text() };
+    }));
+    const license = typeof metadata.license === 'string' ? metadata.license : 'UNKNOWN';
+    records.set(key, {
+      name, version, license, flag: licenseFlag(license), source, texts,
+      textStatus: texts.length ? 'preserved' : 'missing-owner-review',
+      evidence: createHash('sha256').update(JSON.stringify({ license, texts })).digest('hex'),
+      integrity: metadata.dist.integrity, surfaces: ['platform-sdk'],
+    });
+  }));
+}
 const entries = [...records.values()].sort((left, right) => `${left.name}@${left.version}`.localeCompare(`${right.name}@${right.version}`, 'en'));
 writeFileSync(inventoryPath, JSON.stringify(entries, null, 2) + '\n');
 writeFileSync(join(repositoryRoot, 'NOTICE'), renderNotice(entries));

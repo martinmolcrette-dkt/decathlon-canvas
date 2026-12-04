@@ -811,7 +811,7 @@ card's `overflow: hidden` with `--radius-container`.
 | Code view default width | **FILLED** | `440px` (`REGION.code`, `PANEL_DEFAULTS.code`) | The mock's own number. |
 | Code view min–max | **FILLED** | `280–900` (`PANEL_LIMITS.code`) | The min matches the chat panel's; the max is judgement: a code panel is read at widths the designs list never needs, so it has its own ceiling. |
 | Files and Code glyphs | **FILLED** | the family's `IconFiles` and `IconCode` | Transcribed from the mock's own imports. |
-| The mark in the rail's head | **FILLED** | the Onlook logomark (`icons/OnlookMark.tsx`), `currentColor`, clipped to its own circle at `20px` | The mock's own drawing. The clip path takes a `useId`, because SVG ids are document-global. |
+| The mark in the rail's head | **FILLED** | the Decathlon orbit mark (`icons/DecathlonOrbitMark.tsx`), `currentColor`, at `20px` | The mock's own drawing. No clip path, so no document-global SVG id. |
 | The rule under the mark | **FILLED** | a `Divider` `24px` wide | The mock's number. It separates the mark from the views, which it is not one of; a rule across the rail's whole width would read as a second border beside the panel's own. |
 | The code view's empty line | **FILLED** | `code.panel.empty`, centred, in the supporting type at the secondary ink | A blank panel reads as a failure rather than as an empty one. |
 | What the floating canvas controls measure from | **FILLED** | the canvas between the two panels, not the window | The Design/Preview switch centres on that span. Centred on the window it would sit inside the left panel at any code width past half the window, and the panels are overlays, so nothing else moves it out. |

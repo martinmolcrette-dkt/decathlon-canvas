@@ -1,6 +1,7 @@
 import type { HarnessId } from '@studio/events';
 
 export const HARNESSES = ['claude', 'codex'] as const satisfies readonly HarnessId[];
+export type GuidedHarness = typeof HARNESSES[number];
 
 /** No `not-installed`: the agent kit pins Claude's binary, so it cannot occur (ONL-2176). */
 export type ClaudeSetupStateId = 'not-signed-in' | 'checking' | 'signing-in' | 'paste-code' | 'signed-in' | 'cannot-connect' | 'fallback';
@@ -54,7 +55,7 @@ export const CANNOT_CONNECT_CAUSES = [
 
 /** The other agent, offered as a choice with what it takes; `ready` once it is set up on this Mac (ONL-2903). */
 export interface OtherAgentOffer {
-  harness: HarnessId;
+  harness: GuidedHarness;
   ready: boolean;
 }
 

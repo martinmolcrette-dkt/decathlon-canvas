@@ -31,6 +31,7 @@ import {
   MODEL_CATALOGS,
   READINESS_FIXTURE_IDS,
   READINESS_FIXTURES,
+  type ReadinessFixture,
   type ReadinessFixtureId,
 } from '../../settings/fixtures.js';
 import type { Readiness } from '../../settings/readiness.js';
@@ -97,7 +98,7 @@ function ExperimentalStill({ value, state }: { value: boolean; state: 'hover' | 
 /** A commit renames in local state, so the field shows the round trip the connected pane gets from the broadcast. */
 interface LiveProps {
   initial: HarnessId;
-  readiness: Record<HarnessId, Readiness>;
+  readiness: ReadinessFixture['readiness'];
 }
 
 /** The row owns its pick so the selector moves — the one live control in the still life. */

@@ -596,14 +596,14 @@ describe('fork checkouts', () => {
       access: async () => ({ ok: true, value: { permission: 'granted', parent: 'up/stream', parentPermission: 'granted', owner: 'onlook-dev' } }),
       pullRequests: record,
     }).reader;
-    await probeGithub(fork({ repo: 'Onlook-Dev/fixture' }), named);
+    await probeGithub(fork({ repo: 'Decathlon Canvas-Dev/fixture' }), named);
     const unnamed = scriptedReader({
       access: async () => ({ ok: true, value: { permission: 'granted', parent: 'up/stream', parentPermission: 'granted' } }),
       pullRequests: record,
     }).reader;
-    await probeGithub(fork({ repo: 'Onlook-Dev/fixture' }), unnamed);
+    await probeGithub(fork({ repo: 'Decathlon Canvas-Dev/fixture' }), unnamed);
     const filters = listed.map((args) => args[2] as { headOwner: string } | undefined);
-    expect(filters.map((f) => f?.headOwner)).toEqual(['onlook-dev', undefined, 'Onlook-Dev', undefined]);
+    expect(filters.map((f) => f?.headOwner)).toEqual(['onlook-dev', undefined, 'Decathlon Canvas-Dev', undefined]);
   });
 
   it('a PR opened against the fork itself: the parent lists none, the origin answers it, never stamped by the parent permission', async () => {

@@ -1,3 +1,4 @@
+import { agentName } from '../agents/name.js';
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useStore as useFlowStore } from '@xyflow/react';
 import { ChatComposerDrawer } from '@astryxdesign/core/Chat';
@@ -145,7 +146,8 @@ export function InlineElementChat({
     useCanvasStore((state) => openInlineAttachments(state).failure),
     isLeaving,
   );
-  const status = inlineChatStatus(record, attachFailure);
+  const harness = useHeldWhile(useAgentStore((state) => state.connection.harness), isLeaving);
+  const status = inlineChatStatus(record, attachFailure, agentName(harness));
 
   const scale = safeScale(zoom);
 

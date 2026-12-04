@@ -30,7 +30,7 @@ export interface SettingsSectionsProps {
   notifications?: NotificationControls;
   billingLabel?: string;
   agent: HarnessId;
-  readiness: Record<HarnessId, Readiness>;
+  readiness: Record<Exclude<HarnessId, 'copilot'>, Readiness> & { copilot?: Readiness };
   onAgentChange: (agent: HarnessId) => void;
   onSetUp: (agent: HarnessId) => void;
   /** The Model row, under Agent. */

@@ -1,3 +1,4 @@
+import { recordAgentSetupStep } from '../telemetry/setup-step.js';
 import { appendFileSync, existsSync } from 'node:fs';
 import { wslProject } from '../env/wsl.js';
 import { checkWslTools } from '../env/wsl-tools.js';
@@ -168,6 +169,7 @@ import {
 import { joinNamingContext, namingContextFor } from './naming-context.js';
 import {
   forgetSession,
+  storedCopilotSession,
   harnessIdOf,
   planSession,
   rememberSession,
@@ -214,6 +216,8 @@ import { SessionMap } from './session-map.js';
 import { IdleProcesses } from './idle-process.js';
 import { invalidateImageGc } from '../images/gc-epoch.js';
 import { liveCanvasImageIds } from '../canvas/index.js';
+import { CopilotSession } from './copilot/session.js';
+import { probeCopilotConnection } from './copilot/connection.js';
 import { codexRoot, createAppServerSession, selectedHarness } from './appserver/index.js';
 import { bindProjectHarness, prefetchProjectHarness, projectHarness } from './project-harness.js';
 import { hasAgentAnswer } from './transcript-protocol.js';
@@ -817,7 +821,7 @@ export class AgentHost {
   /** `error`/`ok` are this project's, the rest are machine facts (ONL-2247), and a refused codex credential is every codex tab's (ONL-2114). */
   private makeEmitConnection(cwd: string, harness: SessionHarness): (connection: AgentConnection) => void {
     return (connection) => {
-      if (wslProject(cwd) !== undefined) {
+      if (harness === 'copilot' || wslProject(cwd) !== undefined) {
         this.own.set(projectKey(cwd), { cwd, harness, connection });
         views.routeTo(cwd, IPC_EMIT.agentConnection, connection);
         return;
@@ -923,15 +927,26 @@ export class AgentHost {
 
   /** `probed` may be codex's after a default flip; deriving Claude's banner from it stamps a codex miss `claude`. */
   private claudeProbe(): AgentConnection | undefined {
-    return this.probed?.harness === 'codex' ? undefined : this.probed;
+    return this.probed?.harness === 'claude' || this.probed?.harness === undefined ? this.probed : undefined;
   }
 
   async probe(req: AgentProbeRequest = {}, cwd?: string): Promise<AgentConnection> {
     if (this.probeRun.phase === 'stopped') return this.machine;
+    const live = cwd === undefined ? undefined : this.sessions.get(cwd);
+    if (live instanceof CopilotSession) {
+      if (req.fresh && !live.isTurnLive && (await live.whenConnected()).status !== 'ok') {
+        this.stale.add(projectKey(live.cwd));
+        const active = await this.restartIfStale(live.cwd);
+        if (active instanceof CopilotSession) return active.whenConnected();
+      }
+      return live.whenConnected();
+    }
+    if (req.copilot === true) return this.probeCopilot(AbortSignal.timeout(10_000));
     if (!probeIsInvited()) return this.machine;
     if (cwd !== undefined && wslProject(cwd) !== undefined) {
       await prefetchProjectHarness(cwd);
       const harness = projectHarness(cwd);
+      if (harness === 'copilot') return { status: 'error', harness };
       let connection: AgentConnection;
       try {
         await checkWslTools(cwd, ['git', 'node', harness === 'codex' ? 'codex' : 'claude']);
@@ -949,6 +964,7 @@ export class AgentHost {
   }
 
   private async probeMachine(req: AgentProbeRequest, runtimeOfAsker?: SessionHarness): Promise<AgentConnection> {
+    const runtime = runtimeOfAsker ?? this.defaultHarness();
     this.machine = probeMemo(this.machine, req);
     if (this.machine.status !== 'unknown') return this.machine;
     // A run starts from `idle` alone: `running` joins it and `stopped` is final.
@@ -960,10 +976,9 @@ export class AgentHost {
       abort,
       promise: Promise.resolve().then(async () => {
         if (abort.signal.aborted) return this.machine;
-        const runtime = runtimeOfAsker ?? this.defaultHarness();
         const result = await (runtime === 'appserver'
           ? Promise.resolve(probeCodexConnection(codexSetupStatus(), codexRoot()))
-          : this.checkClaudeConnection(abort.signal));
+          : runtime === 'copilot' ? this.probeCopilot(abort.signal) : this.checkClaudeConnection(abort.signal));
         if (this.probeRun !== run) return this.machine;
         this.probed = result;
         this.emitMachine(result, runtime);
@@ -994,8 +1009,18 @@ export class AgentHost {
     this.emitMachine(derived, 'claude');
   }
 
+  private probeCopilot(signal: AbortSignal): Promise<AgentConnection> {
+    return probeCopilotConnection(signal, (models) => {
+      if (rememberCatalog('copilot', models)) broadcastSettingsChanged();
+    });
+  }
+
   async noteHarnessDefaultChanged(): Promise<void> {
-    if (this.probeRun.phase === 'stopped' || this.sessions.size > 0) return;
+    if (this.probeRun.phase === 'stopped') return;
+    if (this.sessions.size > 0) {
+      if (this.defaultHarness() === 'copilot') await this.probeCopilot(AbortSignal.timeout(10_000));
+      return;
+    }
     this.probed = undefined;
     this.machine = { status: 'unknown' };
     this.stopProbe('idle');
@@ -1305,6 +1330,12 @@ export class AgentHost {
         await session?.setEffort(command.effort);
         if (cwd) rememberEffortChoice(cwd, harness, command.effort);
         return { accepted: true };
+      case 'session.setCopilotMode': {
+        if (!(session instanceof CopilotSession) || session.id !== command.sessionId) return { accepted: false };
+        const accepted = await session.setCopilotMode(command.mode);
+        if (accepted) capture('copilot_mode_changed', { mode: command.mode });
+        return { accepted };
+      }
       case 'session.setPermissionMode': {
         // Refused rather than remembered when the backend does not enforce it (ONL-2190).
         const applied = (await session?.setPermissionMode(command.mode)) ?? false;
@@ -1430,17 +1461,19 @@ export class AgentHost {
     // Before the choice, so a Project from before the Harness field reads its history off this thread (ONL-3441).
     await prefetchProjectHarness(cwd);
     const harness = storedHarness(projectHarness(cwd));
-    await checkWslTools(cwd, ['git', 'node', harness === 'appserver' ? 'codex' : 'claude']);
+    if (harness !== 'copilot') await checkWslTools(cwd, ['git', 'node', harness === 'appserver' ? 'codex' : 'claude']);
 
     // A resume restores the conversation into the model only; the transcript is ours (ONL-1913).
-    const plan = harness === 'appserver' ? ({ kind: 'appserver' } as const) : await planSession(cwd);
+    const plan = harness === 'claude' ? await planSession(cwd)
+      : harness === 'copilot' ? { kind: 'copilot' } as const : { kind: 'appserver' } as const;
     await holdStartForProof(cwd);
     // The tab may have closed while this planned (ONL-2264).
     if (!this.isWanted(cwd)) return;
 
     // A resume keeps its own record; a read that fails starts on defaults (ONL-2183).
     const isResume =
-      plan.kind === 'appserver' ? storedAppServerThread(cwd) !== undefined : plan.kind === 'resume';
+      plan.kind === 'appserver' ? storedAppServerThread(cwd) !== undefined
+        : plan.kind === 'copilot' ? storedCopilotSession(cwd) !== undefined : plan.kind === 'resume';
     const preference = ((): ChatPreference => {
       try {
         return (isResume ? preferenceFor(cwd, harness) : seedPreference(cwd, harness)) ?? {};
@@ -1765,6 +1798,26 @@ export class AgentHost {
       return;
     }
 
+    if (plan.kind === 'copilot') {
+      const restoredEvents = await restoredTranscript(cwd, 'copilot');
+      if (!this.isWanted(cwd)) return;
+      const copilot = new CopilotSession({
+        cwd, model, ...effort, workspace: names, ...starter, tools: studioSinks, restoredEvents,
+        onEvent, onConnection: emitConnection, onState: emitState,
+        onTurnStarted: (turnId, origin) => recordAgentTurnStarted(ref, { turnId, origin }),
+        onTurnStalled: (turnId, silentMs) => recordAgentTurnStalled(ref, { turnId, silentMs }),
+        onTurnEnded: (summary) => {
+          recordAgentTurnEnded(ref, summary);
+          recordAgentTurnSeen(ref, cwd, summary);
+          recordSetupStepsEnded(ref, summary, copilot.events);
+        },
+      });
+      const ref: AgentSessionRef = { repoIdentity: workspace.repoIdentity, sessionId: copilot.id, harness };
+      recordAgentSessionStarted(ref, { ...(model === undefined ? {} : { model }), isAuthenticated: null });
+      adopt(copilot);
+      return;
+    }
+
     // No transcript clear: only `thread/resume` knows whether the stored rows are honest (ONL-2124).
     if (plan.kind === 'appserver') {
       const restoredAppServer = await restoredTranscript(cwd, 'appserver');
@@ -2049,7 +2102,13 @@ export function registerAgentHost(options: { isDev: boolean; onClaudeUnauthentic
     return agent.command(command, cwd);
   });
   handle(IPC_INVOKE.agentSnapshot, (project, req) => agent.snapshot(req ?? {}, project?.root));
-  handle(IPC_INVOKE.agentProbe, (project, req) => agent.probe(req ?? {}, project?.root));
+  handle(IPC_INVOKE.agentProbe, async (project, req) => {
+    const result = await agent.probe(req ?? {}, project?.root);
+    if (req?.copilot === true && result.harness === 'copilot' && result.status === 'ok') {
+      recordAgentSetupStep('copilot', 'connected', { outcome: 'ok' });
+    }
+    return result;
+  });
 
   // `handle`, not `on`: the renderer uses `invoke`.
   handle(IPC_INVOKE.projectSelected, (event, project: ProjectSelected) =>
@@ -2105,6 +2164,7 @@ export async function sessionResumable(cwd: string): Promise<boolean> {
   await prefetchProjectHarness(cwd);
   const harness = storedHarness(projectHarness(cwd));
   if (harness === 'appserver') return storedAppServerThread(cwd) !== undefined;
+  if (harness === 'copilot') return storedCopilotSession(cwd) !== undefined;
   const plan = await planSession(cwd);
   return plan.kind === 'resume';
 }

@@ -5,7 +5,11 @@ import { devSwitches } from '../env/dev-switches.js';
 // `app.whenReady()`, so a frozen value ignores what a test sets.
 export function forced(): boolean | undefined {
   const override = devSwitches.firstRun;
-  if (override === undefined || override === '') return undefined;
+  if (override === undefined || override === '' || override === 'guided') return undefined;
   // `1` is a first run, so NOT onboarded.
   return override === '1' ? false : true;
+}
+
+export function guidedOnboardingRequested(): boolean {
+  return devSwitches.firstRun === 'guided';
 }

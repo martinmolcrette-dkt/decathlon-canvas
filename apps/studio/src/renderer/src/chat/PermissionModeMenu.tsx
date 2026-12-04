@@ -11,11 +11,17 @@ export function PermissionModeMenu({
   rows,
   isDisabled,
   buttonStyle,
+  testId = 'chat-permission-mode',
+  menuLabel,
+  heading,
 }: {
   label: string;
   rows: ComposerPermissionRow[];
   isDisabled: boolean;
   buttonStyle?: ButtonProps['style'];
+  testId?: string;
+  menuLabel?: string;
+  heading?: string;
 }): React.JSX.Element {
   const buttonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -36,7 +42,7 @@ export function PermissionModeMenu({
         style={buttonStyle}
         aria-haspopup={isDisabled ? undefined : 'menu'}
         aria-expanded={isDisabled ? undefined : menu.isOpen}
-        data-testid="chat-permission-mode"
+        data-testid={testId}
         onClick={() => {
           if (menu.isOpen) {
             menu.hide();
@@ -52,16 +58,17 @@ export function PermissionModeMenu({
         : menu.render(
             <div
               {...menu.list}
-              aria-label={t('chat.composer.mode.menu.label')}
+              aria-label={menuLabel ?? t('chat.composer.mode.menu.label')}
               style={MENU_PANEL}
             >
-              <MenuHeading label={t('chat.composer.mode.menu.heading')} />
+              <MenuHeading label={heading ?? t('chat.composer.mode.menu.heading')} />
               {rows.map((row) => (
                 <MenuRow
                   key={row.value}
                   label={row.label}
+                  description={row.description}
                   isSelected={row.isSelected}
-                  testId="chat-permission-mode-row"
+                  testId={`${testId}-row`}
                   value={row.value}
                   onClick={() => {
                     row.onClick();

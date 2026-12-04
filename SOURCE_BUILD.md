@@ -33,7 +33,7 @@ The install includes both Mac architectures for packaging. The build needs no ke
 
 Installing Electron and rebuilding native dependencies can take several minutes. Add `--verbose` to see their progress or to troubleshoot.
 
-On first launch, choose whether to share usage data. Either choice continues to setup, where you connect Claude Code or Codex and create a Project. You can change the choice later in Settings.
+On first launch, Projects opens directly. Create or open a Project, then choose your agent in Settings or from the model menu in Project Chat.
 
 ## Package an app
 
@@ -66,4 +66,4 @@ Official builds use a separate cloud build configuration, which adds sign-in, cl
 
 ## Usage data
 
-Source builds ask before sending any usage data. Choose **Yes, share usage data** to share usage events and basic device information, or **Don’t share** to continue without sharing. Change your answer at any time in **Settings → Global → Privacy → Share usage data**. Source events are marked `build_kind: source` in the same analytics project as official events, and never include session recordings, diagnostic logs, error reports, code, file paths, or chat messages. To leave telemetry out entirely, build with `STUDIO_TELEMETRY=0 bun run build`. That build has no telemetry question, ingestion key, analytics code or replay SDK, and sends nothing even if a key is supplied at runtime.
+Usage data sharing starts off in source builds. To share usage events and basic device information, turn on **Settings → Global → Privacy → Share usage data**. Source events are marked `build_kind: source` in the same analytics project as official events, and never include session recordings, diagnostic logs, error reports, code, file paths, or chat messages. To leave telemetry out entirely, build with `STUDIO_TELEMETRY=0 bun run build`. That build has no telemetry question, ingestion key, analytics code or replay SDK, and sends nothing even if a key is supplied at runtime.

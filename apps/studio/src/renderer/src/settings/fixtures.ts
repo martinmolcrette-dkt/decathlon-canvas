@@ -1,5 +1,5 @@
 import type { ClaudeSetupStatus, CodexSetupStatus, HarnessId, ModelChoice } from '@studio/events';
-import { readinessByHarness, type Readiness } from './readiness.js';
+import { readinessByHarness } from './readiness.js';
 
 export type ReadinessFixtureId = 'ready' | 'not-signed-in' | 'not-installed' | 'unsupported' | 'checking';
 
@@ -7,7 +7,7 @@ export const READINESS_FIXTURE_IDS = ['ready', 'not-signed-in', 'not-installed',
 
 export interface ReadinessFixture {
   agent: HarnessId;
-  readiness: Record<HarnessId, Readiness>;
+  readiness: ReturnType<typeof readinessByHarness>;
   claude: ClaudeSetupStatus;
   codex: CodexSetupStatus;
 }
@@ -32,6 +32,7 @@ export const MODEL_CATALOGS: Record<HarnessId, readonly ModelChoice[]> = {
     { value: 'sonnet', resolvedModel: 'claude-sonnet-4-5', displayName: 'Claude Sonnet 4.5', supportedEffortLevels: ['low', 'medium', 'high'] },
     { value: 'claude-haiku-4-5', displayName: 'Claude Haiku 4.5' },
   ],
+  copilot: [],
   codex: [
     { value: 'gpt-5.6', displayName: 'gpt-5.6', supportedEffortLevels: ['low', 'medium', 'high', 'xhigh', 'max', 'ultra'] },
     { value: 'gpt-5.5', displayName: 'gpt-5.5', supportedEffortLevels: ['low', 'medium', 'high', 'xhigh'] },

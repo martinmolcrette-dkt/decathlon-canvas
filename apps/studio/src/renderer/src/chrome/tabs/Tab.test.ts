@@ -5,7 +5,7 @@ import { isTabWorking, trailingSlot } from './Tab.js';
 const base = { isDead: false, isWorking: false, isActive: false, isHovered: false, isEditing: false, hasChord: false };
 
 describe('a tab\'s trailing slot (ONL-2593)', () => {
-  it('shows the spinner while the Onlook Agent works', () => {
+  it('shows the spinner while the Decathlon Canvas Agent works', () => {
     expect(trailingSlot({ ...base, isWorking: true })).toBe('working');
     expect(trailingSlot({ ...base, isWorking: true, isActive: true })).toBe('working');
   });

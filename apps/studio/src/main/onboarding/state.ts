@@ -5,7 +5,7 @@ import { HARNESS_IDS, ONBOARDING_RESUME_STEPS, isHarnessId, isRecord, type Harne
 import { canWriteStateFile, eraseStateFile, readStateFile, writeStateFile } from '../state/file.js';
 import { clearSettingsHarness, setSettingsHarness } from '../settings/state.js';
 import { stateRoot } from '../state/root.js';
-import { forced } from './forced.js';
+import { forced, guidedOnboardingRequested } from './forced.js';
 import { devSwitches } from '../env/dev-switches.js';
 
 function statePath(): string {
@@ -37,7 +37,7 @@ let recoveringCrash: boolean | undefined;
 export function prepareOnboardingRecovery(crashed: boolean | undefined): void {
   cache = undefined;
   recoveringCrash = crashed;
-  if (crashed === false && forced() === undefined) load();
+  if (crashed === false && guidedOnboardingRequested()) load();
 }
 
 function load(): PersistedState {
@@ -46,12 +46,12 @@ function load(): PersistedState {
     const file = readStateFile(statePath(), 1);
     const parsed = file.kind === 'data' ? file.data : undefined;
     cache = typeof parsed === 'object' && parsed !== null ? (parsed as PersistedState) : {};
-    if (recoveringCrash === false && cache.completedAt === undefined) {
+    if (guidedOnboardingRequested() && recoveringCrash === false && cache.completedAt === undefined) {
       if (file.kind === 'data') eraseStateFile(statePath(), 1);
       cache = {};
     }
   } catch {
-    // Absent or unreadable both mean no record; the flow shows again.
+    // Absent or unreadable both mean no saved choice.
     cache = {};
   }
   return cache;
@@ -66,16 +66,18 @@ export function readOnboardingState(): OnboardingState {
     return { hasOnboarded: override, ...(pinned ? { harness: pinned } : {}) };
   }
   const state = load();
-  const harness = pinned ?? state.harness;
+  const guided = guidedOnboardingRequested();
+  const hasOnboarded = !guided || state.completedAt !== undefined;
+  const harness = pinned ?? savedHarness(state, guided);
   return {
-    hasOnboarded: state.completedAt !== undefined,
-    ...(state.completedAt === undefined && state.resumeAt !== undefined && ONBOARDING_RESUME_STEPS.includes(state.resumeAt) ? { resumeAt: state.resumeAt } : {}),
+    hasOnboarded,
+    ...(!hasOnboarded && state.resumeAt !== undefined && ONBOARDING_RESUME_STEPS.includes(state.resumeAt) ? { resumeAt: state.resumeAt } : {}),
     ...(harness ? { harness } : {}),
   };
 }
 
 export function saveOnboardingProgress(progress: OnboardingProgress): void {
-  if (forced() !== undefined || sealed || load().completedAt !== undefined) return;
+  if (!guidedOnboardingRequested() || sealed || load().completedAt !== undefined) return;
   if (!isRecord(progress) || !ONBOARDING_RESUME_STEPS.includes(progress.resumeAt)) return;
   if (progress.harness !== undefined && !isHarnessId(progress.harness)) return;
   const next: PersistedState = { ...load(), resumeAt: progress.resumeAt, ...(progress.harness === undefined ? {} : { harness: progress.harness }) };
@@ -85,7 +87,11 @@ export function saveOnboardingProgress(progress: OnboardingProgress): void {
 export function chosenHarness(): HarnessId | undefined {
   const pinned = pinnedHarness();
   if (pinned !== undefined) return pinned;
-  return forced() !== undefined ? undefined : load().harness;
+  return forced() !== undefined ? undefined : savedHarness(load(), guidedOnboardingRequested());
+}
+
+function savedHarness(state: PersistedState, guided: boolean): HarnessId | undefined {
+  return (guided || state.completedAt !== undefined) && isHarnessId(state.harness) ? state.harness : undefined;
 }
 
 // A forced run writes nothing, or an e2e run would change what the next `bun dev` shows.

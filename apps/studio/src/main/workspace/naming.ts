@@ -108,6 +108,8 @@ export function isLocalPathRemote(url: string): boolean {
   return true;
 }
 
+export const DEFAULT_BRANCH_HANDLE = 'dkt-canvas';
+
 export function resolveHandle(options: {
   remoteUrl?: string | undefined;
   userName?: string | undefined;
@@ -121,7 +123,7 @@ export function resolveHandle(options: {
     if (fromConfig) return fromConfig;
   }
   // A handle is always found: failing to name a project is not a reason to fail to isolate a repo.
-  return 'onlook';
+  return DEFAULT_BRANCH_HANDLE;
 }
 
 // Carries the org and repo name; telemetry sees it only hashed through `workspaceTelemetryId()`.

@@ -87,7 +87,7 @@ it('Windows main exceptions keep a scrubbed JavaScript stack in error tracking',
     const target = new EventEmitter();
     installProcessHooks(target as unknown as Parameters<typeof installProcessHooks>[0]);
     const error = new TypeError('failed at C:\\private\\project\\file.ts');
-    error.stack = 'TypeError: failed\n    at boot (C:\\private\\Onlook\\resources\\app.asar\\out\\main\\index.js:12:8)';
+    error.stack = 'TypeError: failed\n    at boot (C:\\private\\Decathlon Canvas\\resources\\app.asar\\out\\main\\index.js:12:8)';
     target.emit('uncaughtException', error, 'uncaughtException');
     await flush();
     const exception = postedEvents.find(({ event }) => event === '$exception')?.properties;
@@ -345,7 +345,7 @@ it('classifies a named starter exit as a dev server and ignores a killed starter
   expect(events.filter(({ event }) => event === '$exception')).toEqual([]);
 });
 
-it('intentional child termination and a user app crash are not Onlook exceptions', () => {
+it('intentional child termination and a user app crash are not Decathlon Canvas exceptions', () => {
   recordProcessExit({ process_class: 'tab', reason: 'killed', exit_code: 0 });
   recordProcessExit({ process_class: 'frame', reason: 'crashed', exit_code: 1 });
   recordProcessExit({ process_class: 'dev_server', reason: 'crashed', exit_code: 1 });

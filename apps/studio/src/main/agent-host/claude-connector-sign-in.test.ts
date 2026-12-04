@@ -50,7 +50,7 @@ describe('Claude connector external management', () => {
     expect(calls).toEqual(['open', 'reload', 'refresh', 'reload', 'refresh']);
   });
 
-  it('re-reads account connectors only once the person comes back to Onlook', async () => {
+  it('re-reads account connectors only once the person comes back to Decathlon Canvas', async () => {
     const calls: string[] = [];
     const returned = Promise.withResolvers<void>();
     let browsers = 0;

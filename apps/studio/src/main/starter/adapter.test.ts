@@ -48,8 +48,14 @@ describe('chooseAdapter', () => {
   const env = async () => ({ PATH: '/opt/a:/opt/b' });
   const version = async (command: string) => (command === 'bun' ? '1.3.14' : undefined);
 
-  test('static ships: with every manager on PATH and no override, the choice is static and no manager', async () => {
+  test('react ships when a manager is on PATH, with no override', async () => {
     const choice = await chooseAdapter({ env, isExecutable: onPath(['/opt/b/npm', '/opt/a/bun']), version, override: undefined });
+    expect(choice.adapter.id).toBe('react');
+    expect(choice.manager).toEqual({ name: 'bun', version: '1.3.14' });
+  });
+
+  test('static ships when no manager is on PATH, with no override', async () => {
+    const choice = await chooseAdapter({ env, isExecutable: onPath([]), version, override: undefined });
     expect(choice.adapter.id).toBe('static');
     expect(choice.manager).toBeUndefined();
   });

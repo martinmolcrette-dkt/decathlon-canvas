@@ -188,6 +188,7 @@ export interface ChatStrings {
   connectionMissingBody: string;
   connectionErrorTitle: string;
   connectionDetailsLabel: string;
+  connectionCopilot?: { title: string; body: string; action: string };
   connectionCodexMissingTitle: string;
   connectionCodexMissingBody: string;
   connectionCodexMissingAction: string;

@@ -6,7 +6,7 @@ import { Text } from '@astryxdesign/core/Text';
 import type { AgentConnection } from '@studio/events';
 import type { ChatStrings } from './strings.js';
 
-export type ConnectionRemedy = 'setUpCodex' | 'signInCodex';
+export type ConnectionRemedy = 'setUpCodex' | 'signInCodex' | 'setUpCopilot';
 
 export interface NoConnectionProps {
   connection: AgentConnection;
@@ -74,6 +74,10 @@ interface ConnectionCopy {
 }
 
 function copyFor(connection: AgentConnection, strings: ChatStrings): ConnectionCopy {
+  if (connection.harness === 'copilot' && strings.connectionCopilot !== undefined) {
+    const { title, body, action } = strings.connectionCopilot;
+    return { title, body, remedy: 'setUpCopilot', remedyLabel: action };
+  }
   if (connection.harness === 'codex') {
     switch (connection.status) {
       case 'cli_missing':

@@ -29,7 +29,7 @@ it('copies the latest reply from a relocated task footer after a text-only updat
   const container = document.createElement('div');
   document.body.append(container);
   const root = createRoot(container);
-  const strings = chatStrings('Onlook Agent', 'codex', false);
+  const strings = chatStrings('Decathlon Canvas Agent', 'codex', false);
   const render = (state: SessionState) => act(async () => root.render(
     <ChatPanel state={state} connection={{ status: 'ok' }} strings={strings} composerValue="" onComposerChange={() => {}} onSend={() => {}} onInterrupt={() => {}} onRespond={() => {}} onCopy={text => { copies.push(text); }} chevronIcon={() => <span />} />,
   ));

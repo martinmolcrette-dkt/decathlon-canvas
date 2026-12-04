@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test, type ElectronApplication, type Page } from '@playwright/test';
-import type { HarnessId } from '@studio/events';
+import type { GuidedHarness } from '@studio/onboarding-ui/state';
 import {
   claudeShimLogins,
   cleanupTempFixtures,
@@ -16,20 +16,20 @@ import { addCodebaseFromFolder, claudeShimFor, closeStudio, editorPage, FIRST_RU
 
 const target = (process.env['STUDIO_TARGET'] ?? 'build') as Target;
 
-const tile = (page: Page, harness: HarnessId) =>
+const tile = (page: Page, harness: GuidedHarness) =>
   page.getByTestId(harness === 'claude' ? TESTID.onboardingTileClaude : TESTID.onboardingTileCodex);
 // A row opens setup only from its end button, the last one in the row.
-const open = (page: Page, harness: HarnessId) => tile(page, harness).getByRole('button').last().click();
-const dialog = (page: Page, harness: HarnessId) =>
+const open = (page: Page, harness: GuidedHarness) => tile(page, harness).getByRole('button').last().click();
+const dialog = (page: Page, harness: GuidedHarness) =>
   page.getByTestId(harness === 'claude' ? TESTID.onboardingDialogClaude : TESTID.onboardingDialogCodex);
 const action = (page: Page, name: string) => page.getByTestId(`${TESTID.setupActionPrefix}${name}`);
 const paste = (page: Page) => page.getByTestId(`${TESTID.signInActionPrefix}paste`);
 
-async function expectSettled(page: Page, harness: HarnessId, state: string): Promise<void> {
+async function expectSettled(page: Page, harness: GuidedHarness, state: string): Promise<void> {
   await expect(settledDialog(page, harness, state)).toBeVisible({ timeout: 15_000 });
 }
 
-async function done(page: Page, harness: HarnessId): Promise<void> {
+async function done(page: Page, harness: GuidedHarness): Promise<void> {
   await action(page, 'done').click();
   await expect(dialog(page, harness)).toBeHidden();
 }
@@ -40,6 +40,24 @@ async function firstWindow(app: ElectronApplication): Promise<Page> {
   await expect(window.getByTestId(TESTID.onboardingAgents)).toBeVisible();
   return window;
 }
+
+test('a fresh launch opens Projects without an onboarding screen', async () => {
+  expect(isTargetPresent(target), missingHint(target)).toBe(true);
+  const app = await launchStudio(target, {
+    STUDIO_FIRST_RUN: '',
+    STUDIO_AGENT_PROBE: 'ok',
+    STUDIO_WORKSPACE_ROOT: makeWorkspaceRoot(),
+  }, { telemetryConsent: 'unanswered' });
+  try {
+    const window = await editorPage(app);
+    await expect(window.getByTestId(TESTID.projectsView)).toBeVisible();
+    await expect(window.getByTestId(TESTID.onboardingAgents)).toHaveCount(0);
+    await expect(window.getByTestId(TESTID.telemetryConsent)).toHaveCount(0);
+  } finally {
+    await closeStudio(app);
+    cleanupTempFixtures();
+  }
+});
 
 test('a stored credential connects only once a turn answers; a broken binary lands on fallback; Check again and Sign in re-detect — one launch, the state file flipped between taps', async () => {
   expect(isTargetPresent(target), missingHint(target)).toBe(true);
@@ -189,12 +207,12 @@ test('the paste path: a rejected code keeps the dialog on paste-code, the next o
     app = undefined;
     expect(readClaudeShimState(shim.statePath).state).toBe('signed-out');
 
-    // STUDIO_FIRST_RUN empty, not '1': a forced first run skips the onboarding.json write read back below.
+    // The guided run writes the onboarding record this test reads back.
     app = await launchStudio(target, {
       ...roots,
       ...shim.env,
       STUDIO_CODEX_SETUP: 'ready',
-      STUDIO_FIRST_RUN: '',
+      STUDIO_FIRST_RUN: 'guided',
       STUDIO_AGENT_PROBE: 'ok',
     });
     window = await firstWindow(app);

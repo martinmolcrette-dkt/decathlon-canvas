@@ -42,7 +42,7 @@ describe('what an update failure is owned by', () => {
     for (const message of [
       '403 Forbidden\n"method: GET url: https://updates.example/latest-mac.yml"',
       'HttpError: 403 Forbidden',
-      'Code signature at URL file:///Applications/Onlook.app did not pass validation: code failed',
+      'Code signature at URL file:///Applications/Decathlon Canvas.app did not pass validation: code failed',
       'No space left on device',
     ]) expect(updateFailureOwner(new Error(message))).toBe('environment');
     expect(updateFailureOwner(Object.assign(new Error('blocked'), { statusCode: 403 }))).toBe('environment');
@@ -98,10 +98,10 @@ it.each([
   'Error Code=-600050',
   'OSStatus error -600050',
   'Cannot replace /Applications/OSStatus-Fehler -60005.app',
-  'Cannot replace /Applications/Onlook (OSStatus-Fehler -60005).app',
-  'Cannot replace /Applications/Onlook (OSStatus エラー -60005)/Contents',
-  'Cannot replace /Applications/Onlook (OSStatus-Fehler -60005.).app',
-  'Cannot replace /Applications/Onlook (OSStatus エラー -60005。)/Contents',
+  'Cannot replace /Applications/Decathlon Canvas (OSStatus-Fehler -60005).app',
+  'Cannot replace /Applications/Decathlon Canvas (OSStatus エラー -60005)/Contents',
+  'Cannot replace /Applications/Decathlon Canvas (OSStatus-Fehler -60005.).app',
+  'Cannot replace /Applications/Decathlon Canvas (OSStatus エラー -60005。)/Contents',
   'Cannot replace OSStatus エラー -60005.zip',
   'Cannot download https://updates.example/OSStatus/错误/-60005',
   'Cannot download https://updates.example/OSStatus-Fehler/-60005',

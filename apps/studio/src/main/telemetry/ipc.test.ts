@@ -1152,7 +1152,7 @@ describe('receiveRendererException', () => {
 
   it('Windows renderer exceptions retain scrubbed stack frames and their process type', () => {
     enableExceptionTelemetry();
-    receiveRendererException({ type: 'TypeError', value: 'failed at C:\\private\\project\\file.ts', surface: 'tab', mechanism: 'window-error', frames: [{ platform: 'web:javascript', filename: 'C:\\private\\Onlook\\resources\\app.asar\\out\\renderer\\index.js', function: 'render', lineno: 19, colno: 4, in_app: true }] });
+    receiveRendererException({ type: 'TypeError', value: 'failed at C:\\private\\project\\file.ts', surface: 'tab', mechanism: 'window-error', frames: [{ platform: 'web:javascript', filename: 'C:\\private\\Decathlon Canvas\\resources\\app.asar\\out\\renderer\\index.js', function: 'render', lineno: 19, colno: 4, in_app: true }] });
     const event = peekQueueForTesting().find((entry) => entry.event === '$exception');
     expect(event?.properties).toMatchObject({ process_type: 'renderer', $exception_type: 'TypeError', $exception_list: [{ stacktrace: { frames: [{ filename: 'app://studio/out/renderer/index.js', lineno: 19, colno: 4 }] } }] });
     expect(JSON.stringify(event)).not.toContain('private');

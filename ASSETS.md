@@ -13,7 +13,7 @@ Third-party software notices are in [NOTICE](NOTICE).
 | Asset | Where it lives | Rights holder | Covered by the open-source license? | If you fork |
 |---|---|---|---|---|
 | Central Icons | `@central-icons-react/round-outlined-radius-1-stroke-1.5` and the glyphs in `apps/studio/src/renderer/src/icons/` and `apps/studio/src/renderer/src/tour/centralIcons.ts` | Iconists (David & Storm GbR) | No | Get your own [Iconists license](https://iconists.co/license) or swap in an openly licensed set |
-| Onlook name, logo, and wordmark | `apps/studio/src/renderer/src/icons/OnlookMark.tsx`, `OnlookWordmark.tsx`, `apps/studio/resources/brand/`, `apps/studio/build/icon.png`, `assets/` | Onlook | No | Remove them and use your own name and brand |
+| Onlook name, logo, and wordmark | `apps/studio/src/renderer/src/icons/OnlookWordmark.tsx`, `apps/studio/resources/brand/`, `apps/studio/build/icon.png`, `assets/` | Onlook | No | Remove them and use your own name and brand |
 | DMG background art | macOS release packaging | Onlook | No | Replace with your own art |
 | Sounds | App sound effects | Onlook | No | Replace with your own sounds |
 | Idea card images | `apps/studio/src/renderer/src/canvas/ideas/` | Onlook | No | Replace with your own images |

@@ -60,6 +60,7 @@ export interface AgentSnapshotRequest {
 }
 
 export interface AgentProbeRequest {
+  copilot?: boolean;
   fresh?: boolean;
 }
 

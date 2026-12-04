@@ -1,5 +1,25 @@
 {
   "agent.card.comingSoon": "Coming soon",
   "agent.name.claude": "Claude",
-  "agent.name.codex": "ChatGPT"
+  "agent.name.codex": "ChatGPT",
+  "agent.name.copilot": "GitHub Copilot",
+  "agent.copilot.setup": "Set up GitHub Copilot",
+  "agent.copilot.instructions": "Install or update GitHub Copilot CLI, then run copilot login in your terminal.",
+  "agent.copilot.installGuide": "Open installation guide",
+  "agent.copilot.check": "Check connection",
+  "agent.copilot.error": "Could not connect to GitHub Copilot.",
+  "agent.copilot.sessionEnded": "This Copilot session is no longer available. A new session starts here.",
+  "agent.copilot.autoModel": "Auto",
+  "agent.copilot.autoOnly": "Auto is the only mode available for this Copilot connection.",
+  "agent.copilot.mode.ask": "Ask",
+  "agent.copilot.mode.askDescription": "Answer questions and inspect the project.",
+  "agent.copilot.mode.interactive": "Agent",
+  "agent.copilot.mode.interactiveDescription": "Work with Copilot one request at a time.",
+  "agent.copilot.mode.plan": "Plan",
+  "agent.copilot.mode.planDescription": "Prepare a plan before making changes.",
+  "agent.copilot.mode.autopilot": "Autopilot",
+  "agent.copilot.mode.autopilotDescription": "Continue working toward the goal and ask for approvals when needed.",
+  "agent.copilot.mode.refused": "Copilot could not change modes.",
+  "agent.copilot.mode.menu": "GitHub Copilot modes",
+  "agent.copilot.mode.heading": "Mode"
 }

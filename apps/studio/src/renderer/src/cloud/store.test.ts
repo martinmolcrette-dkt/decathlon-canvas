@@ -20,7 +20,7 @@ function fixture() {
   return { store, snapshot, order, publishes, unsubscribed: () => unsubscribed };
 }
 
-describe('shared Onlook state', () => {
+describe('shared Decathlon Canvas state', () => {
   it('invalidates confirmations when main reports a replacement account without a visible signed-out snapshot', () => {
     const { store, publishes } = fixture();
     const unsubscribe = store.subscribe(() => {});

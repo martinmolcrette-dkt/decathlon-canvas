@@ -28,7 +28,7 @@ describe('Projects folder recovery', () => {
     process.env['STUDIO_STATE_ROOT'] = makeStateRoot({ name: 'chosen-projects-folder' });
     delete process.env['STUDIO_WORKSPACE_ROOT'];
     resetProjectsFolderForTesting();
-    const folder = makeWorkspaceRoot({ name: 'Onlook Projects with spaces' });
+    const folder = makeWorkspaceRoot({ name: 'Decathlon Canvas Projects with spaces' });
     chooseProjectsFolder(folder);
     expect(workspaceRoot()).toBe(folder);
     expect(JSON.parse(readFileSync(join(process.env['STUDIO_STATE_ROOT'], 'projects-folder.json'), 'utf8')).data).toEqual({ folder });

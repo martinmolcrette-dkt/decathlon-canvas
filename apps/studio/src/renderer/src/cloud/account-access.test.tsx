@@ -161,7 +161,7 @@ describe('pure account access surfaces', () => {
     }
     // `failed` is what the hook's catch branch settles with; a known method still names it.
     expect(renderToStaticMarkup(<GettingStarted error="failed" errorMethod="google" onSignIn={noop} onCancel={noop} />)).toContain(t('account.signInGoogleFailed'));
-    // Sign-out, deletion, and the account menu's plain "Sign in to Onlook" name no method.
+    // Sign-out, deletion, and the account menu's plain "Sign in to Decathlon Canvas" name no method.
     expect(renderToStaticMarkup(<GettingStarted error="failed" onSignIn={noop} onCancel={noop} />)).toContain(t('account.actionFailed'));
     const waiting = renderToStaticMarkup(<GettingStarted busy="github" onSignIn={noop} onCancel={noop} />);
     expect(waiting).toContain('Your browser may ask how you want to sign in.');
@@ -171,12 +171,12 @@ describe('pure account access surfaces', () => {
     const html = renderToStaticMarkup(<GettingStarted error="team_only" onSignIn={noop} onCancel={noop} />);
     expect(html).toContain('role="alert"');
     expect(html).toContain(t('account.signInDenied'));
-    expect(html).toContain('Sign-in is currently limited to the Onlook team.');
+    expect(html).toContain('Sign-in is currently limited to the Decathlon Canvas team.');
     expect(html).not.toContain(t('account.actionDenied'));
     const denied = accountAccessGallery().categories.flatMap((category) => category.stories)
       .find((story) => story.id === 'account-access-start-team-only')!;
     expect(denied.title).toBe(t('account.signInDenied'));
-    expect(renderToStaticMarkup(denied.render())).toContain('Sign-in is currently limited to the Onlook team.');
+    expect(renderToStaticMarkup(denied.render())).toContain('Sign-in is currently limited to the Decathlon Canvas team.');
     const cancelled = renderToStaticMarkup(<GettingStarted error="denied" onSignIn={noop} onCancel={noop} />);
     expect(cancelled).toContain(t('account.actionDenied'));
     expect(cancelled).not.toContain(t('account.signInDenied'));

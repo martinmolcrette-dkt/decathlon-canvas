@@ -41,6 +41,10 @@ export async function openMachineHelp(help: MachineHelpId, deps: MachineHelpDeps
     if (!isMac(deps.platform)) return false;
     return await deps.openPath(ACTIVITY_MONITOR) === '';
   }
+  if (help === 'copilot') {
+    await deps.openExternal('https://docs.github.com/en/copilot/how-tos/copilot-cli/install-copilot-cli');
+    return true;
+  }
   const place = help === 'claude' ? AGENT_PLACES.claude : help === 'chatgpt' ? AGENT_PLACES.chatgpt : undefined;
   if (place === undefined) return false;
   // An app installed for this account alone lives in the home folder's own Applications.

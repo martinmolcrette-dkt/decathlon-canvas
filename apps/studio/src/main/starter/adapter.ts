@@ -78,13 +78,13 @@ export function managerOnPath(
   return MANAGER_PREFERENCE.find((name) => dirs.some((dir) => isExecutable(join(dir, name))));
 }
 
-// `static` ships regardless of PATH; `react` is reached only through the override.
+// `react` carries Vitamin Play and needs a package manager; without one, `static` still ships.
 export async function chooseAdapter(deps: ChooseAdapterDeps = {}): Promise<AdapterChoice> {
   const override = deps.override ?? overrideFromEnv();
-  if (override !== 'react') return { adapter: STATIC_ADAPTER };
+  if (override === 'static') return { adapter: STATIC_ADAPTER };
   const env = await (deps.env ?? userEnv)();
   const name = managerOnPath(env, deps.isExecutable);
-  if (name === undefined) return { adapter: REACT_ADAPTER };
+  if (name === undefined) return { adapter: override === 'react' ? REACT_ADAPTER : STATIC_ADAPTER };
   const version = await (deps.version ?? versionOf)(name, env);
   return { adapter: REACT_ADAPTER, manager: version === undefined ? { name } : { name, version } };
 }

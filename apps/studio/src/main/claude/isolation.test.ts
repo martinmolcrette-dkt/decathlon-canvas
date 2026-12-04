@@ -54,7 +54,7 @@ test('signed-out agent host registration, passive reads and quit leave a clean h
   expect(readdirSync(home)).toEqual([]);
 });
 
-test('Claude session metadata and child processes share the Onlook configuration directory', async () => {
+test('Claude session metadata and child processes share the Decathlon Canvas configuration directory', async () => {
   pinClaudeConfigDirForHost();
   const project = join(root, 'project');
   mkdirSync(project);
@@ -90,7 +90,7 @@ test('signed-out agent host registration, passive reads and quit leave an existi
   expect(readdirSync(home).sort()).toEqual(['.claude', '.claude.json']);
 });
 
-test('the bundled Claude CLI writes only Onlook state and leaves the home directory empty', () => {
+test('the bundled Claude CLI writes only Decathlon Canvas state and leaves the home directory empty', () => {
   const personal = join(home, '.claude');
   const bin = claudeBinaryPath();
   expect(bin).toBeDefined();

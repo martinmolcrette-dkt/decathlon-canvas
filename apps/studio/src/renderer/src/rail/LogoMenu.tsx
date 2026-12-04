@@ -7,7 +7,7 @@ import { RAIL_CONTROL } from './Rail.js';
 
 import { MenuRow } from '../menu/composerMenuRow.js';
 import { t } from '@studio/i18n';
-import { OnlookMark } from '../icons/OnlookMark.js';
+import { DecathlonOrbitMark } from '../icons/DecathlonOrbitMark.js';
 import { Submenu } from '../menu/Submenu.js';
 import { MENU_DIVIDER } from '../menu/surface.js';
 import { ignoreRefusal } from '../refusal.js';
@@ -114,7 +114,7 @@ export function LogoMenu(): React.JSX.Element {
           variant="ghost"
           size="lg"
           label={t('rail.mark')}
-          icon={<OnlookMark />}
+          icon={<DecathlonOrbitMark />}
           style={menu.isOpen ? OPEN : MARK}
           aria-haspopup="menu"
           aria-expanded={menu.isOpen}

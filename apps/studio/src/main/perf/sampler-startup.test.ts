@@ -133,7 +133,7 @@ it('uses a 15-second boot ps timeout and 5-second periodic timeouts with the def
   });
 });
 
-it('starts no child process at boot or on its timer where Onlook reads no process list', async () => {
+it('starts no child process at boot or on its timer where Decathlon Canvas reads no process list', async () => {
   const tab = { id: 1, isDestroyed: (): boolean => false, getType: (): string => 'window', getOSProcessId: (): number => 900001 };
   const frame = { id: 2, isDestroyed: (): boolean => false, getType: (): string => 'webview', getOSProcessId: (): number => 900002, hostWebContents: tab };
   await withSampling({

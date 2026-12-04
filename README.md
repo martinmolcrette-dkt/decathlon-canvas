@@ -88,6 +88,8 @@ open-source alternative to Figma, V0, Replit Agent, Base 44, Webflow, etc.
 
 Because Onlook runs your project with its own tooling, it works with all web frameworks or languages your dev server already supports.
 
+To use GitHub Copilot, install GitHub Copilot CLI and run `copilot login` in your terminal. Select **GitHub Copilot** as the default agent in Settings or switch to it from the model menu in Project Chat.
+
 ## An example workflow
 
 1. Start a new empty project by clicking the "New Draft" button in the upper left corner of the projects page.

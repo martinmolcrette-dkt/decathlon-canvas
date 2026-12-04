@@ -117,7 +117,7 @@ describe('who the server answers', () => {
     expect((await mcpClient({ port: server.port, token: server.token }).post({ headers: { 'content-length': undefined, 'transfer-encoding': 'chunked' }, raw })).status).toBe(413);
   });
 
-  it('a session this run never issued is still served, so a client keeps working after Onlook restarts', async () => {
+  it('a session this run never issued is still served, so a client keeps working after Decathlon Canvas restarts', async () => {
     const { server } = await start();
     const reply = await mcpClient({ port: server.port, token: server.token }).post({
       headers: { 'mcp-session-id': 'issued-before-a-restart' },
@@ -141,7 +141,7 @@ describe('the connection file', () => {
     expect(JSON.parse(readFileSync(first.file, 'utf8'))).toMatchObject({ token: first.server.token, port: second.server.port });
   });
 
-  it('a file whose token is not one Onlook made gets a new token', async () => {
+  it('a file whose token is not one Decathlon Canvas made gets a new token', async () => {
     const root = mkdtempSync(join(tmpdir(), 'mcp-server-'));
     roots.push(root);
     const file = join(root, 'mcp.json');

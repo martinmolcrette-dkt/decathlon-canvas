@@ -65,13 +65,14 @@ export function Root(): React.JSX.Element {
   useTabNotices();
   useShortcut('ui.nav-back', () => studio().navBack());
   useShortcut('ui.nav-forward', () => studio().navForward());
-  const consent = useSettingsStore((state) => state.telemetryConsent);
-  const needsConsent = import.meta.env.RENDERER_VITE_ONLOOK_CLOUD === 'false'
-    && import.meta.env.RENDERER_VITE_TELEMETRY !== 'false'
-    && (consent === undefined || consent === 'unknown');
   const [screen, setScreen] = useState<Screen>(
     BIRTH_PURPOSE === 'parked' ? { kind: 'parked' } : { kind: 'pending' },
   );
+  const consent = useSettingsStore((state) => state.telemetryConsent);
+  const needsConsent = screen.kind === 'onboarding'
+    && import.meta.env.RENDERER_VITE_ONLOOK_CLOUD === 'false'
+    && import.meta.env.RENDERER_VITE_TELEMETRY !== 'false'
+    && (consent === undefined || consent === 'unknown');
   useSurface('screen', screenSurface(screen.kind));
   /** `failed` sends a scaffold home; `stale` leaves the screen to the newer run (ONL-2593). */
   const prepareAssigned = useCallback(async (workspacePath: string, background = false): Promise<Screen | 'failed' | 'stale'> => {
@@ -172,7 +173,7 @@ export function Root(): React.JSX.Element {
       .catch(() => ({ identity: null }));
     const onboarding = studio()
       .onboardingState()
-      .catch(() => ({ hasOnboarded: false }));
+      .catch(() => ({ hasOnboarded: true }));
     const location = studio()
       .locationState()
       .catch((): LaunchLocation => ({ kind: 'projects' }));
@@ -347,7 +348,7 @@ export function Root(): React.JSX.Element {
 
   const content = (
     <>
-      {screen.kind === 'onboarding' || needsConsent ? <BlendedWindowBar /> : null}
+      {screen.kind === 'onboarding' ? <BlendedWindowBar /> : null}
       {currentScreen()}
       <ReadyToPresent screen={screen.kind} />
       {/* The create outlives the screen it was pushed from. */}

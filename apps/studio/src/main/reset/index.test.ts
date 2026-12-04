@@ -110,7 +110,8 @@ describe("a reset's state clear (ONL-2443)", () => {
     }).toThrow();
 
     resetOnboardingCache();
-    expect(readOnboardingState().hasOnboarded).toBe(false);
+    expect(existsSync(join(root, 'onboarding.json'))).toBe(false);
+    expect(readOnboardingState().hasOnboarded).toBe(true);
   });
 });
 
@@ -132,7 +133,7 @@ describe('a Reset preserves artifacts and unrelated state (ONL-2568)', () => {
     resetOnboardingCache();
     resetSettingsCache();
 
-    expect(readOnboardingState().hasOnboarded).toBe(false);
+    expect(readOnboardingState().hasOnboarded).toBe(true);
     expect(existsSync(join(root, 'onboarding.json'))).toBe(false);
     expect(discoverCtaResolved()).toBe(false);
     expect(settingsHarness()).toBe('claude');

@@ -38,6 +38,7 @@ export interface ComposerInput
   attachments?: PromptAttachment[];
   skill?: Pick<SkillComposerHandle, 'selected' | 'standing' | 'removeSkill' | 'onKeyDown' | 'composerRootRef'>;
   permission?: { control: ComposerPermissionControl; isInModelMenu?: boolean };
+  copilotModeControl?: ReactNode;
   usage?: Parameters<typeof usageMeter>[0];
 }
 
@@ -74,10 +75,11 @@ function setupProps({ narration, welcomeSlot, stepGlyphs, failedLine, ...asWritt
   };
 }
 
-function composerProps({ attachments, skill, permission, usage, ...asWritten }: ComposerInput): Pick<Props, 'composerValue' | 'onComposerChange' | 'onSend'> & Partial<Props> {
+function composerProps({ attachments, skill, permission, copilotModeControl, usage, ...asWritten }: ComposerInput): Pick<Props, 'composerValue' | 'onComposerChange' | 'onSend'> & Partial<Props> {
+  const modeControl = copilotModeControl ?? (permission && permissionModeSlot(permission.control, permission.isInModelMenu === true));
   return {
     ...asWritten,
-    ...(permission === undefined ? {} : { permissionMode: permissionModeSlot(permission.control, permission.isInModelMenu === true) }),
+    ...(copilotModeControl === undefined && permission === undefined ? {} : { permissionMode: modeControl }),
     ...(usage === undefined ? {} : { usage: usageMeter(usage) }),
     // Off the payload itself, not a second list of what makes it up: a chip kind the two disagreed on would be an edit the walk never sees.
     ...(attachments === undefined ? {} : { composerAttachments: attachments, composerEditVersion: JSON.stringify(attachments) }),
@@ -117,12 +119,12 @@ function permissionModeSlot(control: ComposerPermissionControl, isInModelMenu: b
     : undefined;
 }
 
-/** `permission` and `agentAction` reach the menu only when the caller names them. */
+/** `permission` and `agentActions` reach the menu only when the caller names them. */
 export function modelMenuFooter({ harness, controls, ...menu }: {
   harness: HarnessId | undefined;
   controls: Pick<ComposerControls, 'combinedLabel' | 'modelRows' | 'isDisabled'>;
   permission?: ComposerPermissionControl | undefined;
-  agentAction?: ComposerAgentAction;
+  agentActions?: ComposerAgentAction[];
 }): ReactNode {
   return (
     // `styles.css` finds the Astryx slot wrapper by this class; its `min-width: auto` pushed the send button out (ONL-1872).
@@ -138,6 +140,7 @@ export function modelMenuFooter({ harness, controls, ...menu }: {
         size={18}
         testId="chat-model-effort"
         modelRows={controls.modelRows}
+        modelNotice={harness === 'copilot' && controls.modelRows.length === 1 && controls.modelRows[0]?.value === 'auto' ? t('agent.copilot.autoOnly') : undefined}
         isDisabled={controls.isDisabled}
         buttonStyle={COMPOSER_TRIGGER_STYLE}
         {...menu}

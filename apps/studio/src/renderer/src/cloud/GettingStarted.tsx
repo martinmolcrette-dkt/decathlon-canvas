@@ -10,7 +10,7 @@ import { intlLocale, t } from '@studio/i18n';
 import type { StringKey } from '@studio/i18n';
 import { OnboardingDisplayHeading, OnboardingHeading } from '../onboarding/OnboardingParts.js';
 import { OnboardingShell } from '../onboarding/OnboardingShell.js';
-import { OnlookMark } from '../icons/OnlookMark.js';
+import { DecathlonOrbitMark } from '../icons/DecathlonOrbitMark.js';
 import { accountErrorText, type AccountError, type SignInMethod } from './useAccountAction.js';
 import { SignInIcon } from './SignInIcon.js';
 import { ignoreRefusal } from '../refusal.js';
@@ -112,7 +112,7 @@ export interface GettingStartedProps {
 
 export function AccountPending({ failed = false, onRetry }: { failed?: boolean; onRetry: () => void }): React.JSX.Element {
   if (!failed) return <div data-testid="account-pending" className="account-startup" aria-busy="true">
-    <OnlookMark width={48} height={48} role="img" aria-label={t('app.name')} />
+    <DecathlonOrbitMark width={48} height={48} role="img" aria-label={t('app.name')} />
     <div role="progressbar" aria-label={t('account.loading')} className="account-startup-progress"><div /></div>
   </div>;
   return <OnboardingShell data-testid="account-pending">

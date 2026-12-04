@@ -4,7 +4,7 @@ import { ToggleButton, ToggleButtonGroup } from '@astryxdesign/core/ToggleButton
 
 import { t } from '@studio/i18n';
 import { GlyphCode, GlyphFiles, GlyphArtifact } from '../icons/glyphs.js';
-import { OnlookMark } from '../icons/OnlookMark.js';
+import { DecathlonOrbitMark } from '../icons/DecathlonOrbitMark.js';
 import { REGION } from '../layout.js';
 import { HAIRLINE, SURFACE } from '../panels/rowGeometry.js';
 import { useCanvasStore } from '../canvas/store.js';
@@ -98,7 +98,7 @@ export function RailView({ view, onView, head, foot, codeEnabled = false }: Rail
         >
           {head ?? (
             <Stack align="center" justify="center" style={ITEM_BOX} data-testid="rail-mark">
-              <OnlookMark role="img" aria-label={t(mark.label)} />
+              <DecathlonOrbitMark role="img" aria-label={t(mark.label)} />
             </Stack>
           )}
           <Divider

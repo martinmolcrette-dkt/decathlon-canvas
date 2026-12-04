@@ -36,7 +36,7 @@
       // Written by `astryx theme build`.
       "ignore": ["src/renderer/src/theme/studio.d.ts"],
       // Imported by styles.css, which knip does not read.
-      "ignoreDependencies": ["@fontsource-variable/jetbrains-mono"]
+      "ignoreDependencies": ["@fontsource-variable/jetbrains-mono", "@vtmn-play/fonts"]
     },
     "packages/i18n": {
       // edition/source.ts replaces edition/cloud.ts in the source edition (electron.vite.config.ts).

@@ -104,11 +104,11 @@ function InstrumentReady(): null {
   return null;
 }
 
-// Inter's faces use font-display: swap, so a first paint before it loads draws the fallback and then jumps (ONL-2593).
+// A first paint before the Decathlon face loads draws the fallback and then jumps (ONL-2593).
 // Bounded: a face that never loads must not hold the window blank.
 const FONT_WAIT_MS = 400;
 const fontsReady = Promise.race([
-  document.fonts.load('16px "Inter Variable"').catch(() => undefined),
+  document.fonts.load('16px "Decathlon VF"').catch(() => undefined),
   new Promise((resolve) => setTimeout(resolve, FONT_WAIT_MS)),
 ]);
 void Promise.all([loadInstrument(), fontsReady]).then(([instrument]) => {

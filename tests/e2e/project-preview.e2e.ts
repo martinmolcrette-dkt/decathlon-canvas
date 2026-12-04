@@ -7,7 +7,7 @@ import { addCodebaseFromFolder, FIRST_RUN_ENV, chromePage, closeStudio, connectC
 test('project preview screenshots contain Canvas text glyphs, not solid grey boxes', async ({}, testInfo) => {
   const workspaceRoot = makeWorkspaceRoot();
   const app = await launchStudio((process.env['STUDIO_TARGET'] ?? 'build') as Target, {
-    ...FIRST_RUN_ENV, STUDIO_FIRST_RUN: '', STUDIO_WORKSPACE_ROOT: workspaceRoot, STUDIO_AGENT_VERIFY: 'ok',
+    ...FIRST_RUN_ENV, STUDIO_FIRST_RUN: 'guided', STUDIO_WORKSPACE_ROOT: workspaceRoot, STUDIO_AGENT_VERIFY: 'ok',
   });
   try {
     const page = await editorPage(app);

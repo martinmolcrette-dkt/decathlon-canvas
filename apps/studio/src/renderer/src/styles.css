@@ -8,8 +8,9 @@
  * The product typeface (ONL-1822), self-hosted and bundled. Astryx sets only the `--font-family-*` tokens, so these imports are the other half of `src/theme/studioTheme.ts`: delete one without the other and the app silently falls back.
  * Self-hosted because the CSP is `font-src 'self' data:`. Both halves of that directive are load-bearing: Vite inlines any asset under its 4 KB `assetsInlineLimit` as a `data:` URI, and a JetBrains Mono subset is under it.
  * No `layer()` wrapper: `@font-face` does not participate in the cascade.
- * The families are 'Inter Variable' and 'JetBrains Mono Variable'. The theme must match exactly; a mismatch falls through to the next stack entry silently (`apps/studio/src/theme/REGISTER.md` §8.1).
+ * The families are 'Decathlon VF' (Inter Variable is its fallback) and 'JetBrains Mono Variable'. The theme must match exactly; a mismatch falls through to the next stack entry silently (`apps/studio/src/theme/REGISTER.md` §8.1).
  */
+@import '@vtmn-play/fonts/decathlon';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/jetbrains-mono';
 @import '@astryxdesign/core/reset.css' layer(reset);

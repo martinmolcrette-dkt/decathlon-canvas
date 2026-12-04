@@ -1,5 +1,25 @@
 {
   "agent.card.comingSoon": "即将推出",
   "agent.name.claude": "Claude",
-  "agent.name.codex": "ChatGPT"
+  "agent.name.codex": "ChatGPT",
+  "agent.name.copilot": "GitHub Copilot",
+  "agent.copilot.setup": "配置 GitHub Copilot",
+  "agent.copilot.instructions": "安装或更新 GitHub Copilot CLI，然后在终端运行 copilot login。",
+  "agent.copilot.installGuide": "打开安装指南",
+  "agent.copilot.check": "检查连接",
+  "agent.copilot.error": "无法连接到 GitHub Copilot。",
+  "agent.copilot.sessionEnded": "此 Copilot 会话已不可用。新会话将从这里开始。",
+  "agent.copilot.autoModel": "自动",
+  "agent.copilot.autoOnly": "此 Copilot 连接仅支持自动模式。",
+  "agent.copilot.mode.ask": "问答",
+  "agent.copilot.mode.askDescription": "回答问题并查看项目。",
+  "agent.copilot.mode.interactive": "智能体",
+  "agent.copilot.mode.interactiveDescription": "与 Copilot 一起逐条处理请求。",
+  "agent.copilot.mode.plan": "计划",
+  "agent.copilot.mode.planDescription": "修改前先制定计划。",
+  "agent.copilot.mode.autopilot": "自动执行",
+  "agent.copilot.mode.autopilotDescription": "持续完成目标，必要时请求批准。",
+  "agent.copilot.mode.refused": "无法切换 Copilot 模式。",
+  "agent.copilot.mode.menu": "GitHub Copilot 模式",
+  "agent.copilot.mode.heading": "模式"
 }

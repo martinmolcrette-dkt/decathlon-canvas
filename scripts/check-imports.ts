@@ -32,8 +32,8 @@ interface TokenBoundary {
 
 const BOUNDARIES: readonly Boundary[] = [
   {
-    what: 'the Claude Agent SDK (`@anthropic-ai/claude-agent-sdk`)',
-    matches: (s) => s === '@anthropic-ai/claude-agent-sdk' || s.startsWith('@anthropic-ai/claude-agent-sdk/'),
+    what: 'the Claude and Copilot Agent SDKs',
+    matches: (s) => s === '@anthropic-ai/claude-agent-sdk' || s.startsWith('@anthropic-ai/claude-agent-sdk/') || s === '@github/copilot-sdk' || s.startsWith('@github/copilot-sdk/'),
     polarity: 'confined-to',
     dir: 'apps/studio/src/main/agent-host',
     because: 'nothing downstream of the agent host may see an SDK message object',
