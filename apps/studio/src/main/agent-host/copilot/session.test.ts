@@ -151,6 +151,10 @@ it('restores Ask, keeps it read-only, and applies Plan and Autopilot between tur
         return 'message';
       });
     });
+    const permission = config?.onPermissionRequest;
+    const shell = (fullCommandText: string) => ({ kind: 'shell', fullCommandText, toolCallId: 'call' }) as never;
+    expect(await permission?.(shell('bun test'), { sessionId: 'test' })).toEqual({ kind: 'approve-once' });
+    expect(await permission?.({ kind: 'write', fileName: 'a.ts', toolCallId: 'call' } as never, { sessionId: 'test' })).toEqual({ kind: 'approve-once' });
     expect(session.prompt('Update the header.')).toBe(true);
     expect(await session.setCopilotMode('ask')).toBe(false);
     await sent;

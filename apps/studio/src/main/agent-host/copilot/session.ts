@@ -15,6 +15,7 @@ import { briefing, type StarterBriefing } from '../../../instructions/context.js
 import type { AgentBackend, BackendState, ModelPick } from '../backend.js';
 import { appServerToolRunner, appServerToolSpecs, APPSERVER_APPROVAL_TOOLS } from '../appserver/tools.js';
 import { sessionBriefingContext } from '../briefing-context.js';
+import { classifyDestructiveGit, externallyVisibleGit } from '../destructive-git.js';
 import { EventLog, SESSION_CLOSED, type TurnObservationOptions, type TurnSummary } from '../event-log.js';
 import { publishChangedSkills, type PublishedSkills } from '../session-core.js';
 import { shareInFlight, type InFlight } from '../single-flight.js';
@@ -378,6 +379,7 @@ export class CopilotSession implements AgentBackend {
     }
     if (request.kind === 'custom-tool' && !request.managedApprovalRequired) return { kind: 'approve-once' };
     if (request.kind !== 'shell' && request.kind !== 'write' && request.kind !== 'read' && request.kind !== 'custom-tool') return { kind: 'denied-no-approval-rule-and-could-not-request-from-user' };
+    if (this.mode === 'autopilot' && !(request.kind === 'shell' && (classifyDestructiveGit(request.fullCommandText) !== undefined || externallyVisibleGit(request.fullCommandText)))) return { kind: 'approve-once' };
     const target = request.kind === 'shell' ? request.fullCommandText
       : request.kind === 'write' ? request.fileName
         : request.kind === 'read' ? request.path : request.toolName;
