@@ -196,7 +196,7 @@ const STYLES_CSS = `:root{color-scheme:light dark;font-family:system-ui}body{mar
 const DASHBOARD_ROOT_ROUTE_TSX = `import VpLogoDecathlonCoreSymbolBrandAsset from '@vtmn-play/assets/react/VpLogoDecathlonCoreSymbolBrandAsset';
 import VpHomeIcon from '@vtmn-play/icons/react/VpHomeIcon';
 import VpSettingsIcon from '@vtmn-play/icons/react/VpSettingsIcon';
-import { VpSidebar, VpSidebarBody, VpSidebarHeader, VpSidebarNavigation, VpSidebarNavigationGroup, VpSidebarNavigationItem } from '@vtmn-play/react/experimental/VpSidebar';
+import { VpSidebar, VpSidebarBody, VpSidebarNavigation, VpSidebarNavigationGroup, VpSidebarNavigationItem } from '@vtmn-play/react/experimental/VpSidebar';
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
 
 export const Route = createRootRoute({ component: Shell });
@@ -204,32 +204,27 @@ export const Route = createRootRoute({ component: Shell });
 function Shell() {
   return (
     <div className="shell">
-      <aside className="shell-sidebar">
-        <VpSidebar aria-label="Main navigation">
-          <VpSidebarHeader>
-            <div className="brand">
-              <VpLogoDecathlonCoreSymbolBrandAsset width={28} aria-hidden="true" />
-              <span className="vp-subtitle-m">My app</span>
-            </div>
-          </VpSidebarHeader>
-          <VpSidebarBody>
-            <VpSidebarNavigation>
-              <VpSidebarNavigationGroup label="Menu">
-                <VpSidebarNavigationItem asChild selected icon={<VpHomeIcon size={24} />}>
-                  <Link to="/">Overview</Link>
-                </VpSidebarNavigationItem>
-                <VpSidebarNavigationItem asChild icon={<VpSettingsIcon size={24} />}>
-                  <Link to="/">Settings</Link>
-                </VpSidebarNavigationItem>
-              </VpSidebarNavigationGroup>
-            </VpSidebarNavigation>
-          </VpSidebarBody>
-        </VpSidebar>
-      </aside>
-      <div className="shell-content">
-        <header className="shell-header">
-          <h1 className="vp-title-s">Overview</h1>
-        </header>
+      <header className="shell-header">
+        <VpLogoDecathlonCoreSymbolBrandAsset width={28} aria-hidden="true" />
+        <span className="vp-subtitle-m">My app</span>
+      </header>
+      <div className="shell-body">
+        <aside className="shell-sidebar">
+          <VpSidebar aria-label="Main navigation">
+            <VpSidebarBody>
+              <VpSidebarNavigation>
+                <VpSidebarNavigationGroup label="Menu">
+                  <VpSidebarNavigationItem asChild selected icon={<VpHomeIcon size={24} />}>
+                    <Link to="/">Overview</Link>
+                  </VpSidebarNavigationItem>
+                  <VpSidebarNavigationItem asChild icon={<VpSettingsIcon size={24} />}>
+                    <Link to="/">Settings</Link>
+                  </VpSidebarNavigationItem>
+                </VpSidebarNavigationGroup>
+              </VpSidebarNavigation>
+            </VpSidebarBody>
+          </VpSidebar>
+        </aside>
         <main className="shell-main">
           <Outlet />
         </main>
@@ -247,10 +242,10 @@ function Index() {
 `;
 
 const DASHBOARD_STYLES_CSS = `:root{color-scheme:light dark}body{margin:0;min-height:100vh;background:var(--vp-semantic-color-background-alternative);color:var(--vp-semantic-color-content-neutral)}
-.shell{display:flex;min-height:100vh}.shell-sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
-.brand{display:flex;align-items:center;gap:8px}.shell-content{display:flex;flex:1;min-width:0;flex-direction:column}
-.shell-header{position:sticky;top:0;display:flex;min-height:72px;align-items:center;padding:0 24px;background:var(--vp-semantic-color-background-main);border-bottom:1px solid var(--vp-semantic-color-border-quiet)}
-.shell-header h1{margin:0}.shell-main{flex:1;padding:24px}
+.shell{display:flex;min-height:100vh;flex-direction:column}
+.shell-header{position:sticky;top:0;z-index:1;display:flex;min-height:72px;align-items:center;gap:8px;padding:0 24px;background:var(--vp-semantic-color-background-main);border-bottom:1px solid var(--vp-semantic-color-border-quiet)}
+.shell-body{display:flex;flex:1;min-height:0}.shell-sidebar{flex-shrink:0;overflow-y:auto}
+.shell-main{flex:1;min-width:0;padding:24px}
 `;
 
 // No backticks below (template literal); Vite's `allowedHosts` default is the foreign-Host guard here.

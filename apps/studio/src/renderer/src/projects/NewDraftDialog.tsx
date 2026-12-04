@@ -9,22 +9,21 @@ const STROKE = 'var(--color-text-secondary)';
 
 function DashboardArt(): React.JSX.Element {
   return (
-    <svg viewBox="0 0 160 100" width="100%" aria-hidden="true" fill="none" stroke={STROKE} strokeWidth="2" strokeLinecap="round">
-      <rect x="6" y="6" width="148" height="88" rx="8" />
-      <path d="M44 6v88M44 24h110" />
-      <path d="M14 18h22M14 34h22M14 46h22" />
-      <rect x="54" y="34" width="44" height="22" rx="4" />
-      <rect x="106" y="34" width="40" height="22" rx="4" />
-      <path d="M54 82l14-12 12 6 16-16 14 8 14-10" />
+    <svg viewBox="0 0 160 100" width="100%" aria-hidden="true" fill="none" stroke={STROKE} strokeWidth="1" strokeLinecap="round">
+      <rect x="6" y="6" width="148" height="88" rx="6" />
+      <path d="M6 24h148M40 24v70" />
+      <path d="M14 15h14M14 36h18M14 46h18M14 56h18" />
+      <rect x="50" y="34" width="46" height="20" rx="3" />
+      <rect x="104" y="34" width="42" height="20" rx="3" />
     </svg>
   );
 }
 
 function ScratchArt(): React.JSX.Element {
   return (
-    <svg viewBox="0 0 160 100" width="100%" aria-hidden="true" fill="none" stroke={STROKE} strokeWidth="2" strokeLinecap="round" strokeDasharray="5 6">
-      <rect x="6" y="6" width="148" height="88" rx="8" />
-      <path d="M80 36v28M66 50h28" strokeDasharray="none" />
+    <svg viewBox="0 0 160 100" width="100%" aria-hidden="true" fill="none" stroke={STROKE} strokeWidth="1" strokeLinecap="round" strokeDasharray="4 5">
+      <rect x="6" y="6" width="148" height="88" rx="6" />
+      <path d="M80 40v20M70 50h20" strokeDasharray="none" />
     </svg>
   );
 }
