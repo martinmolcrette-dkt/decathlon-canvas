@@ -42,5 +42,8 @@
   "rail.sdlc.installing": "インストール中…",
   "rail.sdlc.failed": "インストールに失敗しました。",
   "rail.sdlc.agents": "エージェント",
-  "rail.sdlc.skills": "スキル"
+  "rail.sdlc.skills": "スキル",
+  "rail.sdlc.custom.title": "チームのカスタマイズがありません",
+  "rail.sdlc.custom.body": "エージェントがチームのルールなしで動作します。このプロジェクトに適用してください。",
+  "rail.sdlc.custom.apply": "適用"
 }

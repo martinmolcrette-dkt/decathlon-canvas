@@ -1,14 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { Heading } from '@astryxdesign/core/Heading';
+import { HStack, VStack } from '@astryxdesign/core/Layout';
 import { Text } from '@astryxdesign/core/Text';
 import type { SdlcSkill, SdlcStatus } from '@studio/events';
 import { t } from '@studio/i18n';
 import { studio } from '../bridge.js';
+import { HAIRLINE, SURFACE } from '../panels/rowGeometry.js';
 import { ignoreRefusal } from '../refusal.js';
 
 const AGENT_PREFIX = 'bmad-agent-';
-const PAD = 16;
 
 type Install = 'idle' | 'running' | 'failed';
 
@@ -46,15 +47,17 @@ export function SdlcPanel({ onRun }: { onRun: (skill: SdlcSkill) => void }): Rea
     setInstall('running');
     void studio().sdlcInstall().then((result) => {
       setInstall(result.ok ? 'idle' : 'failed');
-      if (result.ok) {
-        void studio().agentCommand({ type: 'skills.refresh' }).catch(ignoreRefusal('rail', 'skills refresh'));
-        read();
-      }
+      void studio().agentCommand({ type: 'skills.refresh' }).catch(ignoreRefusal('rail', 'skills refresh'));
+      read();
     }, ignoreRefusal('rail', 'sdlc install'));
   };
 
   return (
-    <div data-testid="sdlc-panel" style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: PAD, minWidth: 0, width: '100%', overflowY: 'auto' }}>
+    <VStack gap={0} height="100%" data-testid="sdlc-panel" style={{ flex: '1 1 auto', minWidth: 0, ...SURFACE, borderRight: HAIRLINE }}>
+      <HStack align="center" style={{ padding: 'var(--spacing-3)', paddingBlockEnd: 0 }}>
+        <Text type="supporting" weight="medium" color="primary">{t('rail.sdlc')}</Text>
+      </HStack>
+      <div style={{ flex: 1, overflowY: 'auto', padding: 'var(--spacing-3)', minHeight: 0, display: 'flex', flexDirection: 'column', gap: 16 }}>
       {status === undefined ? (
         <Text type="body" color="secondary">{t('rail.sdlc.loading')}</Text>
       ) : !status.installed ? (
@@ -74,10 +77,26 @@ export function SdlcPanel({ onRun }: { onRun: (skill: SdlcSkill) => void }): Rea
         </div>
       ) : (
         <>
+          {!status.customized && (
+            <div data-testid="sdlc-custom" style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 'var(--spacing-3)', border: HAIRLINE, borderRadius: 'var(--radius-md)' }}>
+              <Text type="body" weight="medium" color="primary">{t('rail.sdlc.custom.title')}</Text>
+              <Text type="supporting" color="secondary">{install === 'failed' ? t('rail.sdlc.failed') : t('rail.sdlc.custom.body')}</Text>
+              <div>
+                <Button
+                  variant="secondary"
+                  label={install === 'running' ? t('rail.sdlc.installing') : t('rail.sdlc.custom.apply')}
+                  isDisabled={install === 'running'}
+                  onClick={runInstall}
+                  data-testid="sdlc-apply"
+                />
+              </div>
+            </div>
+          )}
           <SkillList title={t('rail.sdlc.agents')} skills={status.skills.filter((skill) => skill.name.startsWith(AGENT_PREFIX))} onRun={onRun} />
           <SkillList title={t('rail.sdlc.skills')} skills={status.skills.filter((skill) => !skill.name.startsWith(AGENT_PREFIX))} onRun={onRun} />
         </>
       )}
-    </div>
+      </div>
+    </VStack>
   );
 }

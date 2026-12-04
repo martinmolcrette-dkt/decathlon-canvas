@@ -5,6 +5,8 @@ export interface SdlcSkill {
 
 export interface SdlcStatus {
   installed: boolean;
+  /** The team's overrides sit in `_bmad/custom/`. */
+  customized: boolean;
   skills: SdlcSkill[];
 }
 

@@ -42,5 +42,8 @@
   "rail.sdlc.installing": "正在安装…",
   "rail.sdlc.failed": "安装失败。",
   "rail.sdlc.agents": "智能体",
-  "rail.sdlc.skills": "技能"
+  "rail.sdlc.skills": "技能",
+  "rail.sdlc.custom.title": "缺少团队自定义设置",
+  "rail.sdlc.custom.body": "智能体目前不会遵循团队规则。请将其应用到此项目。",
+  "rail.sdlc.custom.apply": "应用"
 }

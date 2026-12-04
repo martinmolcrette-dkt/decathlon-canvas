@@ -17,10 +17,10 @@ export interface TreeEntry {
   object?: { text?: string | null; entries?: TreeEntry[] } | null;
 }
 
-type Env = Record<string, string | undefined>;
-type Run = (args: readonly string[], env: Env) => Promise<string>;
+export type Env = Record<string, string | undefined>;
+export type Run = (args: readonly string[], env: Env) => Promise<string>;
 
-const SAFE_NAME = /^(?!\.{1,2}$)[\w.-]+$/;
+export const SAFE_NAME = /^(?!\.{1,2}$)[\w.-]+$/;
 
 export function skillFiles(entries: readonly TreeEntry[]): Record<string, string> {
   const found: Record<string, string> = {};
@@ -37,8 +37,8 @@ export function skillFiles(entries: readonly TreeEntry[]): Record<string, string
   return Object.fromEntries(INSTALL_ROOTS.flatMap((root) => Object.entries(found).map(([path, text]) => [`${root}/${path}`, text])));
 }
 
-async function treeWith(run: Run, env: Env): Promise<TreeEntry[] | undefined> {
-  const args = ['api', 'graphql', '-f', `query=${QUERY}`, '-F', `owner=${REPOSITORY.owner}`, '-F', `name=${REPOSITORY.name}`, '-F', `expression=${REPOSITORY.expression}`];
+export async function treeWith(run: Run, env: Env, repository = REPOSITORY): Promise<TreeEntry[] | undefined> {
+  const args = ['api', 'graphql', '-f', `query=${QUERY}`, '-F', `owner=${repository.owner}`, '-F', `name=${repository.name}`, '-F', `expression=${repository.expression}`];
   try {
     const body = JSON.parse(await run(args, env)) as { data?: { repository?: { object?: { entries?: TreeEntry[] } | null } | null } };
     return body.data?.repository?.object?.entries;
@@ -48,7 +48,7 @@ async function treeWith(run: Run, env: Env): Promise<TreeEntry[] | undefined> {
 }
 
 // The active gh account may lack access to the Decathlon org while another signed-in account has it.
-async function otherAccountTokens(run: Run, env: Env): Promise<string[]> {
+export async function otherAccountTokens(run: Run, env: Env): Promise<string[]> {
   try {
     const logins = (await run(['auth', 'status', '--hostname', 'github.com', '--json', 'hosts', '--jq', '.hosts["github.com"][] | select(.active | not) | .login'], env))
       .split('\n').map((line) => line.trim()).filter(Boolean);
@@ -63,7 +63,7 @@ async function otherAccountTokens(run: Run, env: Env): Promise<string[]> {
   }
 }
 
-const runGh: Run = async (args, env) => (await runChildOutput('gh', args, { env: env as NodeJS.ProcessEnv, timeout: CALL_MS, windowsHide: true })).stdout;
+export const runGh: Run = async (args, env) => (await runChildOutput('gh', args, { env: env as NodeJS.ProcessEnv, timeout: CALL_MS, windowsHide: true })).stdout;
 
 /** The Vitamin Play design-system skill, as project files; empty when gh cannot read it. */
 export async function vitaminPlaySkill(deps: { run?: Run; env?: () => Promise<Env> } = {}): Promise<Record<string, string>> {
