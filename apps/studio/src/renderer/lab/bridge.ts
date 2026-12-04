@@ -301,6 +301,8 @@ const answers: Omit<StudioBridge, Inert> & Partial<Pick<StudioBridge, Inert>> = 
 
   listGitStatus: async () => ({}),
   registryAuth: async () => 'unknown' as const,
+  registryAuthDetails: async () => ({ registry: 'unknown' as const, gcloud: { installed: false } }),
+  registryRunStep: async () => ({ ok: false, output: '' }),
   gitPillDefaults: async () => GIT_PILL_SHIPPED_DEFAULTS,
   setGitPillDefault: async (patch) => ({ ...GIT_PILL_SHIPPED_DEFAULTS, ...patch }),
 

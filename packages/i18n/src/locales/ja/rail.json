@@ -16,5 +16,21 @@
   "rail.registry.checking": "デザインシステムのレジストリ: 確認中…",
   "rail.registry.signedIn": "デザインシステムのレジストリ: サインイン済み",
   "rail.registry.signedOut": "デザインシステムのレジストリ: サインアウト中。gcloud auth login を実行し、続けて npx google-artifactregistry-auth を実行してください。",
-  "rail.registry.unknown": "デザインシステムのレジストリ: 状態不明（オフラインですか？）"
+  "rail.registry.unknown": "デザインシステムのレジストリ: 状態不明（オフラインですか？）",
+  "rail.registry.dialog.title": "デザインシステムのレジストリ",
+  "rail.registry.dialog.registryLabel": "デザインシステムのレジストリ",
+  "rail.registry.dialog.gcloudLabel": "Google Cloud アカウント",
+  "rail.registry.dialog.signedIn": "サインイン済み",
+  "rail.registry.dialog.signedOut": "サインアウト中",
+  "rail.registry.dialog.unknown": "不明（オフラインですか？）",
+  "rail.registry.dialog.checking": "確認中…",
+  "rail.registry.dialog.gcloudSignedOut": "サインインしていません",
+  "rail.registry.dialog.gcloudMissing": "gcloud がインストールされていません",
+  "rail.registry.dialog.hint": "手順 1 でブラウザが開き、Google Cloud にサインインします。手順 2 でレジストリのトークンを書き込みます（有効期間は約 1 時間）。",
+  "rail.registry.dialog.runLogin": "gcloud auth login を実行",
+  "rail.registry.dialog.runToken": "npx google-artifactregistry-auth を実行",
+  "rail.registry.dialog.running": "実行中…",
+  "rail.registry.dialog.refresh": "更新",
+  "rail.registry.dialog.done": "完了しました。",
+  "rail.registry.dialog.failed": "失敗しました。"
 }

@@ -16,5 +16,21 @@
   "rail.registry.checking": "Design system registry: checking…",
   "rail.registry.signedIn": "Design system registry: signed in",
   "rail.registry.signedOut": "Design system registry: signed out. Run gcloud auth login, then npx google-artifactregistry-auth.",
-  "rail.registry.unknown": "Design system registry: status unknown (offline?)"
+  "rail.registry.unknown": "Design system registry: status unknown (offline?)",
+  "rail.registry.dialog.title": "Design system registry",
+  "rail.registry.dialog.registryLabel": "Design system registry",
+  "rail.registry.dialog.gcloudLabel": "Google Cloud account",
+  "rail.registry.dialog.signedIn": "Signed in",
+  "rail.registry.dialog.signedOut": "Signed out",
+  "rail.registry.dialog.unknown": "Unknown (offline?)",
+  "rail.registry.dialog.checking": "Checking…",
+  "rail.registry.dialog.gcloudSignedOut": "Not signed in",
+  "rail.registry.dialog.gcloudMissing": "gcloud is not installed",
+  "rail.registry.dialog.hint": "Step 1 opens your browser to sign in to Google Cloud. Step 2 writes the registry token, which lasts about an hour.",
+  "rail.registry.dialog.runLogin": "Run gcloud auth login",
+  "rail.registry.dialog.runToken": "Run npx google-artifactregistry-auth",
+  "rail.registry.dialog.running": "Running…",
+  "rail.registry.dialog.refresh": "Refresh",
+  "rail.registry.dialog.done": "Done.",
+  "rail.registry.dialog.failed": "Failed."
 }

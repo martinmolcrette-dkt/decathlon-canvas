@@ -16,5 +16,21 @@
   "rail.registry.checking": "设计系统注册表：检查中…",
   "rail.registry.signedIn": "设计系统注册表：已登录",
   "rail.registry.signedOut": "设计系统注册表：已登出。请先运行 gcloud auth login，再运行 npx google-artifactregistry-auth。",
-  "rail.registry.unknown": "设计系统注册表：状态未知（是否离线？）"
+  "rail.registry.unknown": "设计系统注册表：状态未知（是否离线？）",
+  "rail.registry.dialog.title": "设计系统注册表",
+  "rail.registry.dialog.registryLabel": "设计系统注册表",
+  "rail.registry.dialog.gcloudLabel": "Google Cloud 账号",
+  "rail.registry.dialog.signedIn": "已登录",
+  "rail.registry.dialog.signedOut": "已登出",
+  "rail.registry.dialog.unknown": "未知（是否离线？）",
+  "rail.registry.dialog.checking": "检查中…",
+  "rail.registry.dialog.gcloudSignedOut": "未登录",
+  "rail.registry.dialog.gcloudMissing": "未安装 gcloud",
+  "rail.registry.dialog.hint": "第 1 步会打开浏览器登录 Google Cloud。第 2 步写入注册表令牌，有效期约一小时。",
+  "rail.registry.dialog.runLogin": "运行 gcloud auth login",
+  "rail.registry.dialog.runToken": "运行 npx google-artifactregistry-auth",
+  "rail.registry.dialog.running": "运行中…",
+  "rail.registry.dialog.refresh": "刷新",
+  "rail.registry.dialog.done": "已完成。",
+  "rail.registry.dialog.failed": "失败。"
 }

@@ -8,6 +8,7 @@ import { studio } from '../bridge.js';
 import { KeyIcon } from '../icons/glyphs.js';
 import { ignoreRefusal } from '../refusal.js';
 import { RAIL_CONTROL } from './Rail.js';
+import { RegistryAuthDialog } from './RegistryAuthDialog.js';
 
 const STATUS_KEY: Record<RegistryAuthStatus | 'checking', StringKey> = {
   checking: 'rail.registry.checking',
@@ -26,6 +27,7 @@ const DOT: Record<RegistryAuthStatus | 'checking', string> = {
 /** The design system registry sign-in, read through the user's own npm setup; a press reads it again. */
 export function RailRegistryAuth(): React.JSX.Element {
   const [status, setStatus] = useState<RegistryAuthStatus | 'checking'>('checking');
+  const [isOpen, setOpen] = useState(false);
   const check = useCallback((): void => {
     setStatus('checking');
     void studio().registryAuth().then(setStatus, ignoreRefusal('rail', 'registry auth'));
@@ -37,6 +39,7 @@ export function RailRegistryAuth(): React.JSX.Element {
   }, [check]);
   const label = t(STATUS_KEY[status]);
   return (
+    <>
     <Tooltip content={label} placement="end">
       <span style={{ position: 'relative', display: 'inline-flex' }}>
         <IconButton
@@ -47,10 +50,12 @@ export function RailRegistryAuth(): React.JSX.Element {
           style={RAIL_CONTROL}
           data-testid="rail-registry-auth"
           data-status={status}
-          onClick={check}
+          onClick={() => { setOpen(true); }}
         />
         <span aria-hidden="true" style={{ position: 'absolute', top: 6, insetInlineEnd: 6, width: 6, height: 6, borderRadius: '50%', background: DOT[status] }} />
       </span>
     </Tooltip>
+    <RegistryAuthDialog isOpen={isOpen} onDismiss={() => { setOpen(false); }} onChanged={setStatus} />
+    </>
   );
 }
