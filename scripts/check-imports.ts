@@ -207,6 +207,7 @@ export const RENDERER_LAYERS: Readonly<Record<string, Layer>> = {
   sidebar: 'features',
   'task-manager': 'features',
   sdlc: 'features',
+  layers: 'features',
   telemetry: 'features',
   tips: 'features',
   tour: 'features',

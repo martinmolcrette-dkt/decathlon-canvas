@@ -18,12 +18,15 @@ import {
 import { ConnectFlowProvider } from './canvas/ConnectFlow.js';
 import { CanvasCorner } from './canvas/CanvasCorner.js';
 import { usePanelCover } from './canvas/panelCover.js';
-import { isChromeHidden, isRailHidden, useCanvasStore } from './canvas/store.js';
+import { isChromeHidden, isRailHidden, primaryFrameId, useCanvasStore } from './canvas/store.js';
 import { ExportPanel } from './canvas/artifact/ExportPanel.js';
 import { useExportPanel } from './canvas/artifact/exportPanelState.js';
 import { ChatRegion } from './chat/ChatRegion.js';
 import { CodePanelSurface } from './code/CodePanelSurface.js';
 import { SdlcPanel } from './sdlc/SdlcPanel.js';
+import { LayersPanel } from './layers/LayersPanel.js';
+import { framePicker } from './diagnostics/registry.js';
+import { isFrameFlowNode } from './canvas/model.js';
 import { requestComposerText } from './chat/composerRequest.js';
 import { useLeftPanelView } from './rail/useLeftPanelView.js';
 import { t } from '@studio/i18n';
@@ -51,6 +54,24 @@ const ChatSurface = memo(ChatRegion);
 const SidebarSurface = memo(Sidebar);
 const ArtifactsSurface = memo(ArtifactSidebar);
 const CodeSurface = memo(CodePanelSurface);
+
+function LayersView(): React.JSX.Element {
+  const docId = useCanvasStore((state) => state.doc?.docId ?? null);
+  const frameId = useCanvasStore((state) => {
+    const picked = primaryFrameId(state);
+    const frames = state.nodes.filter(isFrameFlowNode);
+    return (frames.find((node) => node.id === picked) ?? frames[0])?.id ?? null;
+  });
+  const reloadKey = useCanvasStore((state) => {
+    const load = frameId === null ? undefined : state.overlay[frameId]?.load;
+    return load === undefined ? '' : `${load.phase}:${String(load.navigation ?? 0)}`;
+  });
+  const selectedPath = useCanvasStore((state) => {
+    const selection = state.elementSelections[0];
+    return selection?.frameNodeId === frameId ? selection.evidence.domPath : null;
+  });
+  return <LayersPanel docId={docId} frameId={frameId} reloadKey={reloadKey} selectedPath={selectedPath} onSelect={(path) => { if (frameId !== null) framePicker(frameId)?.pick(path, false); }} />;
+}
 
 function runSdlcSkill(skill: SdlcSkill): void {
   requestComposerText(`/${skill.name} `);
@@ -216,7 +237,7 @@ export function App({
 
         <HStack
           as="aside"
-          aria-label={isCode ? t('code.panel.label') : leftPanelView === 'artifacts' ? t('rail.artifacts') : leftPanelView === 'sdlc' ? t('rail.sdlc.panel.label') : t('sidebar.label')}
+          aria-label={isCode ? t('code.panel.label') : leftPanelView === 'artifacts' ? t('rail.artifacts') : leftPanelView === 'layers' ? t('rail.layers.panel.label') : leftPanelView === 'sdlc' ? t('rail.sdlc.panel.label') : t('sidebar.label')}
           width={REGION.rail + left.size}
           className="left-panel-width"
           data-testid="sidebar"
@@ -226,7 +247,7 @@ export function App({
           <RegionErrorBoundary region="sidebar" key={leftPanelView}
             fallbackStyle={{ flex: '1 1 auto', minWidth: 0, ...SURFACE, borderRight: HAIRLINE }}>
             <LeftPanelContent view={leftPanelView} width={left.size - 1}>
-              {isCode ? <CodeSurface /> : leftPanelView === 'artifacts' ? <ArtifactsSurface /> : leftPanelView === 'sdlc' ? <SdlcPanel onRun={runSdlcSkill} /> : <SidebarSurface />}
+              {isCode ? <CodeSurface /> : leftPanelView === 'artifacts' ? <ArtifactsSurface /> : leftPanelView === 'layers' ? <LayersView /> : leftPanelView === 'sdlc' ? <SdlcPanel onRun={runSdlcSkill} /> : <SidebarSurface />}
             </LeftPanelContent>
           </RegionErrorBoundary>
           {!leftHidden && <ResizeHandle

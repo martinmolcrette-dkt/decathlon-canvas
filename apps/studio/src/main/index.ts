@@ -66,6 +66,7 @@ import { registerWorkspaceHandlers } from './workspace/index.js';
 import { githubImportBackend, registerGithubImportHandlers } from './github-import/index.js';
 import { registerRegistryAuthHandler } from './starter/registry-auth.js';
 import { registerSdlcHandlers } from './sdlc/index.js';
+import { registerLayersHandlers } from './layers/index.js';
 import { initAutoUpdater, registerUpdaterHandlers } from './updater/index.js';
 import { offerMoveToApplications } from './updater/location.js';
 import { beginTurnSeenQuit } from './telemetry/turn-seen.js';
@@ -437,6 +438,7 @@ void app.whenReady().then(() => {
   registerGithubImportHandlers();
   registerRegistryAuthHandler();
   registerSdlcHandlers();
+  registerLayersHandlers();
   // The handlers the renderer asks at mount register before the window: a later registration races a fast load.
   registerOnboardingHandlers({ onCompleted: () => noteLaunchChecks() });
   registerIdentityHandlers();

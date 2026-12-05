@@ -19,6 +19,7 @@ import type {
 } from './git-status.js';
 import type { RegistryAuthDetails, RegistryAuthStatus, RegistryAuthStep, RegistryStepResult } from './registry.js';
 import type { SdlcInstallResult, SdlcStatus } from './sdlc.js';
+import type { LayersReadRequest, LayersReadResult } from './layers.js';
 
 import type {
   CanvasCameraSave,
@@ -206,6 +207,7 @@ export const CHANNELS = {
     listGitStatus: { name: 'git-status:list', from: TAB, request: none, response: of<GitStatusList>(), tab: 'listGitStatus' },
     registryAuthDetails: { name: 'registry:auth-details', from: TAB, request: none, response: of<RegistryAuthDetails>(), tab: 'registryAuthDetails' },
     registryRunStep: { name: 'registry:run-step', from: TAB, request: one<RegistryAuthStep>(), response: of<RegistryStepResult>(), tab: 'registryRunStep' },
+    layersRead: { name: 'layers:read', from: TAB, scope: 'project', names: 'docId', request: one<LayersReadRequest>(), response: of<LayersReadResult>(), tab: 'layersRead' },
     sdlcStatus: { name: 'sdlc:status', from: TAB, scope: 'project', request: none, response: of<SdlcStatus>(), tab: 'sdlcStatus' },
     sdlcInstall: { name: 'sdlc:install', from: TAB, scope: 'project', request: none, response: of<SdlcInstallResult>(), tab: 'sdlcInstall' },
     registryAuth: { name: 'registry:auth', from: TAB, request: none, response: of<RegistryAuthStatus>(), tab: 'registryAuth' },

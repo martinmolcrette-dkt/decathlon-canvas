@@ -46,5 +46,12 @@
   "rail.sdlc.custom.title": "チームのカスタマイズがありません",
   "rail.sdlc.custom.body": "エージェントがチームのルールなしで動作します。このプロジェクトに適用してください。",
   "rail.sdlc.custom.apply": "適用",
-  "rail.sdlc.tabs.label": "エージェントとスキルの切り替え"
+  "rail.sdlc.tabs.label": "エージェントとスキルの切り替え",
+  "rail.layers": "レイヤー",
+  "rail.layers.panel.label": "ページのレイヤー",
+  "rail.layers.loading": "ページを読み込み中…",
+  "rail.layers.empty": "フレームでページを開くと、そのレイヤーが表示されます。",
+  "rail.layers.unavailable": "レイヤーを読み込めませんでした。もう一度お試しください。",
+  "rail.layers.refresh": "レイヤーを更新",
+  "rail.layers.truncated": "ページの最初の部分のみ表示しています。"
 }

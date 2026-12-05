@@ -303,6 +303,7 @@ const answers: Omit<StudioBridge, Inert> & Partial<Pick<StudioBridge, Inert>> = 
   registryAuth: async () => 'unknown' as const,
   registryAuthDetails: async () => ({ registry: 'unknown' as const, gcloud: { installed: false } }),
   registryRunStep: async () => ({ ok: false, output: '' }),
+  layersRead: async () => ({ ok: false as const }),
   sdlcStatus: async () => ({ installed: false, customized: false, skills: [] }),
   sdlcInstall: async () => ({ ok: false, output: '' }),
   gitPillDefaults: async () => GIT_PILL_SHIPPED_DEFAULTS,

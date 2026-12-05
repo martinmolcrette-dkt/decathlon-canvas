@@ -46,5 +46,12 @@
   "rail.sdlc.custom.title": "Team customizations missing",
   "rail.sdlc.custom.body": "The agents run without your team's rules. Apply them to this project.",
   "rail.sdlc.custom.apply": "Apply",
-  "rail.sdlc.tabs.label": "Agents or skills"
+  "rail.sdlc.tabs.label": "Agents or skills",
+  "rail.layers": "Layers",
+  "rail.layers.panel.label": "Page layers",
+  "rail.layers.loading": "Reading the page…",
+  "rail.layers.empty": "Open a page in a Frame to see its layers.",
+  "rail.layers.unavailable": "The layers couldn’t be read. Try again.",
+  "rail.layers.refresh": "Refresh layers",
+  "rail.layers.truncated": "Only the first part of the page is shown."
 }

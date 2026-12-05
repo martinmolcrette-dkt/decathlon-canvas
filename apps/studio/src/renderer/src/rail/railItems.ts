@@ -21,6 +21,7 @@ const ITEMS: readonly RailItem[] = [
   { id: 'designs', label: 'rail.files', place: 'views', view: 'designs' },
   { id: 'artifacts', label: 'rail.artifacts', caption: 'rail.artifacts.caption', place: 'views', view: 'artifacts' },
   { id: 'code', label: 'rail.code', place: 'views', view: 'code' },
+  { id: 'layers', label: 'rail.layers', place: 'views', view: 'layers' },
   { id: 'sdlc', label: 'rail.sdlc', place: 'views', view: 'sdlc' },
   { id: 'help', label: 'rail.help', place: 'foot' },
 ];

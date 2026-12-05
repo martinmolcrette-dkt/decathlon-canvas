@@ -25,6 +25,7 @@ export * from './frames.js';
 export * from './git-status.js';
 export * from './registry.js';
 export * from './sdlc.js';
+export * from './layers.js';
 export * from './github-import.js';
 export * from './guards.js';
 export * from './identity.js';

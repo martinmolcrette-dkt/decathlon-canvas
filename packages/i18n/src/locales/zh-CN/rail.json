@@ -46,5 +46,12 @@
   "rail.sdlc.custom.title": "缺少团队自定义设置",
   "rail.sdlc.custom.body": "智能体目前不会遵循团队规则。请将其应用到此项目。",
   "rail.sdlc.custom.apply": "应用",
-  "rail.sdlc.tabs.label": "智能体或技能"
+  "rail.sdlc.tabs.label": "智能体或技能",
+  "rail.layers": "图层",
+  "rail.layers.panel.label": "页面图层",
+  "rail.layers.loading": "正在读取页面…",
+  "rail.layers.empty": "在画框中打开页面即可查看其图层。",
+  "rail.layers.unavailable": "无法读取图层，请重试。",
+  "rail.layers.refresh": "刷新图层",
+  "rail.layers.truncated": "仅显示页面的前一部分。"
 }
