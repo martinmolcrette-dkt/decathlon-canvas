@@ -44,7 +44,7 @@ export const LAYERS_SOURCE = `(() => {
     }
     return row;
   };
-  return JSON.stringify({ root: walk(document.documentElement, ''), truncated });
+  return { root: walk(document.documentElement, ''), truncated };
 })()`;
 
 function isRow(value: unknown): value is LayerRow {

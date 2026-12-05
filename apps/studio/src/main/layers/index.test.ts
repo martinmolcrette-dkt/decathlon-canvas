@@ -26,8 +26,8 @@ describe('LAYERS_SOURCE', () => {
       el('HEAD', [el('STYLE')]),
       el('BODY', [el('DIV', [el('H1', [], '  Hello   world '), el('P'), el('P', [], 'x', ['a', 'b'])], '', ['grid']), el('SCRIPT')]),
     ]);
-    const run = new Function('document', `return ${LAYERS_SOURCE}`) as (document: unknown) => string;
-    const result = layersOf(run({ documentElement: page }));
+    const run = new Function('document', `return ${LAYERS_SOURCE}`) as (document: unknown) => unknown;
+    const result = layersOf(JSON.stringify(run({ documentElement: page })));
     if (!result.ok) throw new Error('expected rows');
     const body = result.root.children[0]!;
     expect(result.root.children.map((row) => row.tag)).toEqual(['body']);
