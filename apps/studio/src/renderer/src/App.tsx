@@ -25,7 +25,7 @@ import { ChatRegion } from './chat/ChatRegion.js';
 import { CodePanelSurface } from './code/CodePanelSurface.js';
 import { SdlcPanel } from './sdlc/SdlcPanel.js';
 import { LayersPanel } from './layers/LayersPanel.js';
-import { framePicker } from './diagnostics/registry.js';
+import { pickFramePath } from './canvas/frame/pickPathRegistry.js';
 import { isFrameFlowNode } from './canvas/model.js';
 import { requestComposerText } from './chat/composerRequest.js';
 import { useLeftPanelView } from './rail/useLeftPanelView.js';
@@ -70,7 +70,7 @@ function LayersView(): React.JSX.Element {
     const selection = state.elementSelections[0];
     return selection?.frameNodeId === frameId ? selection.evidence.domPath : null;
   });
-  return <LayersPanel docId={docId} frameId={frameId} reloadKey={reloadKey} selectedPath={selectedPath} onSelect={(path) => { if (frameId !== null) framePicker(frameId)?.pick(path, false); }} />;
+  return <LayersPanel docId={docId} frameId={frameId} reloadKey={reloadKey} selectedPath={selectedPath} onSelect={(path) => { if (frameId !== null) pickFramePath(frameId, path); }} />;
 }
 
 function runSdlcSkill(skill: SdlcSkill): void {

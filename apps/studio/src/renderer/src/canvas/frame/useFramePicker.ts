@@ -25,6 +25,7 @@ import { isAnchorLocked } from '../inlinePlacement.js';
 import { seedableSelectionsForFrame, selectionsForFrame } from '../selection.js';
 import { escapeInlineChat, refuseGather } from '../useInlineElementChat.js';
 import { admitPickerMessage, nextPickerGeneration } from './pickerMessages.js';
+import { registerPathPicker } from './pickPathRegistry.js';
 import {
   frameLocalFromGuest,
   guestPointFrom,
@@ -568,6 +569,8 @@ export function useFramePicker(
     () => registerFramePicker(frameId, { isArmed: isLive, pick: pickPath }),
     [frameId, isLive, pickPath],
   );
+
+  useEffect(() => registerPathPicker(frameId, (selector) => { pickPath(selector, false); }), [frameId, pickPath]);
 
   return { hoverAt, pickAt };
 }
