@@ -106,7 +106,7 @@ async function planWorkspaceInRuntime(sourcePath: string): Promise<WorkspacePlan
       kind: 'refused',
       reason: 'no-base-ref',
       detail: !remote
-        ? 'No remote, and no local branch named main.'
+        ? 'No remote, and no local branch named main or master.'
         : base.candidates.length > 0
           ? `Remote branches found: ${base.candidates.join(', ')}`
           : `No remote-tracking branches for '${remote}'. Try fetching first.`,

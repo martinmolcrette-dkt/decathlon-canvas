@@ -227,10 +227,10 @@ export async function resolveBaseRefBelowUpstream(
 }
 
 export async function resolveLocalBaseRef(root: string): Promise<BaseRefResolution> {
-  // Local `main` by name, for a repo with no remote; HEAD is the user's current branch, which isolation keeps unreachable (ONL-2152).
-  const main = await git(root, ['rev-parse', '--verify', '--quiet', 'refs/heads/main^{commit}']);
-  if (main.ok && main.out) {
-    return { ok: true, ref: 'main', branch: 'main', source: 'local-main' };
+  // Local `main`, then `master`, by name, for a repo with no remote; HEAD is the user's current branch, which isolation keeps unreachable (ONL-2152).
+  for (const branch of ['main', 'master']) {
+    const found = await git(root, ['rev-parse', '--verify', '--quiet', `refs/heads/${branch}^{commit}`]);
+    if (found.ok && found.out) return { ok: true, ref: branch, branch, source: 'local-main' };
   }
   return { ok: false, candidates: [] };
 }

@@ -92,6 +92,18 @@ describe('planWorkspace — the refusal ladder', () => {
     expect(plan.reason).toBe('no-base-ref');
   });
 
+  it('plans a no-remote repo whose trunk is master', async () => {
+    useOwnWorkspaceRoot();
+    const { path: repo } = makeGitRepo({ name: 'plan-master', remote: false });
+    sh(repo, ['branch', '-m', 'main', 'master']);
+
+    const plan = await planWorkspace(repo);
+
+    expect(plan.kind).toBe('ready');
+    if (plan.kind !== 'ready') return;
+    expect(plan.baseBranch).toBe('master');
+  });
+
   it('does NOT refuse a repo whose origin/HEAD was never set — the ladder resolves it', async () => {
     useOwnWorkspaceRoot();
     const { repo } = makeFixture('nohead');
