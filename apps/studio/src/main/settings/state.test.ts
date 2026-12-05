@@ -205,13 +205,13 @@ describe('notification sounds', () => {
 });
 
 describe('experimental Code panel', () => {
-  it('defaults off for fresh and pre-existing profiles, and normalizes invalid values', () => {
+  it('defaults on for fresh and pre-existing profiles, and only an explicit false turns it off', () => {
     const root = useOwnStateRoot('experimental-code-default');
-    expect(experimentalCodePanel()).toBe(false);
-    for (const value of [undefined, false, 'true', 1, null]) {
+    expect(experimentalCodePanel()).toBe(true);
+    for (const [value, expected] of [[undefined, true], [false, false], ['true', true], [1, true], [null, true]] as const) {
       seedSettings(root, { harness: 'codex', experimentalCodePanel: value });
-      expect(experimentalCodePanel()).toBe(false);
-      expect(settingsState().experimentalCodePanel).toBe(false);
+      expect(experimentalCodePanel()).toBe(expected);
+      expect(settingsState().experimentalCodePanel).toBe(expected);
     }
   });
 
@@ -219,7 +219,7 @@ describe('experimental Code panel', () => {
     const root = useOwnStateRoot('experimental-code-persist');
     setSettingsHarness('codex');
     resolveDiscoverCta();
-    for (const enabled of [true, false]) {
+    for (const enabled of [false, true]) {
       expect(setExperimentalCodePanel(enabled)).toBe(true);
       resetSettingsCache();
       expect(experimentalCodePanel()).toBe(enabled);
@@ -548,14 +548,14 @@ describe('the settings:changed payload (ONL-2443)', () => {
     resolveDiscoverCta();
     resetSettingsCache();
 
-    expect(settingsState()).toEqual({ harness: 'codex', discoverCtaResolved: true, experimentalCodePanel: false, analyticsEnabled: true });
+    expect(settingsState()).toEqual({ harness: 'codex', discoverCtaResolved: true, experimentalCodePanel: true, analyticsEnabled: true });
   });
 
   it('still reports the environment-pinned harness', () => {
     useOwnStateRoot('changed-pinned');
     process.env['STUDIO_HARNESS'] = 'claude';
 
-    expect(settingsState()).toEqual({ harness: 'claude', experimentalCodePanel: false, analyticsEnabled: true });
+    expect(settingsState()).toEqual({ harness: 'claude', experimentalCodePanel: true, analyticsEnabled: true });
   });
 
   it("still reports a harness stored only in onboarding's record", () => {
@@ -568,7 +568,7 @@ describe('the settings:changed payload (ONL-2443)', () => {
     resetOnboardingCache();
 
     expect(settingsHarness()).toBeUndefined();
-    expect(settingsState()).toEqual({ harness: 'codex', experimentalCodePanel: false, analyticsEnabled: true });
+    expect(settingsState()).toEqual({ harness: 'codex', experimentalCodePanel: true, analyticsEnabled: true });
   });
 });
 

@@ -13,25 +13,20 @@ afterEach(() => {
 });
 
 describe('Code panel opt-in', () => {
-  it('rejects all direct opens while off and resets a live or restored Code view', () => {
-    useCanvasStore.getState().setLeftPanelView('code');
-    expect(useCanvasStore.getState().leftPanelView).toBe('designs');
-    useSettingsStore.getState().apply({ experimentalCodePanel: true });
+  it('opens Code by default and falls back to Designs only on an explicit off', () => {
     useCanvasStore.getState().setLeftPanelView('code');
     expect(useCanvasStore.getState().leftPanelView).toBe('code');
     useSettingsStore.getState().apply({ experimentalCodePanel: false });
     expect(useCanvasStore.getState().leftPanelView).toBe('designs');
     useCanvasStore.setState({ leftPanelView: 'code' });
     useSettingsStore.getState().apply({});
-    expect(useCanvasStore.getState().leftPanelView).toBe('designs');
+    expect(useCanvasStore.getState().leftPanelView).toBe('code');
   });
 
   it('reflects the flag in the actual rail markup', () => {
     const render = (): string => renderToStaticMarkup(<RailView view="designs" codeEnabled={useSettingsStore.getState().experimentalCodePanel} onView={() => {}} />);
-    expect(render()).not.toContain('rail-view-code');
-    useSettingsStore.getState().apply({ experimentalCodePanel: true });
     expect(render()).toContain('rail-view-code');
-    useSettingsStore.getState().apply({});
+    useSettingsStore.getState().apply({ experimentalCodePanel: false });
     expect(render()).not.toContain('rail-view-code');
   });
 

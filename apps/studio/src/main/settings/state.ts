@@ -146,7 +146,7 @@ export function notificationSoundSettings(): NotificationSoundPreference | undef
 }
 
 export function experimentalCodePanel(): boolean {
-  return fields(domain.read()).experimentalCodePanel === true;
+  return fields(domain.read()).experimentalCodePanel !== false;
 }
 
 export function analyticsEnabled(): boolean {

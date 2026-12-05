@@ -13,7 +13,6 @@ import { readinessByHarness } from './readiness.js';
 import { SettingsSections } from './SettingsPane.js';
 import type { ResetTipsRowProps } from './rows.js';
 import { useSettingsStore } from './store.js';
-import { ExperimentalPane, SettingsNavigation, type SettingsPaneId } from './ExperimentalPane.js';
 
 export function redetectForSetup(harness: HarnessId): void {
   if (harness === 'copilot') return;
@@ -41,11 +40,6 @@ export function SettingsSurface(): React.JSX.Element {
   const setAnalytics = useSettingsStore((state) => state.setAnalytics);
   const isAnalyticsSaving = useSettingsStore((state) => state.isAnalyticsSaving);
   const analyticsSaveFailed = useSettingsStore((state) => state.analyticsSaveFailed);
-  const [pane, setPane] = useState<SettingsPaneId>('general');
-  const codeEnabled = useSettingsStore((state) => state.experimentalCodePanel);
-  const setCodePanel = useSettingsStore((state) => state.setCodePanel);
-  const isSaving = useSettingsStore((state) => state.isCodePanelSaving);
-  const saveFailed = useSettingsStore((state) => state.codePanelSaveFailed);
   const harness = useSettingsStore((s) => s.harness);
   const setHarness = useSettingsStore((s) => s.setHarness);
   const defaults = useSettingsStore((s) => s.defaults);
@@ -98,10 +92,7 @@ export function SettingsSurface(): React.JSX.Element {
 
   return (
     <VStack gap={6}>
-      <SettingsNavigation value={pane} onChange={setPane} />
-      {pane === 'experimental' ? (
-        <ExperimentalPane value={codeEnabled} onChange={(enabled) => void setCodePanel(enabled)} isSaving={isSaving} saveFailed={saveFailed} />
-      ) : <SettingsSections
+      <SettingsSections
         agent={harness}
         notifications={notifications}
         analytics={{ consent: telemetryConsent, value: analyticsEnabled, onChange: (enabled) => void setAnalytics(enabled), isSaving: isAnalyticsSaving, saveFailed: analyticsSaveFailed }}
@@ -112,7 +103,7 @@ export function SettingsSurface(): React.JSX.Element {
         models={models}
         effort={effort}
         {...(isTipsResetOffered ? { tips: { state: tipsState, onReset: onResetTips } } : {})}
-      />}
+      />
       {open === null ? null : (
         <SetupDialogHost
           key={open}

@@ -88,7 +88,7 @@ const useSettingsStore = create<SettingsStore>()((set) => ({
     const answer = await studio().notificationAction(action);
     if (revision === settingsRevision) useSettingsStore.getState().apply(answer);
   },
-  experimentalCodePanel: false,
+  experimentalCodePanel: true,
   isCodePanelSaving: false,
   codePanelSaveFailed: false,
   setCodePanel: async (enabled) => {
@@ -119,7 +119,7 @@ const useSettingsStore = create<SettingsStore>()((set) => ({
     set({
       analyticsEnabled: state.analyticsEnabled !== false,
       telemetryConsent: state.telemetryConsent,
-      experimentalCodePanel: state.experimentalCodePanel === true,
+      experimentalCodePanel: state.experimentalCodePanel !== false,
       notificationSound: notificationSoundPreference(state.notificationSound),
       notifications: notificationPreference(state.notifications),
       isPrimed: true,
