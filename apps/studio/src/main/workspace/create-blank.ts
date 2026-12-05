@@ -19,6 +19,7 @@ import { chooseAdapter, type AdapterChoice } from '../starter/adapter.js';
 import { openCanvasForProject } from '../canvas/index.js';
 import { serverHost, type AwaitRunningOutcome, type StarterControl } from '../server/index.js';
 import { starterHost } from '../starter/index.js';
+import { tasteSkillDir } from '../starter/taste-skill.js';
 import { vitaminPlaySkill } from '../starter/vitamin-play-skill.js';
 import type { BlankCreationStep, TelemetryEventName, TelemetryProperties, WorkspaceTelemetryProperties } from '../telemetry/events.js';
 import { capture, workspaceTelemetryProperties } from '../telemetry/index.js';
@@ -56,6 +57,7 @@ export interface BlankCreateDeps {
   emitStage(stage: BlankCreateStage): void;
   adapter?: () => Promise<AdapterChoice>;
   skill?: () => Promise<Readonly<Record<string, string>>>;
+  tasteSkill?: () => Promise<string | undefined>;
   install?: (plan: InstallPlan, cwd: string, signal: AbortSignal) => Promise<RunResult>;
   capture<N extends TelemetryEventName>(event: N, properties: TelemetryProperties<N>): void;
   announce(workspace: WorkspaceCreated): void;
@@ -130,8 +132,8 @@ export async function createBlankProject(
 
   try {
     step = 'scaffold';
-    const [{ adapter, manager }, skill] = await Promise.all([(deps.adapter ?? chooseAdapter)(), deps.skill?.() ?? {}]);
-    const inited = await initBlankSource(claim, adapter, manager, skill, undefined, request.template);
+    const [{ adapter, manager }, skill, tasteSkill] = await Promise.all([(deps.adapter ?? chooseAdapter)(), deps.skill?.() ?? {}, deps.tasteSkill?.()]);
+    const inited = await initBlankSource(claim, adapter, manager, skill, undefined, request.template, tasteSkill);
     if (!inited.ok) return await abort(inited.detail, inited.failure);
     if (token.canceled) return await abort();
 
@@ -243,6 +245,7 @@ function appDeps(sender: Sink, openInNewTab: boolean, tabs: BlankDraftTabs): Bla
     server,
     canvas: { open: openCanvasForProject },
     skill: vitaminPlaySkill,
+    tasteSkill: tasteSkillDir,
     emitStage: (stage) => {
       sendToRenderer(sender, IPC_EMIT.blankCreateStage, stage);
     },

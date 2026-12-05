@@ -11,6 +11,7 @@ import { isContainedIn } from '../server/owner.js';
 import { systemAuthorArgs } from '../starter/retire.js';
 import type { ManagerChoice, StarterAdapter } from '../starter/adapter.js';
 import { writeScaffold } from '../starter/scaffold.js';
+import { installTasteSkill } from '../starter/taste-skill.js';
 import { type BlankCreationFailure, gitFailure, systemErrorCode } from './creation-failure.js';
 import { deleteBranch, git, gitFailureDetail, initializeRepository, removeWorktree } from './git.js';
 import type { ReadyWorkspacePlan } from './index.js';
@@ -116,6 +117,7 @@ export async function initBlankSource(
   extra: Readonly<Record<string, string>> = {},
   available: () => Promise<boolean> = () => gitAvailable(),
   template?: BlankTemplate,
+  skillDir?: string,
 ): Promise<{ ok: true; history?: 'none' } | { ok: false; detail: string; failure: BlankCreationFailure }> {
   const { source } = claim.bucket;
   const files = { ...extra, ...adapter.files(manager, template) };
@@ -123,9 +125,11 @@ export async function initBlankSource(
     writeScaffold(source, files);
     mkdirSync(claim.bucket.worktree);
     writeScaffold(claim.bucket.worktree, files);
+    if (skillDir !== undefined) installTasteSkill(skillDir, claim.bucket.worktree);
     return { ok: true, history: 'none' };
   }
   writeScaffold(source, files);
+  if (skillDir !== undefined) installTasteSkill(skillDir, source);
   const initialized = await initializeRepository(source);
   if (!initialized.ok) return { ok: false, detail: gitFailureDetail('init', initialized), failure: gitFailure('git_init', initialized) };
   const steps = [
