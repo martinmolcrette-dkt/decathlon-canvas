@@ -15,4 +15,10 @@ describe('reactFiles templates', () => {
     expect(manifest['vtmn-play']).toEqual({ experimental: true });
     expect(Object.keys(manifest.dependencies)).toEqual(expect.arrayContaining(['@vtmn-play/icons', '@vtmn-play/assets']));
   });
+
+  test('both templates set the Decathlon font on the page', () => {
+    for (const template of ['scratch', 'dashboard'] as const) {
+      expect(reactFiles({ name: 'bun' }, template)['src/styles.css']).toContain('font-family:"Decathlon VF"');
+    }
+  });
 });

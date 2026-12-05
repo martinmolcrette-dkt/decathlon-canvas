@@ -189,7 +189,7 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 `;
 
-const STYLES_CSS = `:root{color-scheme:light dark;font-family:system-ui}body{margin:0;min-height:100vh;display:grid;place-items:center}p{margin:0;text-align:center;color:#9ca3af}
+const STYLES_CSS = `:root{color-scheme:light dark;font-family:"Decathlon VF",system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center}p{margin:0;text-align:center;color:#9ca3af}
 `;
 
 
@@ -241,7 +241,7 @@ function Index() {
 }
 `;
 
-const DASHBOARD_STYLES_CSS = `:root{color-scheme:light dark}body{margin:0;min-height:100vh;background:var(--vp-semantic-color-background-alternative);color:var(--vp-semantic-color-content-neutral)}
+const DASHBOARD_STYLES_CSS = `:root{color-scheme:light dark;font-family:"Decathlon VF",system-ui,sans-serif}body{margin:0;min-height:100vh;background:var(--vp-semantic-color-background-alternative);color:var(--vp-semantic-color-content-neutral)}
 .shell{display:flex;min-height:100vh;flex-direction:column}
 .shell-header{position:sticky;top:0;z-index:1;display:flex;min-height:72px;align-items:center;gap:8px;padding:0 24px;background:var(--vp-semantic-color-background-main);border-bottom:1px solid var(--vp-semantic-color-border-quiet)}
 .shell-body{display:flex;flex:1;min-height:0}.shell-sidebar{flex-shrink:0;overflow-y:auto}
