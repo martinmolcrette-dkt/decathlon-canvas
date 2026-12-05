@@ -1,7 +1,11 @@
 import { IPC_INVOKE, type LayerRow, type LayersReadRequest, type LayersReadResult } from '@studio/events';
 import { evaluateInGuest } from '../canvas/cdp.js';
 import { frameMirror } from '../canvas/mirror.js';
+import { onFrameLane } from '../code/mapper/lane.js';
+import { log } from '../log/index.js';
 import { handle } from '../ipc/bridge.js';
+
+const logger = log('layers');
 
 const MAX_LAYER_ROWS = 3000;
 const SKIPPED = 'head,script,style,noscript,template,[data-studio-picker]';
@@ -58,9 +62,24 @@ export function layersOf(raw: string): LayersReadResult {
 
 async function readLayers(req: LayersReadRequest): Promise<LayersReadResult> {
   const webContentsId = frameMirror().peek(req.docId, req.frameId)?.webContentsId;
-  if (webContentsId === undefined) return { ok: false };
-  const answer = await evaluateInGuest({ frameId: req.frameId, webContentsId, localOnly: true }, LAYERS_SOURCE);
-  return answer.ok && 'value' in answer ? layersOf(answer.value) : { ok: false };
+  if (webContentsId === undefined) {
+    logger.warn('layers read: frame has no guest', { frame: req.frameId });
+    return { ok: false };
+  }
+  const answer = await onFrameLane(
+    webContentsId,
+    '',
+    () => evaluateInGuest({ frameId: req.frameId, webContentsId, localOnly: true }, LAYERS_SOURCE),
+    { remember: false },
+  );
+  if (!answer.ok) {
+    logger.warn('layers read refused', { reason: answer.reason.slice(0, 200) });
+    return { ok: false };
+  }
+  if (!('value' in answer)) return { ok: false };
+  const result = layersOf(answer.value);
+  if (!result.ok) logger.warn('layers read: unreadable answer', { length: answer.value.length });
+  return result;
 }
 
 export function registerLayersHandlers(): void {
