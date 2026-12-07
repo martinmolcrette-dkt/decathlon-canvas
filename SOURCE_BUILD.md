@@ -1,6 +1,6 @@
 # Build Decathlon Canvas on a Mac
 
-Decathlon Canvas runs locally without an Onlook account, email address, cloud keys or `.env` file. To chat, connect your own Claude Code or Codex account during setup. Those providers have their own account and subscription requirements.
+Decathlon Canvas runs locally without an Onlook account, email address, cloud keys or `.env` file. To chat, install the GitHub Copilot CLI and run `copilot login`. Copilot has its own account and subscription requirements.
 
 ## Prerequisites
 
@@ -22,8 +22,8 @@ Use that path only if that SDK is installed; otherwise install compatible Xcode 
 ## Clone, install and open
 
 ```sh
-git clone https://github.com/onlook-dev/onlook.git
-cd onlook
+git clone https://github.com/dktunited/decathlon-canvas.git
+cd decathlon-canvas
 bun install --frozen-lockfile --cpu='*'
 bun run build
 bun dev
@@ -33,7 +33,7 @@ The install includes both Mac architectures for packaging. The build needs no ke
 
 Installing Electron and rebuilding native dependencies can take several minutes. Add `--verbose` to see their progress or to troubleshoot.
 
-On first launch, Projects opens directly. Create or open a Project, then choose your agent in Settings or from the model menu in Project Chat.
+On first launch, Projects opens directly. Create or open a Project; Copilot is the agent.
 
 ## Package an app
 
