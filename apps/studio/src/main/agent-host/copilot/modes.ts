@@ -35,5 +35,5 @@ export async function applyNativeCopilotMode(runtime: CopilotSession, mode: Copi
   const native = nativeCopilotMode(mode);
   if (await runtime.rpc.mode.get() === native) return true;
   const result = await runtime.rpc.mode.set({ mode: native });
-  return result.modeApplied !== false && result.confirmation === undefined && await runtime.rpc.mode.get() === native;
+  return result?.modeApplied !== false && result?.confirmation === undefined && await runtime.rpc.mode.get() === native;
 }

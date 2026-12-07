@@ -18,9 +18,9 @@ const setModel = mock(async (_model: string) => undefined);
 const listModels = mock(async () => [] as unknown[]);
 const sessionModels = mock(async () => ({ list: [] as unknown[] }));
 let nativeMode: Exclude<CopilotMode, 'ask'> = 'interactive';
-const setMode = mock(async ({ mode }: { mode: typeof nativeMode }) => {
+const setMode = mock(async ({ mode }: { mode: typeof nativeMode }): Promise<{ modeApplied: boolean } | null> => {
   nativeMode = mode;
-  return { modeApplied: true };
+  return null;
 });
 const updateOptions = mock(async (_options: { availableTools: string[] }) => ({ success: true }));
 const listeners = new Set<(event: SessionEvent) => void>();
