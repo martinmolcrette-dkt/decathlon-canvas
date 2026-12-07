@@ -1,17 +1,16 @@
-import { stubImageDecoder } from '../testing/dom.js';
+import '../testing/dom.js';
 import { describe, expect, it, mock } from 'bun:test';
 import { act, useState, type ReactElement, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as chatUi from '@studio/chat-ui';
 import * as toastUi from '@astryxdesign/core/Toast';
-import { CLAUDE_LOGIN_COMMAND, emptyState, type AttachmentBytes, type CanvasDoc, type ChatFileRef, type ComposerDraft, type ElementEvidence, type SkillAttachment, type TranscriptItem } from '@studio/events';
+import { emptyState, type TranscriptItem } from '@studio/events';
 import type { AgentSessionHandle } from './useAgentSession.js';
 import { NO_LIVE_ERRORS } from './limitCopy.js';
-import { deferred, installBridge } from '../testing/bridge.js';
+import { installBridge } from '../testing/bridge.js';
 import { seedFlags } from '../flags/store.js';
 import { useSettingsStore } from '../settings/store.js';
 import { useProjectsStore } from '../projects/store.js';
-import { useAgentSetupStore } from '../agent-setup/store.js';
 
 const showToast = mock(() => {});
 mock.module('@astryxdesign/core/Toast', () => ({ ...toastUi, useToast: () => showToast }));
@@ -78,270 +77,28 @@ installBridge({
   onChatFocus: listen,
 });
 
-async function mountSwitchDraft() {
-  const { ChatRegion } = await import('./ChatRegion.js');
-  const { useWorkspaceStore } = await import('../workspace/store.js');
-  const { useCanvasStore } = await import('../canvas/store.js');
-  const beforeWorkspace = useWorkspaceStore.getState();
-  const beforeCanvas = useCanvasStore.getState();
-  const beforeSetup = useAgentSetupStore.getState();
-  const beforeBridge = window.studio;
-  const restoreDecoder = stubImageDecoder();
-  const image: ChatFileRef = { id: 'draft-image', mediaType: 'image/png', name: 'hero.png', width: 8, height: 6 };
-  const file: ChatFileRef = { kind: 'file', id: 'draft-file', mediaType: 'text/plain', name: 'notes.txt', originalSize: 5 };
-  const pdf: ChatFileRef = { kind: 'file', id: 'draft-pdf', mediaType: 'application/pdf', name: 'brief.pdf', originalSize: 5 };
-  const latestFile: ChatFileRef = { kind: 'file', id: 'latest-file', mediaType: 'text/plain', name: 'latest.txt', originalSize: 6 };
-  const skill: SkillAttachment = { kind: 'skill', name: 'design', description: 'Design', agent: 'claude', path: '/skills/design/SKILL.md' };
-  const artifact = { kind: 'artifact' as const, artifactId: 'draft-sketch', title: 'Sketch', pagePath: 'pages/header.html' };
-  const draft: ComposerDraft = { text: 'Use /design My draft', images: [image, file, pdf], skills: [skill], artifacts: [artifact] };
-  const evidence: ElementEvidence = { kind: 'element', id: 'draft-element', tag: 'h1', domPath: 'h1:nth-of-type(1)', outerHtmlSnippet: '<h1>Header</h1>', textContent: 'Header', classes: ['hero'], frameUrl: 'http://localhost:3000/' };
-  const doc: CanvasDoc = {
-    schemaVersion: 2, docId: 'switch-draft', revision: 1,
-    pages: { page: { id: 'page', name: 'Page', order: 0 } },
-    nodes: Object.fromEntries(['frame-a', 'frame-b'].map((id, order) => [id, { id, kind: 'browser' as const, pageId: 'page', name: id, x: order * 400, y: 0, width: 320, height: 240, order, content: { homeUrl: evidence.frameUrl } }])),
-  };
-  const acceptance = deferred<{ accepted: boolean }>();
-  const command = mock(() => acceptance.promise);
-  const send = mock<AgentSessionHandle['send']>(accepted);
-  const source: AgentSessionHandle = { ...session, announcedSessionId: 'source', switchAgent: command, send, state: { ...session.state, harnessId: 'claude', skills: [skill] }, connection: { status: 'ok', harness: 'claude' } };
-  const destination: AgentSessionHandle = { ...source, announcedSessionId: 'destination', connection: { status: 'ok', harness: 'codex' }, state: { ...emptyState, harnessId: 'codex' } };
-  const attachmentBytes = mock(async ({ id }: { id: string }): Promise<AttachmentBytes | null> => {
-    const ref = [image, file, pdf, latestFile].find((candidate) => candidate.id === id);
-    return ref ? { bytes: new Uint8Array([1, 2, 3, 4, 5]), mediaType: ref.mediaType } : null;
-  });
-  installBridge({
-    onDraftFlushRequested: listen,
-    onAgentWorkingFrames: listen, onChatFocus: listen,
-    draftState: async ({ cwd }) => cwd === '/project' ? draft : { text: 'Other project draft', images: [] },
-    draftSave: () => {}, attachmentBytes,
-    artifactRead: async () => ({ id: artifact.artifactId, title: artifact.title, pagePath: artifact.pagePath, updatedAt: '', readOnly: false }),
-    registerAttachment: async () => ({ ok: true, ref: latestFile }),
-    telemetryEvent: () => {}, codexSignIn: pending, codexSignInCancel: accepted,
-  });
-  useAgentSetupStore.setState({ claude: { status: 'signed-in', command: CLAUDE_LOGIN_COMMAND }, codex: { status: 'ready' } });
-  useWorkspaceStore.setState({ workspace: { workspacePath: '/project' } as never, session: { kind: 'none' } });
-  useCanvasStore.setState({ doc, currentPageId: 'page', selectedNodeIds: [], elementSelections: [], nodes: [], mode: 'design', leftPanelView: 'designs' });
-  useCanvasStore.getState().selectFrame('frame-a', false);
-  useCanvasStore.getState().addElementSelection(evidence, 'frame-a', true);
-  const container = document.createElement('div');
-  document.body.appendChild(container);
-  const root = createRoot(container);
-  const unmount = async (): Promise<void> => {
-    await act(async () => root.unmount());
-    container.remove();
-    restoreDecoder();
-    useCanvasStore.setState(beforeCanvas);
-    useWorkspaceStore.setState(beforeWorkspace);
-    useAgentSetupStore.setState(beforeSetup);
-    window.studio = beforeBridge;
-  };
-  try {
-    await act(async () => root.render(<ChatRegion />));
-    await act(async () => updateSession(source));
-    expect(panel?.composerAttachments).toHaveLength(6);
-    expect(panel?.composerAttachments).toEqual(expect.arrayContaining([image, file, pdf, evidence, { kind: 'frame', name: 'frame-a' }, artifact]));
-    expect(panel?.hasComposerSkill).toBe(true);
-    expect(container.querySelectorAll('[data-astryx-token-value="/design"]')).toHaveLength(1);
-  } catch (error) {
-    await unmount();
-    throw error;
-  }
-  return {
-    container, acceptance, command, send, source, destination, attachmentBytes, image, file, pdf, latestFile, skill, artifact, evidence, useWorkspaceStore, useCanvasStore,
-    switchFromMenu: async () => {
-      await act(async () => container.querySelector<HTMLButtonElement>('[data-testid="chat-model-effort"]')?.click());
-      const action = document.querySelector<HTMLElement>('[data-testid="chat-switch-agent"]');
-      expect(action).not.toBeNull();
-      await act(async () => action?.click());
-    },
-    unmount,
-  };
-}
-
 describe('ChatRegion', () => {
-  it.each(['command-first', 'announcement-first'] as const)('keeps the latest manual draft unsent across a switch: %s', async (order) => {
-    const fixture = await mountSwitchDraft();
-    const { container, acceptance, command, send, source, destination, useCanvasStore } = fixture;
+  it('offers no other agent from the composer menu or a failure row', async () => {
+    const { ChatRegion } = await import('./ChatRegion.js');
+    const { useWorkspaceStore } = await import('../workspace/store.js');
+    useWorkspaceStore.setState({ workspace: { workspacePath: '/project' } as never });
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
     try {
-      await fixture.switchFromMenu();
-      expect(command).toHaveBeenCalledTimes(1);
-      expect(command).toHaveBeenCalledWith('codex', 'menu');
-      expect(panel?.isAgentSwitching).toBe(true);
-      await act(async () => panel?.onSwitchAgent?.('codex', true));
-      expect(command).toHaveBeenCalledTimes(1);
-      const latestEvidence: ElementEvidence = { ...fixture.evidence, id: 'latest-element', tag: 'h2', outerHtmlSnippet: '<h2>Latest heading</h2>', textContent: 'Latest heading' };
-      await act(async () => {
-        panel?.onComposerChange('Use /design My latest draft');
-        const canvas = useCanvasStore.getState();
-        canvas.selectFrame('frame-b', false);
-        canvas.clearElementSelections('escape');
-        expect(canvas.addElementSelection(latestEvidence, 'frame-b', true)).toBe('added');
-        useCanvasStore.getState().setElementStale(latestEvidence.id, true);
-      });
-      const latestFile = new File(['latest'], 'latest.txt', { type: 'text/plain' });
-      await act(async () => panel?.onComposerFiles?.([latestFile]));
-      const latestAttachments = panel?.composerAttachments;
-      expect(latestAttachments).toHaveLength(7);
-      expect(latestAttachments).toEqual(expect.arrayContaining([fixture.image, fixture.file, fixture.pdf, fixture.latestFile, latestEvidence, { kind: 'frame', name: 'frame-b' }, fixture.artifact]));
-      const readsBeforeRestore = fixture.attachmentBytes.mock.calls.length;
-      if (order === 'announcement-first') await act(async () => updateSession(destination));
-      await act(async () => acceptance.settle({ accepted: true }));
-      if (order === 'command-first') {
-        expect(panel?.isAgentSwitching).toBe(true);
-        await act(async () => updateSession({ ...source, announcedSessionId: undefined }));
-        expect(panel?.isAgentSwitching).toBe(true);
-        await act(async () => updateSession(destination));
-      }
-      expect(panel?.composerValue).toBe('Use /design My latest draft');
-      expect(container.querySelector('[data-testid="chat-composer"] [role="textbox"]')?.textContent).toContain('My latest draft');
-      expect(container.querySelectorAll('[data-astryx-token-value="/design"]')).toHaveLength(1);
-      expect(panel?.hasComposerSkill).toBe(true);
-      expect(panel?.composerAttachments).toEqual(latestAttachments);
-      expect(panel?.composerStatus?.message).toContain('brief.pdf');
-      expect(useCanvasStore.getState().selectedNodeIds).toEqual(['frame-b']);
-      expect(useCanvasStore.getState().elementSelections).toEqual([{ evidence: latestEvidence, frameNodeId: 'frame-b', stale: true }]);
-      expect(fixture.attachmentBytes).toHaveBeenCalledTimes(readsBeforeRestore);
-      expect(panel?.isAgentSwitching).toBe(false);
-      expect(send).not.toHaveBeenCalled();
-      await act(async () => panel?.onSend('Use /design My latest draft'));
-      expect(send).not.toHaveBeenCalled();
-      await act(async () => panel?.onComposerChange('Use /design Now edited'));
-      await act(async () => updateSession({ ...destination }));
-      expect(panel?.composerValue).toBe('Use /design Now edited');
-      expect(panel?.composerAttachments).toEqual(latestAttachments);
-      await fixture.switchFromMenu();
-      expect(command).toHaveBeenCalledTimes(2);
-      expect(command).toHaveBeenLastCalledWith('claude', 'menu');
-      await act(async () => updateSession({ ...source, announcedSessionId: 'returned' }));
-      expect(panel?.composerValue).toBe('Use /design Now edited');
-      expect(panel?.composerAttachments).toEqual(latestAttachments);
-      expect(panel?.hasComposerSkill).toBe(true);
-      expect(panel?.isAgentSwitching).toBe(false);
-      expect(fixture.attachmentBytes).toHaveBeenCalledTimes(readsBeforeRestore);
-      expect(send).not.toHaveBeenCalled();
-      await act(async () => panel?.onSend('Use /design Now edited'));
-      expect(send).toHaveBeenCalledTimes(1);
-      expect(send.mock.calls[0]?.[0]).toBe('Use /design Now edited');
-      const sentAttachments = send.mock.calls[0]?.[1];
-      expect(sentAttachments).toHaveLength(8);
-      expect(sentAttachments).toEqual(expect.arrayContaining([fixture.image, fixture.file, fixture.pdf, fixture.latestFile, { ...latestEvidence, stale: true }, { kind: 'frame', name: 'frame-b' }, fixture.artifact, fixture.skill]));
+      await act(async () => { root.render(<ChatRegion />); });
+      await act(async () => { updateSession({ ...session, connection: { status: 'ok', harness: 'copilot' }, state: { ...session.state, harnessId: 'copilot', models: [{ value: 'gpt', displayName: 'GPT' }], model: 'gpt' } }); });
+      const model = container.querySelector<HTMLButtonElement>('[data-testid="chat-model-effort"]');
+      expect(model).not.toBeNull();
+      await act(async () => { model?.click(); });
+      expect(document.querySelector('[role="menu"]')).not.toBeNull();
+      expect(document.querySelector('[data-testid="chat-switch-agent"]')).toBeNull();
+      expect(panel?.failureContext?.harness).toBe('copilot');
+      expect(panel?.failureContext?.other).toBeUndefined();
     } finally {
-      await fixture.unmount();
-    }
-  });
-
-  it.each(['command-first', 'announcement-first'] as const)('restores the failed prompt without sending it: %s', async (order) => {
-    const fixture = await mountSwitchDraft();
-    try {
-      await act(async () => panel?.onSwitchAgent?.('codex', true, { text: 'Polish the notes layout.', attachments: [fixture.image], context: 'Previous provider context' }));
-      expect(fixture.command).toHaveBeenCalledTimes(1);
-      expect(fixture.command).toHaveBeenCalledWith('codex', 'failure');
-      if (order === 'announcement-first') await act(async () => updateSession(fixture.destination));
-      await act(async () => fixture.acceptance.settle({ accepted: true }));
-      if (order === 'command-first') {
-        await act(async () => updateSession({ ...fixture.source, announcedSessionId: undefined }));
-        await act(async () => updateSession(fixture.destination));
-      }
-      expect(panel?.composerValue).toBe('Polish the notes layout.');
-      expect(fixture.container.querySelector('[data-testid="chat-composer"] [role="textbox"]')?.textContent).toBe('Polish the notes layout.');
-      expect(panel?.composerAttachments).toEqual([fixture.image]);
-      expect(panel?.isAgentSwitching).toBe(false);
-      expect(fixture.send).not.toHaveBeenCalled();
-    } finally {
-      await fixture.unmount();
-    }
-  });
-
-  it.each(['refused', 'rejected'] as const)('reports a %s switch without losing the draft', async (outcome) => {
-    const fixture = await mountSwitchDraft();
-    const beforeAttachments = panel?.composerAttachments;
-    const beforeElements = fixture.useCanvasStore.getState().elementSelections;
-    showToast.mockClear();
-    try {
-      await act(async () => panel?.onComposerChange('Use /design Still mine'));
-      await fixture.switchFromMenu();
-      await act(async () => {
-        if (outcome === 'refused') fixture.acceptance.settle({ accepted: false });
-        else fixture.acceptance.refuse(new Error('offline'));
-      });
-      expect(panel?.composerValue).toBe('Use /design Still mine');
-      expect(panel?.composerAttachments).toEqual(beforeAttachments);
-      expect(panel?.hasComposerSkill).toBe(true);
-      expect(fixture.useCanvasStore.getState().selectedNodeIds).toEqual(['frame-a']);
-      expect(fixture.useCanvasStore.getState().elementSelections).toEqual(beforeElements);
-      expect(panel?.isAgentSwitching).toBe(false);
-      expect(fixture.send).not.toHaveBeenCalled();
-      expect(showToast).toHaveBeenCalledWith({ body: 'Couldn’t switch agents. Try again.', type: 'info' });
-    } finally {
-      await fixture.unmount();
-    }
-  });
-
-  it.each(['accepted', 'refused', 'rejected'] as const)('abandons the old Project switch before a late %s result', async (outcome) => {
-    const fixture = await mountSwitchDraft();
-    showToast.mockClear();
-    try {
-      await fixture.switchFromMenu();
-      expect(panel?.isAgentSwitching).toBe(true);
-      await act(async () => {
-        fixture.useWorkspaceStore.setState({ workspace: { workspacePath: '/other-project' } as never });
-        updateSession({ ...fixture.destination, announcedSessionId: 'other-project-session', sessionCwd: '/other-project' });
-      });
-      await act(async () => {
-        panel?.onComposerChange('Other project draft');
-        fixture.useCanvasStore.getState().clearElementSelections('escape');
-        fixture.useCanvasStore.getState().selectFrame('frame-b', false);
-      });
-      const otherAttachments = panel?.composerAttachments;
-      expect(panel?.isAgentSwitching).toBe(false);
-      await act(async () => {
-        if (outcome === 'rejected') fixture.acceptance.refuse(new Error('late rejection'));
-        else fixture.acceptance.settle({ accepted: outcome === 'accepted' });
-      });
-      await act(async () => updateSession({ ...fixture.destination, announcedSessionId: 'other-project-session', sessionCwd: '/other-project' }));
-      expect(panel?.composerValue).toBe('Other project draft');
-      expect(panel?.composerAttachments).toEqual(otherAttachments);
-      expect(fixture.useCanvasStore.getState().selectedNodeIds).toEqual(['frame-b']);
-      expect(fixture.useCanvasStore.getState().elementSelections).toEqual([]);
-      expect(panel?.isAgentSwitching).toBe(false);
-      expect(fixture.command).toHaveBeenCalledTimes(1);
-      expect(fixture.send).not.toHaveBeenCalled();
-      expect(showToast).not.toHaveBeenCalled();
-    } finally {
-      await fixture.unmount();
-    }
-  });
-
-  it('opens setup without switching or consuming the payload, then requires a ready action', async () => {
-    const fixture = await mountSwitchDraft();
-    const beforeAttachments = panel?.composerAttachments;
-    try {
-      await act(async () => useAgentSetupStore.setState({ codex: { status: 'signed-out' } }));
-      await fixture.switchFromMenu();
-      const dialog = document.querySelector('[data-testid="onboarding-dialog-codex"]');
-      expect(dialog).not.toBeNull();
-      expect(fixture.command).not.toHaveBeenCalled();
-      expect(fixture.send).not.toHaveBeenCalled();
-      expect(panel?.composerAttachments).toEqual(beforeAttachments);
-      expect(panel?.hasComposerSkill).toBe(true);
-      const close = dialog?.querySelector<HTMLButtonElement>('button[aria-label]');
-      expect(close).not.toBeNull();
-      await act(async () => close?.click());
-      expect(document.querySelector('[data-testid="onboarding-dialog-codex"]')).toBeNull();
-      await act(async () => useAgentSetupStore.setState({ codex: { status: 'ready' } }));
-      expect(fixture.command).not.toHaveBeenCalled();
-      expect(panel?.composerValue).toBe('Use /design My draft');
-      expect(panel?.composerAttachments).toEqual(beforeAttachments);
-      await fixture.switchFromMenu();
-      expect(fixture.command).toHaveBeenCalledTimes(1);
-      expect(fixture.command).toHaveBeenCalledWith('codex', 'menu');
-      expect(panel?.isAgentSwitching).toBe(true);
-      await act(async () => fixture.acceptance.settle({ accepted: false }));
-      expect(panel?.composerAttachments).toEqual(beforeAttachments);
-      expect(panel?.isAgentSwitching).toBe(false);
-      expect(fixture.send).not.toHaveBeenCalled();
-    } finally {
-      await fixture.unmount();
+      await act(async () => { root.unmount(); });
+      container.remove();
+      previewRenders = 0;
     }
   });
 

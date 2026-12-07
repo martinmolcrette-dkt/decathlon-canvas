@@ -28,7 +28,7 @@ import {
 } from '@studio/fixtures';
 import { readComposerDraft, resetComposerDraftsCache, writeComposerDraft } from '../drafts/state.js';
 import { resetOnboardingCache } from '../onboarding/state.js';
-import { resetSettingsCache, setSettingsHarness } from '../settings/state.js';
+import { resetSettingsCache } from '../settings/state.js';
 import { setRendererSource } from '../tabs/broadcast.js';
 import { views } from '../tabs/views.js';
 import { everyRenderer } from '../window/host.js';
@@ -325,8 +325,7 @@ describe('connector telemetry through AgentHost', () => {
     const backends = new Map<string, ReturnType<typeof fakeSession>>();
     const restoring = new Set<string>();
     let sequence = 0;
-    setProjectHarness(projects[0], harness === 'appserver' ? 'codex' : 'claude');
-    setProjectHarness(projects[1], harness === 'appserver' ? 'claude' : 'codex');
+    const pins = [harness === 'appserver' ? 'codex' : 'claude', harness === 'appserver' ? 'claude' : 'codex'];
     const host = new AgentHost(false, new SessionMap(), (cwd, ownHarness, _tools, onEvent) => {
       const backend = fakeSession(cwd, ownHarness, { emit: onEvent });
       Object.defineProperty(backend.session, 'isRestoringTranscript', { get: () => restoring.has(cwd) });
@@ -334,10 +333,12 @@ describe('connector telemetry through AgentHost', () => {
       return backend.session;
     });
     currentHost = host;
-    for (const cwd of projects) {
+    for (const [index, cwd] of projects.entries()) {
+      process.env['STUDIO_HARNESS'] = pins[index];
       expect(await host.command({ type: 'session.start', cwd }, cwd)).toEqual({ accepted: true });
       expect(backends.has(cwd)).toBe(true);
     }
+    delete process.env['STUDIO_HARNESS'];
     expect(backends.get(projects[0])!.session.harness).toBe(harness);
     expect(backends.get(projects[1])!.session.harness).toBe(harness === 'appserver' ? 'claude' : 'appserver');
 
@@ -1449,7 +1450,7 @@ describe('AgentHost and the Claude machine (ONL-2186)', () => {
     for (const key of KEYS) saved[key] = process.env[key];
     process.env['STUDIO_STATE_ROOT'] = stateRoot;
     process.env['STUDIO_FIRST_RUN'] = '0';
-    delete process.env['STUDIO_HARNESS'];
+    process.env['STUDIO_HARNESS'] = 'claude';
     process.env['STUDIO_AGENT_PROBE'] = 'ok';
   });
   afterEach(() => {
@@ -1470,7 +1471,6 @@ describe('AgentHost and the Claude machine (ONL-2186)', () => {
 
   test("a restored Project's own read does not start Claude before the launch reaches the product", async () => {
     process.env['STUDIO_FIRST_RUN'] = '1';
-    process.env['STUDIO_HARNESS'] = 'claude';
     // No pinned verdict: the injected connection check is then the only thing that can answer.
     delete process.env['STUDIO_AGENT_PROBE'];
     let probes = 0;
@@ -1489,7 +1489,6 @@ describe('AgentHost and the Claude machine (ONL-2186)', () => {
   });
 
   test('quit cancels the owned probe and ignores its late result', async () => {
-    process.env['STUDIO_HARNESS'] = 'claude';
     const pending = Promise.withResolvers<AgentConnection>();
     let signal: AbortSignal | undefined;
     const host = new AgentHost(false, new SessionMap(), undefined, undefined, (ownedSignal) => {
@@ -1510,7 +1509,6 @@ describe('AgentHost and the Claude machine (ONL-2186)', () => {
   });
 
   test('a superseded probe cannot publish or clear its replacement', async () => {
-    process.env['STUDIO_HARNESS'] = 'claude';
     const first = Promise.withResolvers<AgentConnection>();
     const second = Promise.withResolvers<AgentConnection>();
     const signals: AbortSignal[] = [];
@@ -2006,7 +2004,7 @@ describe('a view that returns to a project whose session is still live (ONL-2456
   });
 });
 
-describe('AgentHost and the settings default (ONL-2115)', () => {
+describe('AgentHost across a flip of the pinned harness (ONL-2115)', () => {
   const saved: Record<string, string | undefined> = {};
   const KEYS = [
     'STUDIO_STATE_ROOT',
@@ -2020,7 +2018,7 @@ describe('AgentHost and the settings default (ONL-2115)', () => {
   beforeEach(() => {
     for (const key of KEYS) saved[key] = process.env[key];
     process.env['STUDIO_FIRST_RUN'] = '0';
-    delete process.env['STUDIO_HARNESS'];
+    process.env['STUDIO_HARNESS'] = 'claude';
     process.env['STUDIO_AGENT_PROBE'] = 'ok';
   });
   afterEach(() => {
@@ -2067,7 +2065,7 @@ describe('AgentHost and the settings default (ONL-2115)', () => {
     expect(await host.probe()).toEqual(PINNED_OK);
     expect(sent).toEqual([PINNED_OK]);
 
-    setSettingsHarness('codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
     await host.noteHarnessDefaultChanged();
 
     const after = connection(host);
@@ -2089,7 +2087,7 @@ describe('AgentHost and the settings default (ONL-2115)', () => {
     });
     expect(await host.probe()).toEqual(PINNED_OK);
 
-    setSettingsHarness('codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
     await host.noteHarnessDefaultChanged();
 
     expect(connection(host)).toEqual(PINNED_OK);
@@ -2149,9 +2147,9 @@ describe('AgentHost and the settings default (ONL-2115)', () => {
     expect(await host.probe()).toEqual(PINNED_OK);
 
     // Not awaited between flips: the pinned probe settles on a microtask, and an await would hide the shared slot.
-    setSettingsHarness('codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
     const toCodex = host.noteHarnessDefaultChanged();
-    setSettingsHarness('claude');
+    process.env['STUDIO_HARNESS'] = 'claude';
     const backToClaude = host.noteHarnessDefaultChanged();
     await Promise.all([toCodex, backToClaude]);
 
@@ -2166,7 +2164,7 @@ describe('AgentHost and the settings default (ONL-2115)', () => {
     dropCaches();
     const map = new SessionMap();
     const host = new AgentHost(false, map);
-    setSettingsHarness('codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
     await host.noteHarnessDefaultChanged();
     expect(connection(host).harness).toBe('codex');
     expect(connection(host).status).toBe('cli_missing');
@@ -2192,7 +2190,7 @@ describe('one tab’s wire failure stays in that tab (ONL-2247)', () => {
   beforeEach(() => {
     for (const key of KEYS) saved[key] = process.env[key];
     process.env['STUDIO_FIRST_RUN'] = '0';
-    delete process.env['STUDIO_HARNESS'];
+    process.env['STUDIO_HARNESS'] = 'claude';
     process.env['STUDIO_AGENT_PROBE'] = 'ok';
   });
   afterEach(() => {
@@ -2252,9 +2250,9 @@ describe('one tab’s wire failure stays in that tab (ONL-2247)', () => {
       return fakeSession(cwd, harness).session;
     });
     expect(await host.probe()).toEqual(PINNED_OK);
-    if (runtimeOfA === 'codex') setSettingsHarness('codex');
+    if (runtimeOfA === 'codex') process.env['STUDIO_HARNESS'] = 'codex';
     await host.command({ type: 'session.start', cwd: a }, a);
-    if (runtimeOfA === 'codex') setSettingsHarness('claude');
+    if (runtimeOfA === 'codex') process.env['STUDIO_HARNESS'] = 'claude';
     await host.command({ type: 'session.start', cwd: b }, b);
     expect(map.get(a)?.harness).toBe(runtimeOfA === 'codex' ? 'appserver' : 'claude');
     expect(map.get(b)?.harness).toBe('claude');
@@ -2343,7 +2341,7 @@ describe('one tab’s wire failure stays in that tab (ONL-2247)', () => {
     const [cwd] = registerWorkspaces('codex-copy-recovered', ['a']) as [string];
     resetSettingsCache();
     resetOnboardingCache();
-    setSettingsHarness('codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
     const map = new SessionMap();
     const made: ReturnType<typeof fakeSession>[] = [];
     let raise: (connection: AgentConnection) => void = () => { throw new Error('session not started'); };
@@ -2382,12 +2380,12 @@ describe('one tab’s wire failure stays in that tab (ONL-2247)', () => {
     const [a, b] = registerWorkspaces('conn-codex-first', ['a', 'b']) as [string, string];
     resetSettingsCache();
     resetOnboardingCache();
-    setSettingsHarness('codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
     const host = new AgentHost(false, new SessionMap(), (cwd, harness) => fakeSession(cwd, harness).session);
     host.noteCodexSetup('ready');
     host.noteClaudeSetup(claude('signed-in'), { afterLogin: false });
     await host.command({ type: 'session.start', cwd: a }, a);
-    setSettingsHarness('claude');
+    process.env['STUDIO_HARNESS'] = 'claude';
     await host.command({ type: 'session.start', cwd: b }, b);
     captureBroadcasts();
     openView(b, 'b');
@@ -2467,7 +2465,7 @@ describe('one tab’s wire failure stays in that tab (ONL-2247)', () => {
 
   test("a fresh recheck from a Claude tab holding an error re-probes Claude, even when the default is codex", async () => {
     const { host, a, b, raiseIn } = await twoTabs('conn-recheck-mixed', 'codex');
-    setSettingsHarness('codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
     expect(host.snapshot({}, a).connection).toEqual({ status: 'unknown', harness: 'codex' });
     raiseIn(a)(CODEX_OK);
     raiseIn(b)(WIRE_ERROR);
@@ -2511,7 +2509,7 @@ describe('one tab’s wire failure stays in that tab (ONL-2247)', () => {
     process.env['STUDIO_FIRST_RUN'] = '1';
     resetSettingsCache();
     resetOnboardingCache();
-    setSettingsHarness('codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
     const host = new AgentHost(false);
 
     const verdict = await host.probe();
@@ -2536,7 +2534,7 @@ describe('a codex credential the API refuses (ONL-2114)', () => {
   beforeEach(() => {
     for (const key of KEYS) saved[key] = process.env[key];
     process.env['STUDIO_FIRST_RUN'] = '0';
-    delete process.env['STUDIO_HARNESS'];
+    process.env['STUDIO_HARNESS'] = 'claude';
     process.env['STUDIO_AGENT_PROBE'] = 'ok';
   });
   afterEach(() => {
@@ -2584,7 +2582,7 @@ describe('a codex credential the API refuses (ONL-2114)', () => {
     });
     expect(await host.probe()).toEqual(PINNED_OK);
     for (const [index, runtime] of runtimes.entries()) {
-      setSettingsHarness(runtime);
+      process.env['STUDIO_HARNESS'] = runtime;
       await host.command({ type: 'session.start', cwd: cwds[index]! }, cwds[index]!);
     }
     setRendererSource(
@@ -2653,7 +2651,7 @@ describe('a codex credential the API refuses (ONL-2114)', () => {
     const [codex] = cwds as [string];
     await host.command({ type: 'prompt', text: 'the prompt the API refused' }, codex);
     latest(codex).raise(REFUSED);
-    setSettingsHarness('codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
 
     expect(await host.command({ type: 'session.newChat' }, codex)).toEqual({ accepted: true });
 
@@ -2668,7 +2666,7 @@ describe('a codex credential the API refuses (ONL-2114)', () => {
     const refused = latest(codex);
     const beside = latest(claudeTab);
     refused.raise(REFUSED);
-    setSettingsHarness('codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
 
     host.noteCodexSetup('ready');
 
@@ -2710,6 +2708,15 @@ describe("a stored 'default' is no model choice (ONL-2075)", () => {
 });
 
 describe('a new chat keeps the conversation and starts fresh (ONL-2198)', () => {
+  const savedHarness = process.env['STUDIO_HARNESS'];
+  beforeEach(() => {
+    process.env['STUDIO_HARNESS'] = 'claude';
+  });
+  afterEach(() => {
+    if (savedHarness === undefined) delete process.env['STUDIO_HARNESS'];
+    else process.env['STUDIO_HARNESS'] = savedHarness;
+  });
+
   function host(made: ReturnType<typeof fakeSession>[], harness: 'claude' | 'appserver' = 'claude') {
     return new AgentHost(false, new SessionMap(), (c, _harness, _tools, emit) => {
       const next = fakeSession(c, harness, { emit });
@@ -3286,36 +3293,20 @@ describe('each Project keeps the runtime that answered it (ONL-2914)', () => {
     };
   }
 
-  test('after an answer, a flip of the default moves neither a restart nor a new chat', async () => {
-    const [cwd] = projects('answered', ['a']) as [string];
-    const h = host();
-    await h.host.command({ type: 'session.start', cwd }, cwd);
-    h.emit(cwd, answerRow(cwd));
-    expect(knownProject(cwd)?.harness).toBe('claude');
-
-    setSettingsHarness('codex');
-    await h.restart(cwd);
-    h.live(cwd)?.prompt('again', undefined, undefined, 'user');
-    expect(await h.host.command({ type: 'session.newChat' }, cwd)).toEqual({ accepted: true });
-
-    expect(h.picks).toEqual(['claude', 'claude', 'claude']);
-  });
-
-  test('a Project whose turns only failed follows the default', async () => {
+  test('a Project whose turns only failed stays unbound', async () => {
     const [cwd] = projects('failed-only', ['a']) as [string];
     const h = host();
     await h.host.command({ type: 'session.start', cwd }, cwd);
     h.emit(cwd, row(cwd, { type: 'message.user', turnId: 't', text: 'hi' } as Partial<StudioEvent> & Pick<StudioEvent, 'type'>));
     h.emit(cwd, row(cwd, { type: 'session.error', message: 'overloaded', code: 'api_error' } as Partial<StudioEvent> & Pick<StudioEvent, 'type'>));
 
-    setSettingsHarness('codex');
     await h.restart(cwd);
 
     expect(knownProject(cwd)?.harness).toBeUndefined();
-    expect(h.picks).toEqual(['claude', 'appserver']);
+    expect(h.picks).toEqual(['copilot', 'copilot']);
   });
 
-  test('a Project from before the field takes the runtime that answered it, the later-opened when both did', async () => {
+  test('a Project from before the field records the runtime that answered it, the later-opened when both did, and still starts on Copilot', async () => {
     const [onlyCodex, both, neither] = projects('history', ['only-codex', 'both', 'neither']) as [string, string, string];
     jest.useFakeTimers();
     jest.setSystemTime(new Date('2026-10-01T00:00:00Z'));
@@ -3333,42 +3324,34 @@ describe('each Project keeps the runtime that answered it (ONL-2914)', () => {
     const h = host();
     for (const cwd of [onlyCodex, both, neither]) await h.host.command({ type: 'session.start', cwd }, cwd);
 
-    expect(h.picks).toEqual(['appserver', 'appserver', 'claude']);
+    expect(h.picks).toEqual(['copilot', 'copilot', 'copilot']);
     expect(knownProject(onlyCodex)?.harness).toBe('codex');
     expect(knownProject(both)?.harness).toBe('codex');
     expect(knownProject(neither)?.harness).toBeUndefined();
   });
 
-  test("a Project's own write decides its next start, and the pin still beats it", async () => {
+  test('a Project bound to a runtime no longer offered starts on Copilot, and the pin still beats it', async () => {
     const [cwd] = projects('set', ['a']) as [string];
     setProjectHarness(cwd, 'codex');
     const h = host();
     await h.host.command({ type: 'session.start', cwd }, cwd);
     process.env['STUDIO_HARNESS'] = 'claude';
     await h.restart(cwd);
-    expect(h.picks).toEqual(['appserver', 'claude']);
+    expect(h.picks).toEqual(['copilot', 'claude']);
   });
 
-  test('a Project off the default reports its own runtime before its session starts', () => {
-    const [cwd] = projects('verdict', ['a']) as [string];
-    setProjectHarness(cwd, 'codex');
-    const h = host();
-    h.host.noteCodexSetup('ready');
-    expect(h.host.snapshot({}, cwd).connection).toEqual({ status: 'ok', harness: 'codex' });
-  });
-
-  test('cooling asks the runtime the Project is on', async () => {
+  test('cooling asks the runtime the Project runs on', async () => {
     const [cwd] = projects('cooling', ['a']) as [string];
     rememberAppServerThread(cwd, 'thread-1');
     expect(await sessionResumable(cwd)).toBe(false);
-    setProjectHarness(cwd, 'codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
     expect(await sessionResumable(cwd)).toBe(true);
   });
 
   test('starting a Project on ChatGPT leaves its Claude transcript alone', async () => {
     const [cwd] = projects('claude-kept', ['a']) as [string];
     writeTranscript(cwd, 'claude', [answerRow(cwd)]);
-    setProjectHarness(cwd, 'codex');
+    process.env['STUDIO_HARNESS'] = 'codex';
     const h = host();
     await h.host.command({ type: 'session.start', cwd }, cwd);
     expect(h.picks).toEqual(['appserver']);
@@ -3402,28 +3385,34 @@ describe('each Project keeps the runtime that answered it (ONL-2914)', () => {
       return { host: agentHost, starts, contexts: (cwd) => fakes.get(cwd)?.contexts ?? [], live: (cwd) => map.get(cwd), map };
     }
 
+    async function startOnClaude(h: ReturnType<typeof switchHost>, cwd: string): Promise<void> {
+      process.env['STUDIO_HARNESS'] = 'claude';
+      await h.host.command({ type: 'session.start', cwd }, cwd);
+      delete process.env['STUDIO_HARNESS'];
+    }
+
     test("archives, forgets, writes the Project's agent, then starts it", async () => {
       const [cwd, other] = projects('switch-order', ['a', 'b']) as [string, string];
       const h = switchHost('/state/claude/a.jsonl');
-      await h.host.command({ type: 'session.start', cwd }, cwd);
+      await startOnClaude(h, cwd);
       rememberSession(cwd, 'claude-old');
       h.live(cwd)?.prompt('make it warmer', undefined, undefined, 'user');
 
-      expect(await h.host.command({ type: 'session.switchHarness', harness: 'codex', entry: 'menu' }, cwd)).toEqual({ accepted: true });
+      expect(await h.host.command({ type: 'session.switchHarness', harness: 'copilot', entry: 'menu' }, cwd)).toEqual({ accepted: true });
 
-      expect(h.starts.at(-1)).toEqual({ harness: 'appserver', projectAgent: 'codex', archived: 1, claudeRecord: undefined });
-      expect(h.live(cwd)?.harness).toBe('appserver');
+      expect(h.starts.at(-1)).toEqual({ harness: 'copilot', projectAgent: 'copilot', archived: 1, claudeRecord: undefined });
+      expect(h.live(cwd)?.harness).toBe('copilot');
       expect(knownProject(other)?.harness).toBeUndefined();
     });
 
     test('a switch is a new chat, so it takes back the always-allows too (ONL-2933)', async () => {
       const [cwd] = projects('switch-grants', ['a']) as [string];
       const h = switchHost('/state/claude/a.jsonl');
-      await h.host.command({ type: 'session.start', cwd }, cwd);
+      await startOnClaude(h, cwd);
       h.live(cwd)?.prompt('make it warmer', undefined, undefined, 'user');
       rememberAllowRules(cwd, 'claude', ['Bash(npm run build)']);
 
-      expect(await h.host.command({ type: 'session.switchHarness', harness: 'codex', entry: 'menu' }, cwd)).toEqual({ accepted: true });
+      expect(await h.host.command({ type: 'session.switchHarness', harness: 'copilot', entry: 'menu' }, cwd)).toEqual({ accepted: true });
 
       expect(preferenceFor(cwd, 'claude')?.allowRules).toBeUndefined();
     });
@@ -3432,9 +3421,9 @@ describe('each Project keeps the runtime that answered it (ONL-2914)', () => {
       const [cwd] = projects('switch-crumb', ['a']) as [string];
       renameProject(cwd, 'Named', 'user');
       const h = switchHost('/state/claude/a.jsonl');
-      await h.host.command({ type: 'session.start', cwd }, cwd);
+      await startOnClaude(h, cwd);
       h.live(cwd)?.prompt('make it warmer', undefined, undefined, 'user');
-      await h.host.command({ type: 'session.switchHarness', harness: 'codex', entry: 'menu' }, cwd);
+      await h.host.command({ type: 'session.switchHarness', harness: 'copilot', entry: 'menu' }, cwd);
 
       await h.host.studioPrompt(cwd, 'start the app');
       await h.host.command({ type: 'prompt', text: 'make it warmer', context: 'selection' }, cwd);
@@ -3447,31 +3436,34 @@ describe('each Project keeps the runtime that answered it (ONL-2914)', () => {
       const [cwd] = projects('switch-no-path', ['a']) as [string];
       renameProject(cwd, 'Named', 'user');
       const h = switchHost();
-      await h.host.command({ type: 'session.start', cwd }, cwd);
+      await startOnClaude(h, cwd);
       h.live(cwd)?.prompt('make it warmer', undefined, undefined, 'user');
-      await h.host.command({ type: 'session.switchHarness', harness: 'codex', entry: 'menu' }, cwd);
+      await h.host.command({ type: 'session.switchHarness', harness: 'copilot', entry: 'menu' }, cwd);
       await h.host.command({ type: 'prompt', text: 'make it warmer' }, cwd);
       expect(h.contexts(cwd)).toEqual([undefined]);
     });
 
-    test('refused mid-turn, onto the agent it already runs, and under a pin, each before anything is archived', async () => {
-      const [busy, same, pinned] = projects('switch-refused', ['busy', 'same', 'pinned']) as [string, string, string];
+    test('refused mid-turn, onto the agent it already runs, onto one not offered, and under a pin, each before anything is archived', async () => {
+      const [busy, same, offered, pinned] = projects('switch-refused', ['busy', 'same', 'offered', 'pinned']) as [string, string, string, string];
       const h = switchHost();
-      for (const cwd of [busy, same, pinned]) {
-        await h.host.command({ type: 'session.start', cwd }, cwd);
+      for (const cwd of [busy, offered, pinned]) {
+        await startOnClaude(h, cwd);
         h.live(cwd)?.prompt('hi', undefined, undefined, 'user');
       }
+      await h.host.command({ type: 'session.start', cwd: same }, same);
+      h.live(same)?.prompt('hi', undefined, undefined, 'user');
       const streaming = h.live(busy);
       if (streaming === undefined) throw new Error('expected a live session');
       h.map.set({ ...streaming, isStreaming: true } as AgentBackend);
 
-      expect(await h.host.command({ type: 'session.switchHarness', harness: 'codex', entry: 'menu' }, busy)).toEqual({ accepted: false });
-      expect(await h.host.command({ type: 'session.switchHarness', harness: 'claude', entry: 'menu' }, same)).toEqual({ accepted: false });
+      expect(await h.host.command({ type: 'session.switchHarness', harness: 'copilot', entry: 'menu' }, busy)).toEqual({ accepted: false });
+      expect(await h.host.command({ type: 'session.switchHarness', harness: 'copilot', entry: 'menu' }, same)).toEqual({ accepted: false });
+      expect(await h.host.command({ type: 'session.switchHarness', harness: 'codex', entry: 'menu' }, offered)).toEqual({ accepted: false });
       process.env['STUDIO_HARNESS'] = 'claude';
-      expect(await h.host.command({ type: 'session.switchHarness', harness: 'codex', entry: 'menu' }, pinned)).toEqual({ accepted: false });
+      expect(await h.host.command({ type: 'session.switchHarness', harness: 'copilot', entry: 'menu' }, pinned)).toEqual({ accepted: false });
 
-      for (const cwd of [busy, same, pinned]) expect(readArchivedChats(cwd, 'claude')).toEqual([]);
-      expect(h.starts.map((start) => start.harness)).toEqual(['claude', 'claude', 'claude']);
+      for (const cwd of [busy, same, offered, pinned]) expect(readArchivedChats(cwd, 'claude')).toEqual([]);
+      expect(h.starts.map((start) => start.harness)).toEqual(['claude', 'claude', 'claude', 'copilot']);
     });
   });
 });

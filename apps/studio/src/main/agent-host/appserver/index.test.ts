@@ -45,32 +45,24 @@ function seed(name: string, contents: string): string {
 }
 
 describe('the backend a session opens on', () => {
-  it('runs a completion with no recorded harness on Claude', () => {
+  it('runs a completion with no recorded harness on Copilot', () => {
     seed('backend-unrecorded', JSON.stringify({ completedAt: '2026-07-01T00:00:00.000Z' }));
-    expect(selectedHarness()).toBe('claude');
+    expect(selectedHarness()).toBe('copilot');
   });
 
-  it('runs an unreadable state file on Claude', () => {
+  it('runs an unreadable state file on Copilot', () => {
     seed('backend-unreadable', 'not json {');
-    expect(selectedHarness()).toBe('claude');
+    expect(selectedHarness()).toBe('copilot');
   });
 
-  it('runs an explicit codex choice on codex', () => {
+  it('runs a codex onboarding choice and a codex settings default on Copilot', () => {
     seed(
       'backend-codex',
       JSON.stringify({ completedAt: '2026-08-01T00:00:00.000Z', harness: 'codex' }),
     );
-    expect(selectedHarness()).toBe('codex');
-  });
-});
-
-describe('the settings default', () => {
-  it('selects codex under a forced run, which blinds onboarding but not settings', () => {
-    useOwnStateRoot('backend-settings-forced');
-    process.env['STUDIO_FIRST_RUN'] = '0';
-    resetOnboardingCache();
+    expect(selectedHarness()).toBe('copilot');
     setSettingsHarness('codex');
-    expect(selectedHarness()).toBe('codex');
+    expect(selectedHarness()).toBe('copilot');
   });
 });
 

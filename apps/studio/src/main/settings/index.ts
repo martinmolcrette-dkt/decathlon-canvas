@@ -1,6 +1,6 @@
 import { handle } from '../ipc/bridge.js';
 import {
-  HARNESS_IDS,
+  OFFERED_HARNESSES,
   IPC_INVOKE,
   type DefaultPatch,
   type HarnessId,
@@ -23,9 +23,9 @@ import { registerNotificationHandlers } from '../notifications/index.js';
 const logger = log('settings');
 
 function requireHarness(channel: string, value: unknown): HarnessId {
-  const harness = HARNESS_IDS.find((candidate) => candidate === value);
+  const harness = OFFERED_HARNESSES.find((candidate) => candidate === value);
   if (harness === undefined) {
-    throw new Error(`${channel}: "${String(value)}" is not a HarnessId.`);
+    throw new Error(`${channel}: "${String(value)}" is not an offered HarnessId.`);
   }
   return harness;
 }

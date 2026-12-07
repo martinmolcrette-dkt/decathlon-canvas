@@ -15,9 +15,8 @@ import { wslProject } from '../../env/wsl.js';
 
 const logger = log('agent-host');
 
-/** Only an explicit `codex` selects codex; an absent or unreadable choice is Claude (ONL-2120). */
 export function selectedHarness(): HarnessId {
-  return resolvedHarness() ?? 'claude';
+  return resolvedHarness();
 }
 
 /** No PATH lookup: `which codex` finds the JS shim, which answers wrongly without crashing. */

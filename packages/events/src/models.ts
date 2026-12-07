@@ -79,3 +79,11 @@ export const HARNESS_IDS = ['claude', 'codex', 'copilot'] as const satisfies rea
 export function isHarnessId(value: unknown): value is HarnessId {
   return HARNESS_IDS.some((id) => id === value);
 }
+
+export const DEFAULT_HARNESS = 'copilot' satisfies HarnessId;
+
+export const OFFERED_HARNESSES = [DEFAULT_HARNESS] as const satisfies readonly HarnessId[];
+
+export function isOfferedHarness(value: unknown): value is (typeof OFFERED_HARNESSES)[number] {
+  return OFFERED_HARNESSES.some((id) => id === value);
+}

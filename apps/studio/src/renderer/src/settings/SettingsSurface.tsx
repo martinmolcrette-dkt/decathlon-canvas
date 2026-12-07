@@ -111,7 +111,6 @@ export function SettingsSurface(): React.JSX.Element {
           entryPoint="settings"
           onClose={close}
           onCopilotChecked={(status) => setCopilotReady(status === 'ok')}
-          onSwitchHarness={() => onSetUp(open === 'claude' ? 'codex' : 'claude')}
         />
       )}
     </VStack>

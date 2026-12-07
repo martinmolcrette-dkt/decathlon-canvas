@@ -1,9 +1,9 @@
 // Its own module: state.ts cannot import onboarding, whose completeOnboarding writes settings.
 
-import type { HarnessId } from '@studio/events';
+import { DEFAULT_HARNESS, isOfferedHarness, type HarnessId } from '@studio/events';
 import { chosenHarness, pinnedHarness } from '../onboarding/state.js';
 import { settingsHarness } from './state.js';
 
-export function resolvedHarness(): HarnessId | undefined {
-  return pinnedHarness() ?? settingsHarness() ?? chosenHarness();
+export function resolvedHarness(): HarnessId {
+  return pinnedHarness() ?? [settingsHarness(), chosenHarness()].find(isOfferedHarness) ?? DEFAULT_HARNESS;
 }

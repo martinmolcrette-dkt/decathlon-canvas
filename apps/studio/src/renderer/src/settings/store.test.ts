@@ -295,7 +295,7 @@ describe('primeSettings', () => {
     expect(useSettingsStore.getState().harness).toBe('codex');
 
     bridge.broadcast({});
-    expect(useSettingsStore.getState().harness).toBe('claude');
+    expect(useSettingsStore.getState().harness).toBe('copilot');
   });
 
   it('a broadcast landing while the read is in flight is not overwritten by the read', async () => {
@@ -504,7 +504,7 @@ describe('setHarness', () => {
     bridge.answer(new Error('refused'));
     await useSettingsStore.getState().setHarness('codex');
     expect(bridge.sets()).toEqual(['codex']);
-    expect(useSettingsStore.getState().harness).toBe('claude');
+    expect(useSettingsStore.getState().harness).toBe('copilot');
   });
 });
 

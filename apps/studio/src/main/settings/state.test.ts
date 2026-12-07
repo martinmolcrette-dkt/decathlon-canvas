@@ -99,7 +99,7 @@ describe('resetting tips', () => {
     expect(state.connectorsNoticeDismissed).toBeUndefined();
     expect(state.tourSeen).toBeUndefined();
     expect(state.notifications).toStrictEqual({ enabled: false, invitation: 'unseen', delivery: 'delivered' });
-    expect(state.harness).toBe('codex');
+    expect(settingsHarness()).toBe('codex');
     expect(analyticsEnabled()).toBe(false);
   });
 
@@ -243,24 +243,24 @@ describe('experimental Code panel', () => {
 describe('the settings default', () => {
   it('persists a set and resolves it after a cold read', () => {
     const root = useOwnStateRoot('settings-set');
-    expect(resolvedHarness()).toBeUndefined();
+    expect(resolvedHarness()).toBe('copilot');
 
-    setSettingsHarness('codex');
+    setSettingsHarness('copilot');
     expect(existsSync(settingsPath(root))).toBe(true);
     resetSettingsCache();
-    expect(settingsHarness()).toBe('codex');
-    expect(resolvedHarness()).toBe('codex');
+    expect(settingsHarness()).toBe('copilot');
+    expect(resolvedHarness()).toBe('copilot');
 
     clearSettingsHarness();
     resetSettingsCache();
     expect(settingsHarness()).toBeUndefined();
-    expect(resolvedHarness()).toBeUndefined();
+    expect(resolvedHarness()).toBe('copilot');
   });
 
-  it('resolves nothing from a fresh root, and writes nothing to answer', () => {
+  it('resolves Copilot from a fresh root, and writes nothing to answer', () => {
     const root = useOwnStateRoot('settings-fresh');
     expect(settingsHarness()).toBeUndefined();
-    expect(resolvedHarness()).toBeUndefined();
+    expect(resolvedHarness()).toBe('copilot');
     expect(existsSync(settingsPath(root))).toBe(false);
   });
 
@@ -268,11 +268,11 @@ describe('the settings default', () => {
     const root = useOwnStateRoot('settings-garbage');
     seedSettings(root, { harness: 'gpt' });
     expect(settingsHarness()).toBeUndefined();
-    expect(resolvedHarness()).toBeUndefined();
+    expect(resolvedHarness()).toBe('copilot');
 
     seedSettings(root, 'codex');
     expect(settingsHarness()).toBeUndefined();
-    expect(resolvedHarness()).toBeUndefined();
+    expect(resolvedHarness()).toBe('copilot');
   });
 
   it('refuses an unknown value on the WRITE too, clearing rather than storing it', () => {
@@ -283,7 +283,7 @@ describe('the settings default', () => {
     expect(setSettingsHarness('gpt' as HarnessId)).toBe(true);
     resetSettingsCache();
     expect(settingsHarness()).toBeUndefined();
-    expect(resolvedHarness()).toBeUndefined();
+    expect(resolvedHarness()).toBe('copilot');
     expect(readFileSync(settingsPath(root), 'utf8')).not.toContain('gpt');
   });
 });
@@ -470,16 +470,16 @@ describe('a settings write keeps its siblings (ONL-2443)', () => {
 });
 
 describe('resolution order', () => {
-  it('STUDIO_HARNESS beats a stored codex', () => {
+  it('STUDIO_HARNESS pins a harness that is not offered', () => {
     useOwnStateRoot('settings-pin-wins');
     setSettingsHarness('codex');
-    expect(resolvedHarness()).toBe('codex');
+    expect(resolvedHarness()).toBe('copilot');
     process.env['STUDIO_HARNESS'] = 'claude';
     expect(resolvedHarness()).toBe('claude');
     expect(settingsHarness()).toBe('codex');
   });
 
-  it("falls through to onboarding's record when settings holds nothing", () => {
+  it('ignores a harness no longer offered, in onboarding\'s record and in settings alike', () => {
     const root = useOwnStateRoot('settings-onboarding-fallback');
     writeFileSync(
       join(root, 'onboarding.json'),
@@ -489,20 +489,10 @@ describe('resolution order', () => {
     resetOnboardingCache();
     expect(chosenHarness()).toBe('codex');
     expect(settingsHarness()).toBeUndefined();
-    expect(resolvedHarness()).toBe('codex');
-  });
+    expect(resolvedHarness()).toBe('copilot');
 
-  it('a settings claude beats an onboarding codex', () => {
-    const root = useOwnStateRoot('settings-beats-onboarding');
-    writeFileSync(
-      join(root, 'onboarding.json'),
-      JSON.stringify({ completedAt: '2026-08-01T00:00:00.000Z', harness: 'codex' }),
-      'utf8',
-    );
-    resetOnboardingCache();
     setSettingsHarness('claude');
-    expect(chosenHarness()).toBe('codex');
-    expect(resolvedHarness()).toBe('claude');
+    expect(resolvedHarness()).toBe('copilot');
   });
 });
 
@@ -548,7 +538,7 @@ describe('the settings:changed payload (ONL-2443)', () => {
     resolveDiscoverCta();
     resetSettingsCache();
 
-    expect(settingsState()).toEqual({ harness: 'codex', discoverCtaResolved: true, experimentalCodePanel: true, analyticsEnabled: true });
+    expect(settingsState()).toEqual({ harness: 'copilot', discoverCtaResolved: true, experimentalCodePanel: true, analyticsEnabled: true });
   });
 
   it('still reports the environment-pinned harness', () => {
@@ -558,7 +548,7 @@ describe('the settings:changed payload (ONL-2443)', () => {
     expect(settingsState()).toEqual({ harness: 'claude', experimentalCodePanel: true, analyticsEnabled: true });
   });
 
-  it("still reports a harness stored only in onboarding's record", () => {
+  it("reports Copilot over a harness stored only in onboarding's record", () => {
     const root = useOwnStateRoot('changed-onboarding');
     writeFileSync(
       join(root, 'onboarding.json'),
@@ -568,7 +558,7 @@ describe('the settings:changed payload (ONL-2443)', () => {
     resetOnboardingCache();
 
     expect(settingsHarness()).toBeUndefined();
-    expect(settingsState()).toEqual({ harness: 'codex', experimentalCodePanel: true, analyticsEnabled: true });
+    expect(settingsState()).toEqual({ harness: 'copilot', experimentalCodePanel: true, analyticsEnabled: true });
   });
 });
 
@@ -576,13 +566,11 @@ describe('onboarding completion writes the default too', () => {
   it('a completion with no choice clears a stored codex', () => {
     const root = useOwnStateRoot('settings-completion-clears');
     setSettingsHarness('codex');
-    expect(resolvedHarness()).toBe('codex');
 
     completeOnboarding({});
     resetSettingsCache();
     resetOnboardingCache();
     expect(settingsHarness()).toBeUndefined();
-    expect(resolvedHarness()).toBeUndefined();
     expect(readFileSync(settingsPath(root), 'utf8')).not.toContain('codex');
   });
 
@@ -595,7 +583,7 @@ describe('onboarding completion writes the default too', () => {
     resetOnboardingCache();
     expect(settingsHarness()).toBe('claude');
     expect(chosenHarness()).toBe('claude');
-    expect(resolvedHarness()).toBe('claude');
+    expect(resolvedHarness()).toBe('copilot');
   });
 
   it('under STUDIO_FIRST_RUN a completion leaves settings.json absent', () => {
@@ -610,6 +598,6 @@ describe('onboarding completion writes the default too', () => {
     setSettingsHarness('codex');
     expect(existsSync(settingsPath(root))).toBe(true);
     resetSettingsCache();
-    expect(resolvedHarness()).toBe('codex');
+    expect(settingsHarness()).toBe('codex');
   });
 });

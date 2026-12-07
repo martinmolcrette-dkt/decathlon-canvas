@@ -28,7 +28,7 @@ export function settingsState(): SettingsState {
     ...(notifications.enabled || notifications.invitation !== 'unseen' || notifications.delivery !== 'unconfirmed' ? { notifications } : {}),
     experimentalCodePanel: experimentalCodePanel(),
     ...(notificationSound === undefined ? {} : { notificationSound }),
-    ...(harness === undefined ? {} : { harness }),
+    harness,
     ...(discoverCtaResolved() ? { discoverCtaResolved: true } : {}),
     ...(tipsPillDismissed() ? { tipsPillDismissed: true } : {}),
     ...(connectorsNoticeDismissed() ? { connectorsNoticeDismissed: true } : {}),

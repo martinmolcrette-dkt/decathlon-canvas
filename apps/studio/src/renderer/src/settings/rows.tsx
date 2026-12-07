@@ -7,7 +7,7 @@ import { Selector } from '@astryxdesign/core/Selector';
 import { Switch } from '@astryxdesign/core/Switch';
 import { Text } from '@astryxdesign/core/Text';
 import { VStack } from '@astryxdesign/core/VStack';
-import { HARNESS_IDS, findModelChoice, modelLabel, type EffortLevel, type HarnessId, type ModelChoice, type SettingsState } from '@studio/events';
+import { OFFERED_HARNESSES, isOfferedHarness, findModelChoice, modelLabel, type EffortLevel, type HarnessId, type ModelChoice, type SettingsState } from '@studio/events';
 import { effortLabel } from '../chat/composerControls.js';
 import { t } from '@studio/i18n';
 import { agentName } from '../agents/name.js';
@@ -201,10 +201,6 @@ export function SettingsRow({ label, description, control, testId, facts = {} }:
   );
 }
 
-function isHarnessId(value: string): value is HarnessId {
-  return (HARNESS_IDS as readonly string[]).includes(value);
-}
-
 function readinessLabel(readiness: Readiness): string {
   switch (readiness) {
     case 'ready':
@@ -232,7 +228,7 @@ export interface DefaultAgentRowProps {
 
 export function DefaultAgentRow({ value, readiness, onChange, onSetUp, billingLabel }: DefaultAgentRowProps): React.JSX.Element {
   const current = readiness[value] ?? 'needs-attention';
-  const options = HARNESS_IDS.map((harness) => ({
+  const options = OFFERED_HARNESSES.map((harness) => ({
     value: harness,
     label: agentName(harness),
     icon: modelMarkIcon(harness),
@@ -253,7 +249,7 @@ export function DefaultAgentRow({ value, readiness, onChange, onSetUp, billingLa
         value={value}
         startIcon={modelMarkIcon(value)}
         onChange={(next) => {
-          if (isHarnessId(next)) onChange(next);
+          if (isOfferedHarness(next)) onChange(next);
         }}
         data-testid={SETTINGS_TESTIDS.agentSelector}
       />

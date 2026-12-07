@@ -44,6 +44,7 @@ import {
   type ToolCallView,
   type TranscriptItem,
   type TurnTokens,
+  DEFAULT_HARNESS,
 } from '@studio/events';
 import { Chip } from './Chip.js';
 import { ChatScrollButton } from './ChatScrollButton.js';
@@ -613,7 +614,7 @@ export function ChatPanel({
   const isConnected = connectionRemedyBusy === undefined && isComposerConnected(connection.status);
   const verdict = connectionVerdict(connection);
   const [dismissedVerdict, setDismissedVerdict] = useState<string | undefined>(undefined);
-  const rowHarness = state.harnessId ?? connection.harness ?? 'claude';
+  const rowHarness = state.harnessId ?? connection.harness ?? DEFAULT_HARNESS;
   const failure = useMemo<RowFailure>(
     () => ({
       context: failureContext ?? { harness: rowHarness, hasBillingLink: false, now: Date.now() },

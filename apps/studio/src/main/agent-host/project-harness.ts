@@ -1,4 +1,4 @@
-import type { HarnessId } from '@studio/events';
+import { isOfferedHarness, type HarnessId } from '@studio/events';
 import { canonicalPath } from '../lib/canonical-path.js';
 import { pinnedHarness } from '../onboarding/state.js';
 import { knownProject, setProjectHarness } from '../workspace/store.js';
@@ -44,9 +44,10 @@ export function forgetProjectHarness(cwd: string): void {
   asking.delete(key);
 }
 
-/** A Project that never got an answer follows the Settings default (ONL-2914). */
+/** A Project that never got an answer, or got it from a Harness no longer offered, follows the Settings default (ONL-2914). */
 export function projectHarness(cwd: string): HarnessId {
-  return pinnedHarness() ?? boundHarness(cwd) ?? selectedHarness();
+  const bound = boundHarness(cwd);
+  return pinnedHarness() ?? (isOfferedHarness(bound) ? bound : undefined) ?? selectedHarness();
 }
 
 export function bindProjectHarness(cwd: string, harness: SessionHarness): void {

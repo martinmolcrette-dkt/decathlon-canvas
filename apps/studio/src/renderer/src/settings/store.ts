@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { DefaultPatch, HarnessId, SettingsDefaults, SettingsState, NotificationAction, NotificationPreference, TipsPillDismissSource } from '@studio/events';
-import { DEFAULT_NOTIFICATIONS, notificationPreference } from '@studio/events';
+import { DEFAULT_HARNESS, DEFAULT_NOTIFICATIONS, notificationPreference } from '@studio/events';
 import { DEFAULT_NOTIFICATION_SOUND, notificationSoundPreference, type NotificationSoundPreference } from '@studio/events';
 import { telemetryProjectFields } from '../workspace/store.js';
 import { NO_DEFAULTS } from './derive.js';
@@ -9,8 +9,7 @@ import { studio } from '../bridge.js';
 import { mirror } from '../mirror.js';
 import { ignoreRefusal } from '../refusal.js';
 
-/** Absent in main means a session opens on Claude (ONL-2120); the pane shows that resolution. */
-const DISPLAY_DEFAULT_HARNESS: HarnessId = 'claude';
+const DISPLAY_DEFAULT_HARNESS: HarnessId = DEFAULT_HARNESS;
 
 interface SettingsStore {
   telemetryConsent: SettingsState['telemetryConsent'];

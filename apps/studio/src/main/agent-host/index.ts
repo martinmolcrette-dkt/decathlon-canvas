@@ -26,6 +26,7 @@ import {
   isUserSpoken,
   latestTurnOpensSetupSteps,
   originForPort,
+  isOfferedHarness,
   opensSetupSteps,
   type AgentConnection,
   type AgentCommandAcceptance,
@@ -1234,7 +1235,7 @@ export class AgentHost {
         if (cwd === undefined) return { accepted: false };
         return { accepted: await this.newChat(cwd) };
       case 'session.switchHarness':
-        if (cwd === undefined) return { accepted: false };
+        if (cwd === undefined || (pinnedHarness() === undefined && !isOfferedHarness(command.harness))) return { accepted: false };
         return { accepted: await this.switchHarness(cwd, command.harness, command.entry) };
       case 'skills.refresh':
         if (session?.refreshSkills === undefined) return { accepted: false };
